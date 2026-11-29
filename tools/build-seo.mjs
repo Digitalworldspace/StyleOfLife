@@ -377,7 +377,7 @@ for (const p of items) {
       ${lo ? `<p class="prod-gift">Made to order, ready to ship in about 5–8 business days. Free tracked delivery. Gift box included. <span class="xmas-until">Order by Dec 10 for Christmas.</span></p>${XMAS_JS}` : ''}
       ${lo ? `<div class="buy-row"><div class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">&minus;</button><input id="qty" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div><button type="button" class="btn-cart" id="add-cart">ADD TO CART</button></div>
       <p class="ship-est" id="ship-est">Estimated ship date between <b id="se-a">...</b> and <b id="se-b">...</b>. Free tracked delivery worldwide.</p>
-      <script>(function(){var q=document.getElementById('qty'),box=document.getElementById('order-online'),add=document.getElementById('add-cart');function bd(n){var d=new Date(),i=0;while(i<n){d.setDate(d.getDate()+1);var w=d.getDay();if(w!==0&&w!==6)i++;}return d;}var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];function f(d){return d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();}var a=document.getElementById('se-a'),b=document.getElementById('se-b');if(a&&b){a.textContent=f(bd(5));b.textContent=f(bd(8));}[].forEach.call(document.querySelectorAll('.qty button'),function(x){x.addEventListener('click',function(){var v=parseInt(q.value,10)||1;v+=parseInt(x.getAttribute('data-q'),10);q.value=Math.max(1,Math.min(10,v));});});function open(){if(!box)return;box.hidden=false;try{box.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}if(add)add.addEventListener('click',open);if(location.hash==='#order-online')open();window.addEventListener('hashchange',function(){if(location.hash==='#order-online')open();});})();</script>` : ''}
+      <script>(function(){var q=document.getElementById('qty'),box=document.getElementById('order-online'),add=document.getElementById('add-cart');function bd(n){var d=new Date(),i=0;while(i<n){d.setDate(d.getDate()+1);var w=d.getDay();if(w!==0&&w!==6)i++;}return d;}var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];function f(d){return d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();}var a=document.getElementById('se-a'),b=document.getElementById('se-b');if(a&&b){a.textContent=f(bd(5));b.textContent=f(bd(8));}[].forEach.call(document.querySelectorAll('.qty button'),function(x){x.addEventListener('click',function(){var v=parseInt(q.value,10)||1;v+=parseInt(x.getAttribute('data-q'),10);q.value=Math.max(1,Math.min(10,v));});});function open(){if(!box)return;box.hidden=false;box.classList.remove('open');void box.offsetWidth;box.classList.add('open');try{box.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}}if(add)add.addEventListener('click',open);if(location.hash==='#order-online')open();window.addEventListener('hashchange',function(){if(location.hash==='#order-online')open();});})();</script>` : ''}
       <div class="prod-cta">
         ${lo ? '' : '<a class="btn btn-primary" href="#order-online">Order online</a>'}
         <a class="btn btn-whatsapp" href="${WA}?text=${waText}" target="_blank" rel="noopener">${lo ? 'Order on WhatsApp' : 'Enquire on WhatsApp'}</a>
@@ -742,4 +742,21 @@ console.log(`Built ${catPages.length} category pages, ${items.length} product pa
     n++;
   }
   console.log(`Added click and product-view events to ${n} pages`);
+}
+
+// ---------- cache-bust the stylesheet so visitors always get the latest design ----------
+{
+  const v = Date.now().toString(36);
+  const walkHtml = (d) => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap((e) => {
+    const rel = path.join(d, e.name);
+    if (e.isDirectory()) return ['.git', '.github', 'tools', 'node_modules', '_site'].includes(e.name) ? [] : walkHtml(rel);
+    return e.name.endsWith('.html') ? [rel] : [];
+  });
+  let n = 0;
+  walkHtml('.').forEach((f) => {
+    const s = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const r = s.replace(/href="\/css\/style\.css(\?v=[a-z0-9]+)?"/g, `href="/css/style.css?v=${v}"`);
+    if (r !== s) { fs.writeFileSync(path.join(ROOT, f), r); n++; }
+  });
+  console.log('Stylesheet version', v, 'set on', n, 'pages');
 }
