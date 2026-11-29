@@ -1023,3 +1023,22 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .v-pick{display:block;margin:16px 0 0;font-size:.9rem;font-weight:600}
 .v-pick select{display:block;width:100%;margin-top:4px;padding:12px;border:1px solid #cfc7b8;border-radius:10px;font:inherit;background:#fff}
 @media(max-width:520px){.ci img{width:72px;height:72px}.ci{gap:10px}}
+
+/* phone: swipe to add to cart (product pages) */
+.swipe-bar{display:none}
+@media(max-width:760px){
+  .swipe-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(251,248,242,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line,#e3dccf);animation:swUp .5s ease .3s both}
+  body:has(.swipe-bar){padding-bottom:84px}
+  .sw-track{position:relative;height:56px;border-radius:999px;background:#2b2f31;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+  .sw-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:44px;color:#fff;font-weight:600;font-size:.95rem;letter-spacing:.04em;opacity:calc(1 - var(--p,0)*1.3);background:linear-gradient(100deg,rgba(255,255,255,.55) 30%,#fff 50%,rgba(255,255,255,.55) 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:swShine 2.4s linear infinite}
+  .sw-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:#3D8A5B;opacity:.9}
+  .sw-knob{position:absolute;left:4px;top:4px;width:48px;height:48px;border-radius:50%;background:#fff;color:#2b2f31;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:grab;touch-action:none}
+  .sw-on .sw-knob{cursor:grabbing}
+  .sw-track:not(.sw-on):not(.sw-done) .sw-knob{animation:swHint 2.6s ease-in-out 1.2s infinite}
+  .sw-done .sw-knob{background:#3D8A5B;color:#fff}
+  .sw-done .sw-label{opacity:0}
+  @keyframes swHint{0%,60%,100%{transform:translateX(0)}30%{transform:translateX(14px)}}
+  @keyframes swShine{from{background-position:200% 0}to{background-position:-200% 0}}
+  @keyframes swUp{from{transform:translateY(100%)}to{transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.swipe-bar,.sw-label,.sw-track .sw-knob{animation:none!important}}

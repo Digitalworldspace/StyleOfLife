@@ -407,7 +407,8 @@ for (const p of items) {
         </div>
       </section>
       <script src="/js/config.js"></script><script src="/js/order.js" defer></script>
-      <div class="mobile-bar mb-prod" id="mb-prod" aria-label="Order options"><a class="mb-wa" href="${WA}?text=${waText}" target="_blank" rel="noopener">${lo ? 'Order on WhatsApp' : 'Enquire on WhatsApp'}</a>${p.etsy ? `<a class="mb-etsy" href="${esc(p.etsy)}" target="_blank" rel="noopener">Buy on Etsy</a>` : ''}</div>
+      ${lo ? '' : `<div class="mobile-bar mb-prod" id="mb-prod" aria-label="Order options"><a class="mb-wa" href="${WA}?text=${waText}" target="_blank" rel="noopener">${lo ? 'Order on WhatsApp' : 'Enquire on WhatsApp'}</a>${p.etsy ? `<a class="mb-etsy" href="${esc(p.etsy)}" target="_blank" rel="noopener">Buy on Etsy</a>` : ''}</div>`}
+      ${lo ? `<div class="swipe-bar" id="swipe-bar"><div class="sw-track" id="sw-track"><span class="sw-label">Swipe to add to cart</span><div class="sw-fill" id="sw-fill"></div><div class="sw-knob" id="sw-knob" role="slider" tabindex="0" aria-label="Swipe right to add to cart" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div></div></div><script>(function(){var tr=document.getElementById('sw-track'),kn=document.getElementById('sw-knob'),fl=document.getElementById('sw-fill'),add=document.getElementById('add-cart');if(!tr||!kn||!add)return;var x0=0,dx=0,drag=false,max=0,done=false;function lim(){max=tr.clientWidth-kn.offsetWidth-8;}function set(v,anim){dx=Math.max(0,Math.min(max,v));kn.style.transition=fl.style.transition=anim?'transform .3s cubic-bezier(.2,.8,.2,1),width .3s ease':'none';kn.style.transform='translateX('+dx+'px)';fl.style.width=(dx+kn.offsetWidth+4)+'px';tr.style.setProperty('--p',max?dx/max:0);kn.setAttribute('aria-valuenow',Math.round(max?dx/max*100:0));}function finish(){if(done)return;done=true;set(max,true);tr.classList.add('sw-done');if(navigator.vibrate)try{navigator.vibrate(20);}catch(e){}setTimeout(function(){add.click();},260);}kn.addEventListener('pointerdown',function(e){if(done)return;lim();drag=true;x0=e.clientX-dx;try{kn.setPointerCapture(e.pointerId);}catch(_){}tr.classList.add('sw-on');});kn.addEventListener('pointermove',function(e){if(!drag)return;set(e.clientX-x0,false);});function end(){if(!drag)return;drag=false;tr.classList.remove('sw-on');if(dx>max*0.85)finish();else set(0,true);}kn.addEventListener('pointerup',end);kn.addEventListener('pointercancel',end);kn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();lim();finish();}});window.addEventListener('pageshow',function(){done=false;tr.classList.remove('sw-done');lim();set(0,false);});lim();set(0,false);})();</script>` : ''}
       <script>(function(){var b=document.getElementById('mb-prod'),c=document.querySelector('.prod-cta'),f=document.querySelector('footer');if(!b||!c)return;var t=false;function u(){t=false;var past=c.getBoundingClientRect().bottom<0,near=f&&f.getBoundingClientRect().top<window.innerHeight;b.classList.toggle('on',past&&!near);}function s(){if(!t){t=true;requestAnimationFrame(u);}}window.addEventListener('scroll',s,{passive:true});window.addEventListener('resize',s);u();})();</script>
       <p class="prod-note">${lo ? 'Made to order in Surat, India, and ready to ship in about 5–8 business days. Free delivery worldwide with tracking. Message us for sizing, custom requests or a private quote.' : 'Free delivery worldwide with tracking. Message us on WhatsApp for today\'s price and availability.'}</p>
       ${p.category === 'rings' ? ringGuide() : ''}${chainNote ? chainGuide() : ''}
@@ -759,4 +760,22 @@ console.log(`Built ${catPages.length} category pages, ${items.length} product pa
     if (r !== s) { fs.writeFileSync(path.join(ROOT, f), r); n++; }
   });
   console.log('Stylesheet version', v, 'set on', n, 'pages');
+}
+
+// ---------- phone bottom bar (Order on WhatsApp, Shop on Etsy) only on Home and Jewelry ----------
+{
+  const keep = new Set(['index.html', 'jewelry.html']);
+  const walkAll = (d) => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap((e) => {
+    const rel = path.join(d, e.name);
+    if (e.isDirectory()) return ['.git', '.github', 'tools', 'node_modules', '_site'].includes(e.name) ? [] : walkAll(rel);
+    return e.name.endsWith('.html') ? [rel] : [];
+  });
+  let n = 0;
+  walkAll('.').forEach((f) => {
+    if (keep.has(f)) return;
+    const s = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const r = s.replace(/<div class="mobile-bar[^"]*"[^>]*>[\s\S]*?<\/div>\s*/g, '');
+    if (r !== s) { fs.writeFileSync(path.join(ROOT, f), r); n++; }
+  });
+  console.log('Removed the phone bottom bar from', n, 'pages');
 }
