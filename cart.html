@@ -68,22 +68,23 @@ src="https://www.facebook.com/tr?id=29106574775667628&ev=PageView&noscript=1"
       <p class="ship-est">Estimated ship date between <b id="se-a">...</b> and <b id="se-b">...</b>. Tracked delivery worldwide.</p>
       <section class="order-box" aria-label="Checkout">
         <h2>Checkout</h2>
-        <p class="of-intro">Send your order request. We confirm the details with you, then you pay securely with PayPal. Your details are used only to process your order.</p>
+        <p class="of-intro">Fill in your delivery details, then pay securely with PayPal or a credit/debit card. Every piece is made to order and shipped with tracking. Your details are used only to process your order.</p>
         <form id="cart-form" novalidate>
           <label>Your name<input name="name" required maxlength="120" autocomplete="name"></label>
           <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
           <label>WhatsApp number (optional)<input name="whatsapp" maxlength="40" autocomplete="tel"></label>
           <label>Country<input name="country" required maxlength="80" autocomplete="country-name"></label>
-          <label>Delivery address (optional now, we can ask later)<textarea name="address" maxlength="500" rows="2"></textarea></label>
+          <label>Delivery address<textarea name="address" required maxlength="500" rows="2" autocomplete="street-address"></textarea></label>
           <label>Note (optional)<textarea name="note" maxlength="800" rows="2"></textarea></label>
           <input class="of-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-primary" type="submit">Send order request</button>
+          <div id="paypal-box" class="paypal-box"><p class="pp-load">Loading secure payment…</p></div>
           <p class="of-msg" role="status"></p>
+          <p class="pp-alt">Prefer to pay later or talk first? <button class="linkbtn" type="submit">Send an order request instead</button></p>
         </form>
       </section>
     </div>
     <div id="cart-done" class="order-box" hidden>
-      <p><b>Thank you, your order request is received.</b> Reference <b id="cart-ref"></b>. We will check the details with you shortly. Made to order, tracked delivery worldwide.</p>
+      <p><b id="done-title">Thank you, your order request is received.</b> Reference <b id="cart-ref"></b>. <span id="done-text">We will check the details with you shortly.</span> Made to order, tracked delivery worldwide.</p>
       <p><a id="cart-paypal" class="btn btn-primary" href="#" target="_blank" rel="noopener" hidden>Pay with PayPal</a> <a id="cart-wa" class="btn btn-whatsapp" data-base="https://wa.me/916352925472" href="https://wa.me/916352925472" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
     </div>
   </div>

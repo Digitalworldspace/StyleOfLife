@@ -239,7 +239,7 @@ function productFaq(p, lo, hi) {
   if (p.category === 'rings') faq.push(['Can I return, exchange or resize this ring?', 'No. Rings are made to order in your size, so there are no returns, exchanges or resizing. Please message us your ring size before ordering; custom sizes are welcome.']);
   if (['necklaces', 'initial-necklaces', 'earrings', 'bracelets'].includes(p.category)) faq.push([`Can I return or exchange the ${p.name}?`, 'Because each piece is made to order just for you, we do not accept returns or exchanges on necklaces, earrings or bracelets. Every detail is shown on this page, and you are always welcome to message us before ordering with any question or change request.']);
   if (p.category === 'bracelets') faq.push([`How do I find the right wrist size for the ${p.name}?`, 'Wrap a soft tape or a strip of paper around your wrist just below the wrist bone, mark where it meets and measure in inches. Add about half an inch for comfort, then message us your wrist size on WhatsApp before ordering and we will confirm the fit.']);
-  faq.push(['How do I order?', `Message Style Of Life on WhatsApp at +91 63529 25472${p.etsy ? ', or use the Buy on Etsy button on this page; checkout and payment are handled securely by Etsy' : ''}. You can also ask for sizing help or a custom request before ordering.`]);
+  faq.push(['How do I order?', `Add it to your bag and pay securely on this website with PayPal or a credit or debit card, or message Style Of Life on WhatsApp at +91 63529 25472${p.etsy ? '. It is also available in our Etsy shop' : ''}. You can also ask for sizing help or a custom request before ordering.`]);
   return faq;
 }
 const SHIPPING_LD = { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'USD' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
@@ -477,7 +477,7 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
     ['Do you accept returns or exchanges?', 'Because each piece is made to order just for you, we do not accept returns or exchanges on rings, necklaces, earrings or bracelets. Every detail is shown on the product page, and you are always welcome to message us before ordering with any question or change request.'],
     ['Can a ring be resized?', 'Rings are made to order in your size and cannot be resized later, so please send us your ring size before you order. Custom sizes are welcome.'],
     ['Can I cancel my order?', 'Yes. Cancellation is free within 5 hours of placing your order.'],
-    ['How do I order or ask a question?', 'Message Style Of Life on WhatsApp at +91 63529 25472, or order through our Etsy shop, where checkout and payment are handled securely by Etsy.']
+    ['How do I order or ask a question?', 'Add pieces to your bag and pay securely on this website with PayPal or a credit or debit card, or message Style Of Life on WhatsApp at +91 63529 25472. Our Etsy shop is also open.']
   ];
   const body = `<section class="section cat-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span>Shipping &amp; Returns</span></nav>
@@ -504,7 +504,7 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
   <div class="cat-intro">
     <p>This page explains in plain words what happens to information when you visit styleoflife.co. Last updated ${TODAY}.</p>
     <p><b>What this website does not do.</b> This website has no accounts, no sign-up forms and no checkout. We do not ask for your name, address or payment details here, and we do not sell your information.</p>
-    <p><b>Orders.</b> You order through our Etsy shop, where checkout and payment are handled by Etsy under Etsy's own privacy policy. If you message us on WhatsApp, we use what you send only to answer you and to make your order.</p>
+    <p><b>Orders.</b> You can order on this website. Payment is taken by PayPal, which processes your card or PayPal details under its own privacy policy; we never see or store your card number. We keep your name, email, country, delivery address and order details only to make and ship your order. You can also order through our Etsy shop, where Etsy handles payment under its own privacy policy. If you message us on WhatsApp, we use what you send only to answer you and to make your order.</p>
     <p><b>Tools we use to understand our visitors.</b></p>
     <ul>
       <li><b>Google Analytics</b> counts visits and shows us which pages are used, what kind of device you have, your approximate location (country and city) and how you found the site.</li>
@@ -513,7 +513,7 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
     </ul>
     <p>These tools use cookies or similar technology and may receive your IP address, browser and device details. Each company handles that data under its own privacy policy.</p>
     <p><b>Your choices.</b> You can block or delete cookies in your browser settings, use a tracking blocker, install the Google Analytics opt-out browser add-on, or change your ad settings in your Facebook and Instagram accounts. The site works the same without these tools.</p>
-    <p><b>Questions.</b> Message Style Of Life on WhatsApp at +91 63529 25472 or through our Etsy shop.</p>
+    <p><b>Questions.</b> Message Style Of Life on WhatsApp at +91 63529 25472 or through our contact page.</p>
   </div>
 </section>`;
   const desc = 'How styleoflife.co uses Google Analytics, Meta Pixel and Microsoft Clarity, what we do not collect, and how to opt out.';
@@ -547,9 +547,9 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
   <div class="cat-intro">
     <p>These terms explain in plain words how ordering from Style Of Life works. Last updated ${TODAY}.</p>
     <p><b>Who we are.</b> Style Of Life, run by Prince Rajvinbhai Akbari, Shrushti House, Amroli, Surat, Gujarat, India - 394107. Email styleoflife987@gmail.com, phone and WhatsApp +91 63529 25472.</p>
-    <p><b>Ordering and payment.</b> You order through our Etsy shop, where checkout and payment are handled by Etsy under Etsy's own terms. For custom requests you can message us on WhatsApp first. An order is confirmed when we confirm it to you.</p>
+    <p><b>Ordering and payment.</b> You can order on this website and pay by PayPal or a credit or debit card, processed securely by PayPal, or order through our Etsy shop under Etsy's own terms. For custom requests you can message us on WhatsApp first. Your order is confirmed once payment is received and we email you.</p>
     <p><b>Made to order.</b> Every piece is made for you in Surat. Delivery time, free tracked worldwide delivery, cancellation, returns and ring sizes are explained on our <a href="/shipping-returns.html">Shipping &amp; Returns</a> page, which is part of these terms.</p>
-    <p><b>Prices.</b> Prices are shown in US dollars on our Etsy listings. The price you see at Etsy checkout is the price you pay.</p>
+    <p><b>Prices.</b> Prices are shown in US dollars. The total you see in your bag, including tracked shipping where shown, is the amount you pay at checkout.</p>
     <p><b>Product information.</b> We describe our pieces as accurately as we can. Because each piece is made to order and screens show colors differently, small differences from the photos can happen. Where a product page mentions a certificate, it is the certificate named on that page.</p>
     <p><b>Our content.</b> The photos, videos and text on this website belong to Style Of Life. Please ask us before you copy or reuse them.</p>
     <p><b>Privacy.</b> How this website uses analytics is explained on our <a href="/privacy.html">Privacy</a> page.</p>
@@ -648,7 +648,7 @@ write('llms.txt', `# Style Of Life
 - Rings: made to order in the buyer's size, so there are no returns, exchanges or resizing. Buyers should send their ring size before ordering.
 - Returns: because every piece is made to order, returns and exchanges are not accepted on rings, necklaces, earrings or bracelets. All details are shown on each product page, and buyers can message the shop before ordering with any question or change request. Cancellation is free within 5 hours of ordering.
 - Founded: the shop started in 2025.
-- How to order: by WhatsApp (+91 63529 25472) or through the Etsy shop (${ETSY_SHOP}), where checkout and payment are handled by Etsy.
+- How to order: add pieces to the bag on this website and pay securely with PayPal or a credit or debit card, or message WhatsApp (+91 63529 25472). The Etsy shop (${ETSY_SHOP}) is also open.
 - Prices: shown in US dollars. The price depends on the metal; each product page lists the price for every metal.
 - Website: ${DOMAIN}/ (updated ${TODAY})
 
