@@ -437,6 +437,7 @@ write('products/slugs.json', JSON.stringify(items.map((p) => p.slug)));
 // ---------- 6. patch the hand-written pages: category links + og:image ----------
 // RND-20261123-3: BRC18 gift card (price, photo, name and link all come from the product data; hides itself from Dec 11 2026)
 const giftCardHtml = (() => {
+  return ''; // removed by owner 2026-11-29
   const g = items.find((p) => String(p.sku || '').toUpperCase() === 'BRC18');
   if (!g) return '';
   const glo = lowPrice(g), img = [g.image, ...(g.images || [])].find(Boolean);
