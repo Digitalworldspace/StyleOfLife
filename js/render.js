@@ -115,7 +115,7 @@
     }
     var enquire = "Hi Style Of Life, I'd like to enquire about the " + ref + ".";
     return '<div class="card-ctas">'+ cartBtn(p) +
-      '<a class="btn btn-whatsapp btn-sm" href="'+waLink(enquire)+'" target="_blank" rel="noopener">Enquire on WhatsApp</a>'+
+      (cartBtn(p) ? '' : '<a class="btn btn-whatsapp btn-sm" href="'+waLink(enquire)+'" target="_blank" rel="noopener">Enquire on WhatsApp</a>')+
       (hasMore ? '<button type="button" class="more-btn" aria-expanded="false"><span>View details</span><i aria-hidden="true"></i></button>' : '<a class="card-link" href="'+esc(p.etsy || ETSY_URL)+'" target="_blank" rel="noopener">View on Etsy \u2192</a>')+
       '</div>';
   }
@@ -368,7 +368,7 @@
         return '<div class="tr-card">' + '<div class="tr-img">' + (p.oldPrice ? '<span class="tr-badge">SALE</span>' : '') + slotHtml(p) + '</div>' +
           '<div class="tr-body"><div class="tr-name" title="'+esc(p.name)+'">'+esc(p.name)+'</div>' +
           '<div class="tr-price">' + (amt ? (p.oldPrice ? '<s>'+esc(p.oldPrice)+'</s>' : '') + '<small>From</small>' + esc(amt) : '<small>Price on request</small>') + '</div>' +
-          cartBtn(p, 'tr-add') + '<a class="btn btn-whatsapp btn-sm" href="'+waLink(enq)+'" target="_blank" rel="noopener">Enquire on WhatsApp</a></div></div>';
+          (cartBtn(p, 'tr-add') || '<a class="btn btn-whatsapp btn-sm" href="'+waLink(enq)+'" target="_blank" rel="noopener">Enquire on WhatsApp</a>') + '</div></div>';
       }).join('');
       initCarousel(track);
     }).catch(function(){ track.innerHTML = ''; });
