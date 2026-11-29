@@ -204,7 +204,7 @@
     <div class="panel" id="p-orders">
       <div class="card">
         <h2>Customer orders</h2>
-        <div class="hint">Order requests from the website cart and checkout. Items sent together in one cart are shown as one order. Change the status as you work on it.</div>
+        <div class="hint">Order requests from the website bag and checkout. Items sent together in one bag are shown as one order. Change the status as you work on it.</div>
         <div class="toolbar">
           <select id="o-filter"><option value="all">All orders</option><option value="new">New</option><option value="confirmed">Confirmed</option><option value="paid">Paid</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select>
           <input type="text" id="o-search" placeholder="Search name, email, product, SKU">
@@ -707,7 +707,7 @@
       var note = (o.note || '').replace(/^Cart C[A-Z0-9]+( \(\d+ items\))?\.?\s*/, '').replace(/^Quantity: \d+\.?\s*/, '');
       return '<div class="ord" data-key="' + esc(g.key) + '">' +
         '<div class="ord-head"><div><span class="ord-name">' + esc(o.customer_name) + '</span> <span class="st st-' + esc(st) + '">' + esc(ST[st] || st) + '</span></div>' +
-        '<div class="ord-ref">' + esc(fmtDate(o.created_at)) + (g.cart ? ' \u00b7 Cart ' + esc(g.key) + ' \u00b7 ' + g.rows.length + ' item' + (g.rows.length > 1 ? 's' : '') : '') + '</div></div>' +
+        '<div class="ord-ref">' + esc(fmtDate(o.created_at)) + (g.cart ? ' \u00b7 Bag ' + esc(g.key) + ' \u00b7 ' + g.rows.length + ' item' + (g.rows.length > 1 ? 's' : '') : '') + '</div></div>' +
         '<ul class="ord-items">' + items + '</ul>' +
         '<div class="ord-lab"><b>Email</b><span><a href="mailto:' + esc(o.email) + '">' + esc(o.email) + '</a></span>' +
         '<b>WhatsApp</b><span>' + (wa ? '<a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">' + esc(o.whatsapp) + '</a>' : '-') + '</span>' +
