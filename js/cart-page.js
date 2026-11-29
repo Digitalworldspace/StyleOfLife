@@ -20,6 +20,11 @@
     }).join('');
     var t = a.reduce(function (s, it) { return s + C.num(it.price) * (it.qty || 1); }, 0);
     sub.textContent = t ? money(t) : '';
+    var SHIP = 40, sh = t ? SHIP : 0;
+    var e1 = document.getElementById('cart-ship'), e2 = document.getElementById('cart-disc'), e3 = document.getElementById('cart-total');
+    if (e1) e1.textContent = sh ? money(sh) : '';
+    if (e2) e2.textContent = sh ? '\u2212' + money(sh) : '';
+    if (e3) e3.textContent = t ? money(t + sh - sh) : '';
     C.badge();
   }
   list.addEventListener('click', function (e) {

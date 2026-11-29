@@ -1055,3 +1055,5 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .v-chip.on{border-color:#2b2f31;background:#2b2f31;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.14)}
 .v-chip.on .vc-p{opacity:.9}
 @media(prefers-reduced-motion:reduce){.v-chip{transition:none}}
+
+.cart-sh{opacity:.85;font-size:.95em}.cart-disc b{color:#2e7d32}.cart-tot{border-top:1px solid #ddd;margin-top:6px;padding-top:8px;font-size:1.1em}
