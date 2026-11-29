@@ -779,3 +779,20 @@ console.log(`Built ${catPages.length} category pages, ${items.length} product pa
   });
   console.log('Removed the phone bottom bar from', n, 'pages');
 }
+
+// ---------- cart icon in the header on every page (shows when the visitor has items) ----------
+{
+  const walkC = (d) => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap((e) => {
+    const rel = path.join(d, e.name);
+    if (e.isDirectory()) return ['.git', '.github', 'tools', 'node_modules', '_site'].includes(e.name) ? [] : walkC(rel);
+    return e.name.endsWith('.html') && e.name !== 'admin.html' ? [rel] : [];
+  });
+  let n = 0;
+  walkC('.').forEach((f) => {
+    const s = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    if (s.includes('/js/cart.js') || !s.includes('</body>')) return;
+    fs.writeFileSync(path.join(ROOT, f), s.replace('</body>', '<script src="/js/cart.js" defer></script>\n</body>'));
+    n++;
+  });
+  console.log('Cart icon script added to', n, 'pages');
+}

@@ -13,6 +13,7 @@
   function badge() {
     var nav = document.querySelector('.nav-right'); if (!nav) return;
     var a = nav.querySelector('.cart-link');
+    if (!count()) { if (a) a.remove(); return; }
     if (!a) { a = document.createElement('a'); a.className = 'cart-link'; a.href = '/cart.html'; a.setAttribute('aria-label', 'Cart'); nav.insertBefore(a, nav.firstChild); }
     var n = count();
     a.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19 8H6.2"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="16.5" cy="19" r="1.3"/></svg>' + (n ? '<span class="cart-n">' + n + '</span>' : '');
