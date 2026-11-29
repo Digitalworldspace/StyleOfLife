@@ -1093,3 +1093,8 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .cart-link.bump{animation:bagBump .5s ease}
 @keyframes bagBump{0%{transform:scale(1)}35%{transform:scale(1.35) rotate(-8deg)}70%{transform:scale(.95)}100%{transform:scale(1)}}
 .buy-row .btn-cart.bag-btn{height:auto;min-height:56px;flex:1;margin-bottom:0}
+
+/* card links row: Full details + View on Etsy (replaces the View details toggle) */
+.card-links{display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; width:100%; margin-top:2px}
+.card-links .card-link{font-size:.85rem; white-space:nowrap}
+.grid4 .card-links,.grid-4v .card-links{margin-top:0}

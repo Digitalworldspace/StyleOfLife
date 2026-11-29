@@ -98,7 +98,7 @@
     pr = String(pr).replace(/^\s*(from|starting at|starts at)\s*/i, '');
     var img = (p.images && p.images[0]) || p.image || '';
     if(img && typeof img === 'object') img = img.url || img.src || '';
-    return '<button type="button" class="btn btn-sm card-add bag-btn ' + (cls || '') + '" data-sku="' + esc(p.sku || '') + '" data-name="' + esc(p.name) + '" data-img="' + esc(img) + '" data-url="/products/' + esc(slugOf(p)) + '.html" data-variant="' + esc(v ? v.label : '') + '" data-price="' + esc(pr) + '" data-ship="' + esc(v && v.ship ? v.ship : '') + '"><span class="bt">Add to bag</span><span class="bk" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>';
+    return '<button type="button" class="btn btn-sm card-add bag-btn ' + (cls || '') + '" data-sku="' + esc(p.sku || '') + '" data-name="' + esc(p.name) + '" data-img="' + esc(img) + '" data-url="/products/' + esc(resolveSlug(p)) + '.html" data-variant="' + esc(v ? v.label : '') + '" data-price="' + esc(pr) + '" data-ship="' + esc(v && v.ship ? v.ship : '') + '"><span class="bt">Add to bag</span><span class="bk" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>';
   }
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('.card-add'); if(!b || !window.SOLCart) return;
@@ -115,29 +115,18 @@
     var enquire = "Hi Style Of Life, I'd like to enquire about the " + ref + ".";
     return '<div class="card-ctas">'+ cartBtn(p) +
       (cartBtn(p) ? '' : '<a class="btn btn-whatsapp btn-sm" href="'+waLink(enquire)+'" target="_blank" rel="noopener">Enquire on WhatsApp</a>')+
-      (hasMore ? '<button type="button" class="more-btn" aria-expanded="false"><span>View details</span><i aria-hidden="true"></i></button>' : '<a class="card-link" href="'+esc(p.etsy || ETSY_URL)+'" target="_blank" rel="noopener">View on Etsy \u2192</a>')+
+      (hasMore ? '<div class="card-links">'+pageLink(p)+'<a class="card-link" href="'+esc(p.etsy || ETSY_URL)+'" target="_blank" rel="noopener">View on Etsy \u2192</a></div>' : '<a class="card-link" href="'+esc(p.etsy || ETSY_URL)+'" target="_blank" rel="noopener">View on Etsy \u2192</a>')+
       '</div>';
   }
-  document.addEventListener('click', function(e){
-    var b = e.target.closest && e.target.closest('.more-btn'); if(!b) return;
-    var card = b.closest('.card'); if(!card) return;
-    var open = !card.classList.contains('open');
-    card.classList.toggle('open', open);
-    b.setAttribute('aria-expanded', open ? 'true' : 'false');
-    b.querySelector('span').textContent = open ? 'Hide details' : 'View details';
-  });
   function bodyHtml(p){
     var isVid = p.type === 'video';
     if(isVid){
       return '<div class="card-body"><h3>'+esc(p.name)+'</h3>'+(p.sku ? '<div class="sku-line">SKU: '+esc(p.sku)+'</div>' : '')+
         '<p class="card-chat">Love this piece? Tell us what you like, and we will share the price, sizing and options with you personally on WhatsApp.</p>'+ctasHtml(p)+'</div>';
     }
-    var more = (p.description ? '<p class="card-blurb">'+esc(p.description)+'</p>' : '') + specsHtml(p) + pageLink(p) +
-      '<a class="card-link more-etsy" href="'+esc(p.etsy || ETSY_URL)+'" target="_blank" rel="noopener">View on Etsy \u2192</a>';
     return '<div class="card-body"><h3>'+esc(p.name)+'</h3>'+
       (p.sku ? '<div class="sku-line">SKU: '+esc(p.sku)+'</div>' : '')+
-      priceHtml(p)+ctasHtml(p, true)+
-      '<div class="card-more"><div class="card-more-in">'+more+'</div></div></div>';
+      priceHtml(p)+ctasHtml(p, true)+'</div>';
   }
   var slotN = 0;
   function slotHtml(p){
@@ -158,10 +147,17 @@
     var k = String(p.sku||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
     return s + (p.sku ? '-' + k : '');
   }
+  function resolveSlug(p){
+    var s = slugOf(p);
+    if(!SLUGS || SLUGS.indexOf(s) > -1) return s;
+    var k = String(p.sku||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+    if(k){ for(var i = 0; i < SLUGS.length; i++){ var t = SLUGS[i]; if(t.length > k.length && t.slice(-(k.length + 1)) === '-' + k) return t; } }
+    return s;
+  }
   function pageLink(p){
     if(!SLUGS) return '';
-    var s = slugOf(p);
-    return SLUGS.indexOf(s) > -1 ? '<a class="card-link" href="/products/'+s+'.html">Full details page \u2192</a>' : '';
+    var s = resolveSlug(p);
+    return SLUGS.indexOf(s) > -1 ? '<a class="card-link" href="/products/'+s+'.html">Full details \u2192</a>' : '';
   }
   function renderCatalog(products){
     if(SLUGS === null && window.fetch){
