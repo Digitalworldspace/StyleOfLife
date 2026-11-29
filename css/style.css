@@ -1098,3 +1098,18 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .card-links{display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; width:100%; margin-top:2px}
 .card-links .card-link{font-size:.85rem; white-space:nowrap}
 .grid4 .card-links,.grid-4v .card-links{margin-top:0}
+
+/* mobile: two products per row, compact Add to bag pill with its arrow knob */
+@media(max-width:520px){
+  .grid4,.grid-4v{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .grid4 .card-body,.grid-4v .card-body{padding:10px 9px 12px}
+  .grid4 .card-body h3,.grid-4v .card-body h3{font-size:.92rem; line-height:1.25; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+  .grid4 .sku-line,.grid-4v .sku-line{font-size:.68rem}
+  .grid4 .p-amt,.grid-4v .p-amt{font-size:1.05rem}
+  .grid4 .card-ctas,.grid-4v .card-ctas{gap:8px}
+  .grid4 .card-ctas .bag-btn,.grid-4v .card-ctas .bag-btn{padding:0 42px 0 10px!important; min-height:40px; font-size:.68rem; letter-spacing:.03em}
+  .grid4 .card-ctas .bag-btn .bk,.grid-4v .card-ctas .bag-btn .bk{width:30px; height:30px; right:5px; margin-top:-15px}
+  .grid4 .card-ctas .bag-btn .bk svg,.grid-4v .card-ctas .bag-btn .bk svg{width:14px; height:14px}
+  .grid4 .card-links,.grid-4v .card-links{flex-direction:column; align-items:flex-start; gap:4px}
+  .grid4 .card-links .card-link,.grid-4v .card-links .card-link{font-size:.76rem}
+}
