@@ -252,7 +252,9 @@ const LOOSE_SIZES = [['up to 0.80', '0.002'], ['0.80 – 0.90', '0.003'], ['0.90
 const isEnquiry = (p) => !lowPrice(p) && p.category === 'loose-diamonds';  // loose stones: no fixed price, enquire on WhatsApp
 const items = all.filter((p) => p.type !== 'video' && p.name && (lowPrice(p) || isEnquiry(p))).map((p) => ({ ...p, name: noHandmade(p.name), description: noHandmade(p.description), details: noHandmade(p.details), metal: noHandmade(p.metal), stone: noHandmade(p.stone) }));
 const used = new Set();
-items.forEach((p) => { let s = pSlug(p), n = 2, b = s; while (used.has(s)) s = b + '-' + n++; used.add(s); p.slug = s; });
+// Keep the original page address for these products even though their titles changed (owner decision 2026-11-29).
+const PIN_SLUG = { BRC04: 'lab-grown-diamond-tennis-bracelet-mixed-shape-brc04', BRC05: 'lab-grown-diamond-princess-cut-tennis-bracelet-brc05', BRC07: 'lab-grown-diamond-wavy-cuff-bangle-brc07', BRC08: 'lab-grown-diamond-open-heart-bracelet-brc08', BRC19: 'multi-shape-lab-grown-diamond-heart-link-bracelet-brc19', BRC21: 'oval-lab-grown-diamond-tennis-bracelet-brc21', EAR01: 'lab-grown-diamond-butterfly-stud-earrings-ear01', EAR02: 'lab-grown-diamond-flower-cluster-threader-earrings-ear02', EAR03: 'lab-grown-diamond-star-cluster-threader-earrings-ear03', EAR04: 'lab-grown-diamond-dolphin-stud-earrings-ear04', EAR05: 'lab-grown-diamond-flower-stud-earrings-ear05', NCK02: 'diamond-bar-necklace-nck02', NCK04: 'lab-grown-diamond-heart-charm-necklace-nck04' };
+items.forEach((p) => { let s = PIN_SLUG[p.sku] || pSlug(p), n = 2, b = s; while (used.has(s)) s = b + '-' + n++; used.add(s); p.slug = s; });
 
 fs.rmSync(path.join(ROOT, 'products'), { recursive: true, force: true });
 const urls = [['/', 1.0, 'weekly'], ['/jewelry.html', 0.9, 'weekly'], ['/about.html', 0.6, 'monthly']];
