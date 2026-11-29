@@ -974,3 +974,14 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .prod-faq + .gift-guide-link{max-width:760px; margin:18px auto 0; text-align:center;}
 /* RND-20261129-1 */
 .gifts-link{text-align:center; margin:18px 0 0; font-size:.95rem;} .gifts-link a{color:var(--gold-deep); text-decoration:underline;}
+
+/* cart-style buy row: quantity, ADD TO CART, ship estimate; the checkout form opens on click */
+.buy-row{display:flex;align-items:center;gap:12px;margin:18px 0 10px}
+.buy-row .qty{display:flex;align-items:center;border:1px solid #d9d2c4;border-radius:999px;padding:0 6px;background:#fff;height:48px}
+.buy-row .qty button{width:34px;height:34px;border:0;background:transparent;font-size:1.2rem;cursor:pointer;color:#1b1b1b}
+.buy-row .qty input{width:38px;border:0;text-align:center;font:inherit;background:transparent;-moz-appearance:textfield}
+.buy-row .qty input::-webkit-outer-spin-button,.buy-row .qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.buy-row .btn-cart{flex:1;height:48px;border:0;border-radius:999px;background:#2b2f31;color:#fff;font:inherit;font-weight:700;letter-spacing:.03em;cursor:pointer}
+.buy-row .btn-cart:hover{background:#000}
+.ship-est{margin:0 0 14px;padding:12px 14px;background:#efefef;border-radius:8px;font-size:.92rem;line-height:1.5;text-align:center}
+.order-box[hidden]{display:none}

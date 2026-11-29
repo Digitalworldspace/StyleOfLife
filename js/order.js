@@ -15,7 +15,7 @@
       sku: f.dataset.sku || 'NA', product_name: f.dataset.name || 'NA',
       metal: val('metal') || null, size: val('size') || null,
       customer_name: val('name'), email: val('email'), whatsapp: val('whatsapp') || null,
-      country: val('country'), address: val('address') || null, note: val('note') || null
+      country: val('country'), address: val('address') || null, note: ((function(){var q=document.getElementById('qty'),n=q?parseInt(q.value,10)||1:1;return n>1?'Quantity: '+n+(val('note')?'. ':''):'';})() + val('note')) || null
     };
     var btn = f.querySelector('button[type=submit]');
     btn.disabled = true; msg.textContent = 'Sending…';
@@ -31,7 +31,7 @@
       var wa = document.getElementById('order-wa');
       if (wa) {
         var t = 'Hi, I just sent an order request on your website. Product: ' + row.product_name + ' (' + row.sku + ')' +
-          (row.metal ? ', metal: ' + row.metal : '') + (row.size ? ', size: ' + row.size : '') + '. Name: ' + row.customer_name + '.';
+          (row.metal ? ', metal: ' + row.metal : '') + (row.size ? ', size: ' + row.size : '') + (/^Quantity: /.test(row.note||'') ? ', ' + row.note.split('.')[0].toLowerCase() : '') + '. Name: ' + row.customer_name + '.';
         wa.href = wa.dataset.base + '?text=' + encodeURIComponent(t);
       }
       done.scrollIntoView({ behavior: 'smooth', block: 'center' });
