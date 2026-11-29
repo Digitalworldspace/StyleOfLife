@@ -90,6 +90,23 @@
     else { amt.textContent = b.getAttribute('data-price'); from.textContent = 'Price'; if(old) old.style.display = 'none'; }
     fit();
   });
+  function cartBtn(p, cls){
+    if(!p || p.type === 'video' || !window.SOLCart) return '';
+    var v = (p.variants || []).filter(function(x){ return x && x.label; })[0];
+    var pr = v ? money(v.price) : money(p.price);
+    if(!/\d/.test(String(pr || ''))) return '';
+    pr = String(pr).replace(/^\s*(from|starting at|starts at)\s*/i, '');
+    var img = (p.images && p.images[0]) || p.image || '';
+    if(img && typeof img === 'object') img = img.url || img.src || '';
+    return '<button type="button" class="btn btn-sm card-add ' + (cls || '') + '" data-sku="' + esc(p.sku || '') + '" data-name="' + esc(p.name) + '" data-img="' + esc(img) + '" data-url="/products/' + esc(slugOf(p)) + '.html" data-variant="' + esc(v ? v.label : '') + '" data-price="' + esc(pr) + '" data-ship="' + esc(v && v.ship ? v.ship : '') + '">Add to bag</button>';
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.card-add'); if(!b || !window.SOLCart) return;
+    SOLCart.add({ sku: b.dataset.sku, name: b.dataset.name, img: b.dataset.img, url: b.dataset.url, variant: b.dataset.variant, price: b.dataset.price, ship: b.dataset.ship, qty: 1 });
+    b.textContent = 'Added \u2713 View bag'; b.classList.add('added');
+    b.onclick = function(){ location.href = '/cart.html'; };
+    try{ SOLCart.badge(); }catch(err){}
+  });
   function ctasHtml(p, hasMore){
     var ref = p.name + (p.sku ? ' (' + p.sku + ')' : '') + (p.type==='video' && p.video ? ' - https://youtube.com/shorts/'+p.video : '');
     if(p.type === 'video'){
@@ -97,7 +114,7 @@
       return '<div class="card-ctas"><a class="btn btn-whatsapp btn-sm" href="'+waLink(chat)+'" target="_blank" rel="noopener">Chat with us on WhatsApp</a></div>';
     }
     var enquire = "Hi Style Of Life, I'd like to enquire about the " + ref + ".";
-    return '<div class="card-ctas">'+
+    return '<div class="card-ctas">'+ cartBtn(p) +
       '<a class="btn btn-whatsapp btn-sm" href="'+waLink(enquire)+'" target="_blank" rel="noopener">Enquire on WhatsApp</a>'+
       (hasMore ? '<button type="button" class="more-btn" aria-expanded="false"><span>View details</span><i aria-hidden="true"></i></button>' : '<a class="card-link" href="'+esc(p.etsy || ETSY_URL)+'" target="_blank" rel="noopener">View on Etsy \u2192</a>')+
       '</div>';
@@ -351,7 +368,7 @@
         return '<div class="tr-card">' + '<div class="tr-img">' + (p.oldPrice ? '<span class="tr-badge">SALE</span>' : '') + slotHtml(p) + '</div>' +
           '<div class="tr-body"><div class="tr-name" title="'+esc(p.name)+'">'+esc(p.name)+'</div>' +
           '<div class="tr-price">' + (amt ? (p.oldPrice ? '<s>'+esc(p.oldPrice)+'</s>' : '') + '<small>From</small>' + esc(amt) : '<small>Price on request</small>') + '</div>' +
-          '<a class="btn btn-whatsapp btn-sm" href="'+waLink(enq)+'" target="_blank" rel="noopener">Enquire on WhatsApp</a></div></div>';
+          cartBtn(p, 'tr-add') + '<a class="btn btn-whatsapp btn-sm" href="'+waLink(enq)+'" target="_blank" rel="noopener">Enquire on WhatsApp</a></div></div>';
       }).join('');
       initCarousel(track);
     }).catch(function(){ track.innerHTML = ''; });
