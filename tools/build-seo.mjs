@@ -271,6 +271,8 @@ const xmasLine = () => `<p class="xmas-line">Made to order. <span class="xmas-un
 const wristGuide = (name) => `<details class="size-guide wrist-guide"><summary>Find your wrist size</summary><ol><li>Wrap a soft tape or a strip of paper around your wrist, just below the wrist bone.</li><li>Mark the spot where it meets.</li><li>Measure the length in inches.</li></ol><p>Add about half an inch for a comfortable fit. Not sure? Message us your wrist size and we will confirm.</p><a class="btn btn-whatsapp" href="${WA}?text=${encodeURIComponent('Hi, my wrist size is ___ inches. Bracelet: ' + name)}" target="_blank" rel="noopener">Send my wrist size</a></details>`;
 
 // category pages
+// RND-20261129-2: link to the tennis bracelet gift guide from bracelet pages
+const giftGuideLine = '<p class="gift-guide-link">Shopping for a gift? <a href="/guides/tennis-bracelet-gift-for-her.html">Read how to choose size, stone and metal</a></p>';
 const catPages = [];
 for (const [key, cfg] of Object.entries(CATS)) {
   const list = items.filter((p) => p.category === key);
@@ -282,7 +284,7 @@ for (const [key, cfg] of Object.entries(CATS)) {
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>${esc(cfg.short)}</span></nav>
   <div class="section-head"><h1>${esc(cfg.label)}</h1></div>
   ${xmasLine()}
-  <div class="cat-intro">${cfg.intro.map((t) => `<p${/^Christmas gift:/.test(t) ? ' class="xmas-until"' : ''}>${esc(t)}</p>`).join('')}</div>
+  <div class="cat-intro">${cfg.intro.map((t) => `<p${/^Christmas gift:/.test(t) ? ' class="xmas-until"' : ''}>${esc(t)}</p>`).join('')}${key === 'bracelets' ? giftGuideLine : ''}</div>
   <div class="sgrid">${list.map(card).join('\n')}</div>
   ${key === 'rings' ? ringGuide('ring-size-guide') : ''}
   <div class="cat-more">${catNav(key)}</div>
@@ -294,6 +296,32 @@ for (const [key, cfg] of Object.entries(CATS)) {
     faqLd(faq)];
   write(cfg.slug + '.html', page({ title: cfg.title, desc: cfg.desc, urlPath: '/' + cfg.slug + '.html', image: ogImg, schema, body, ch }));
   urls.push(['/' + cfg.slug + '.html', 0.8, 'weekly']);
+}
+// RND-20261129-1: generated page of gifts whose starting price (read from the product data) is $500 or less
+const GIFT_MAX = 500;
+const giftItems = items.filter((p) => !['loose-diamonds', 'custom-design'].includes(p.category) && lowPrice(p) && lowPrice(p) <= GIFT_MAX)
+  .sort((a, b) => (a.category === 'bracelets' ? 0 : 1) - (b.category === 'bracelets' ? 0 : 1) || lowPrice(a) - lowPrice(b));
+const giftsOk = giftItems.length >= 3;
+if (giftsOk) {
+  const bf = (CATS.bracelets && CATS.bracelets.faq) || [];
+  const pick = (q) => bf.find((x) => x[0] === q);
+  const gfaq = [pick('How do I choose the right size?'), ['How long does it take to receive my order?', 'Every piece is made to order in Surat, India, and is usually ready to ship in about 5–8 business days. Delivery is free worldwide and every parcel ships with tracking.'], pick('Which metals can I choose?')].filter(Boolean);
+  const gdesc = 'Jewelry gifts with starting prices under $500 from Style Of Life: bracelets, earrings and necklaces made to order in Surat, India. Free tracked delivery worldwide.';
+  const body = `<section class="section cat-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>Gifts under $500</span></nav>
+  <div class="section-head"><h1>Jewelry Gifts With Starting Prices Under $500</h1></div>
+  ${xmasLine()}
+  <div class="cat-intro"><p>Every piece here has a starting price of $500 or less, with bracelets first. The final price depends on the metal you choose.</p><p>Each piece is made to order in Surat, India, with free tracked delivery worldwide and a gift box included. <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a></p></div>
+  <div class="sgrid">${giftItems.map(card).join('\n')}</div>
+  <div class="cat-more">${catNav('')}</div>
+  <div class="cat-faq"><h2>Gift questions, answered</h2>${gfaq.map(faqItem).join('')}</div>${XMAS_JS}
+</section>`;
+  const gschema = [breadcrumbLd([['Home', '/'], ['Jewelry', '/jewelry.html'], ['Gifts under $500', '/gifts-under-500.html']]),
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Jewelry gifts with starting prices under $500', url: DOMAIN + '/gifts-under-500.html', description: gdesc, isPartOf: { '@id': DOMAIN + '/#website' }, about: { '@id': DOMAIN + '/#store' } },
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Jewelry gifts with starting prices under $500', itemListElement: giftItems.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: DOMAIN + '/products/' + p.slug + '.html', name: p.name })) },
+    faqLd(gfaq)];
+  write('gifts-under-500.html', page({ title: 'Jewelry Gifts With Starting Prices Under $500 | Style Of Life', desc: gdesc, urlPath: '/gifts-under-500.html', image: (giftItems.find((p) => p.image) || {}).image || siteOg, schema: gschema, body, ch }));
+  urls.push(['/gifts-under-500.html', 0.8, 'weekly']);
 }
 function catNav(current) {
   return '<h2>Shop other categories</h2><ul>' + Object.entries(CATS).filter(([k]) => k !== current && items.some((p) => p.category === k)).map(([k, c]) => `<li><a href="/${c.slug}.html">${esc(c.label)}</a></li>`).join('') + '<li><a href="/jewelry.html">All jewelry</a></li></ul>';
@@ -309,7 +337,15 @@ for (const p of items) {
   const gal = [p.image, ...(p.images || [])].filter((u, i, a) => u && a.indexOf(u) === i);
   const desc = trim((p.description ? p.description.replace(/\.$/, '') + '. ' : '') + (lo ? `Made to order in 925 silver, 9K, 14K or 18K gold. From ${money(lo)}. Free worldwide delivery.` : 'Enquire on WhatsApp for today\'s price. Free worldwide delivery.'), 158);
   const title = trim(`${p.name} | ${catLabel} | Style Of Life`, 70);
-  const related = items.filter((q) => q.category === p.category && q !== p).slice(0, 4);
+  let related = items.filter((q) => q.category === p.category && q !== p);
+  if (p.category === 'bracelets') {
+    // RND-20261129-3: nearest alternatives first: same stone family (lab grown diamond vs moissanite/colorstone), then closest starting price. Prices come from the data.
+    const fam = (x) => (/lab grown diamond/i.test(`${x.name} ${x.stone || ''}`) && !/moissanite/i.test(`${x.name} ${x.stone || ''}`) ? 'diamond' : 'other');
+    const base = lowPrice(p), myFam = fam(p);
+    const dist = (x) => (base && lowPrice(x) ? Math.abs(lowPrice(x) - base) : Infinity);
+    related.sort((a, b) => (fam(a) === myFam ? 0 : 1) - (fam(b) === myFam ? 0 : 1) || dist(a) - dist(b));
+  }
+  related = related.slice(0, 4);
   const waText = encodeURIComponent(`Hi Style Of Life, I'm interested in ${p.name}${p.sku ? ' (SKU ' + p.sku + ')' : ''}.${p.category === 'bracelets' ? ' My wrist size is ___ inches.' : ''}`);
   const pfaq = productFaq(p, lo, hi);
   // RND-20261122-1: only lines that are true for this piece (certificate line only for SGL certified lab grown diamond pieces)
@@ -373,6 +409,7 @@ for (const p of items) {
     </div>
   </div>
   <div class="cat-faq prod-faq"><h2>Questions about this piece, answered</h2>${pfaq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div>
+  ${p.category === 'bracelets' ? giftGuideLine : ''}
   ${related.length ? `<div class="prod-related"><h2>More ${esc(catLabel.toLowerCase())}</h2><div class="sgrid">${related.map(card).join('\n')}</div></div>` : ''}
   <script>(function(){if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var q=[['.prod-media','l'],['.prod-info > *','u'],['.prod-faq','u'],['.prod-related h2','u'],['.prod-related .card, .prod-related .sgrid > *','z']],n=[];q.forEach(function(a){[].forEach.call(document.querySelectorAll(a[0]),function(el,i){if(el.className&&String(el.className).indexOf('rv')>-1)return;el.classList.add('rv','rv-'+a[1]);el.style.transitionDelay=Math.min(i,6)*90+'ms';n.push(el);});});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});n.forEach(function(el){io.observe(el);});})();</script>
 </section>`;
@@ -396,7 +433,7 @@ const giftCardHtml = (() => {
   const glo = lowPrice(g), img = [g.image, ...(g.images || [])].find(Boolean);
   if (!glo || !img) return '';
   const wa = `${WA}?text=${encodeURIComponent('Hi, I want the ' + g.name + ' (BRC18) as a Christmas gift')}`;
-  return `<section class="gift-card xmas-until" aria-label="Christmas gift pick"><a class="gc-img" href="/products/${g.slug}.html"><img src="${esc(img)}" alt="${esc(g.name)} BRC18" width="320" height="320" loading="lazy"></a><div class="gc-body"><span class="gc-kicker">Christmas gift pick</span><h2>${esc(g.name)}</h2><p class="gc-price">From ${money(glo)}</p><p class="gc-note">Made to order. Order by Dec 10 for Christmas. Free tracked delivery. Gift box included.</p><div class="gc-btns"><a class="btn btn-primary btn-sm" href="/products/${g.slug}.html">View bracelet</a><a class="btn btn-whatsapp btn-sm" href="${wa}" target="_blank" rel="noopener">Ask on WhatsApp</a></div><p class="gc-links"><a href="/diamond-bracelets.html">See all bracelets</a> <span aria-hidden="true">·</span> <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a></p></div></section>${XMAS_JS}`;
+  return `<section class="gift-card xmas-until" aria-label="Christmas gift pick"><a class="gc-img" href="/products/${g.slug}.html"><img src="${esc(img)}" alt="${esc(g.name)} BRC18" width="320" height="320" loading="lazy"></a><div class="gc-body"><span class="gc-kicker">Christmas gift pick</span><h2>${esc(g.name)}</h2><p class="gc-price">From ${money(glo)}</p><p class="gc-note">Made to order. Order by Dec 10 for Christmas. Free tracked delivery. Gift box included.</p><div class="gc-btns"><a class="btn btn-primary btn-sm" href="/products/${g.slug}.html">View bracelet</a><a class="btn btn-whatsapp btn-sm" href="${wa}" target="_blank" rel="noopener">Ask on WhatsApp</a></div><p class="gc-links"><a href="/diamond-bracelets.html">See all bracelets</a> <span aria-hidden="true">·</span> <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a>${giftsOk ? ' <span aria-hidden="true">·</span> <a href="/gifts-under-500.html">Gifts under $500</a>' : ''}</p></div></section>${XMAS_JS}`;
 })();
 const catLinksHtml = catPages.length ? '<ul class="catlinks">' + catPages.map((c) => `<li><a href="/${c.cfg.slug}.html">${esc(c.cfg.label)}</a></li>`).join('') + '</ul>' : '';
 // RND-20261128-1: bracelets first, photo tiles (first product photo of each category, read from the data)
@@ -404,7 +441,7 @@ const TILE_ORDER = ['bracelets', 'initial-necklaces', 'necklaces', 'earrings', '
 const catTilesHtml = catPages.length ? '<ul class="cat-tiles">' + [...catPages].sort((a, b) => (TILE_ORDER.indexOf(a.key) + 1 || 99) - (TILE_ORDER.indexOf(b.key) + 1 || 99)).map((c) => {
   const im = (c.list.find((p) => p.image) || {}).image;
   return `<li><a href="/${c.cfg.slug}.html">${im ? `<img src="${esc(im)}" alt="${esc(c.cfg.label)}" width="300" height="300" loading="lazy">` : ''}<span>${esc(c.cfg.label)}</span></a></li>`;
-}).join('') + '</ul>' : '';
+}).join('') + '</ul>' + (giftsOk ? '<p class="gifts-link">Shopping for a gift? <a href="/gifts-under-500.html">Jewelry gifts with starting prices under $500</a></p>' : '') : '';
 // RND-20261128-3: bracelet starting price card, price read from the product data (never typed by hand)
 const braceletPriceHtml = (() => {
   const lows = items.filter((p) => p.category === 'bracelets').map(lowPrice).filter(Boolean);
@@ -613,7 +650,7 @@ write('llms.txt', `# Style Of Life
 - [Privacy](${DOMAIN}/privacy.html): which analytics tools the site uses and how to opt out
 - [Contact](${DOMAIN}/contact.html): business name, owner, address, phone, WhatsApp and email
 - [Terms](${DOMAIN}/terms.html): how ordering, payment and delivery work
-- [Buyer guides](${DOMAIN}/guides/): plain-language answers about lab grown diamond, moissanite and jewelry metals
+${giftsOk ? `- [Gifts under $500](${DOMAIN}/gifts-under-500.html): made-to-order gifts with starting prices of $500 or less\n` : ''}- [Buyer guides](${DOMAIN}/guides/): plain-language answers about lab grown diamond, moissanite and jewelry metals
 ${GUIDES.map((g) => `- [${g.short}](${DOMAIN}/guides/${g.slug}.html): ${g.teaser}`).join('\n')}
 ${catPages.map(catLine).join('\n')}
 
