@@ -8,7 +8,9 @@
     "initial-necklaces": "Initial Necklaces", "necklaces": "Necklaces", "custom-design": "Custom Design", "loose-diamonds": "Loose Diamonds",
     "bracelets": "Bracelets", "rings": "Rings", "earrings": "Earrings", "nose-pins": "Nose Pins", "signature-pieces": "Signature Pieces"
   };
-  var CAT_ORDER = ["initial-necklaces", "necklaces", "custom-design", "loose-diamonds", "bracelets", "rings", "earrings", "nose-pins", "signature-pieces"];
+  var CAT_ORDER = ["necklaces", "custom-design", "loose-diamonds", "bracelets", "rings", "earrings", "initial-necklaces", "nose-pins", "signature-pieces"];
+  var LAST_CATS = ["initial-necklaces", "nose-pins"];  // shown at the very end; the main jewelry is mixed in "All"
+  var MIX = null;  // random order of the main jewelry, picked once per visit
 
   function esc(s){
     return String(s==null?"":s).replace(/[&<>"']/g, function(c){
@@ -236,6 +238,18 @@
     });
     var order = catList().map(function(c){ return c.key; }).filter(function(c){ return byCat[c]; });
     var html = '';
+    if(ACTIVE === 'all' && !QUERY){
+      if(!MIX){
+        MIX = ALL.filter(function(p){ return LAST_CATS.indexOf(p.category) === -1 && p.type !== 'video'; });
+        for(var i = MIX.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var tmp = MIX[i]; MIX[i] = MIX[j]; MIX[j] = tmp; }
+      }
+      if(MIX.length){
+        html += '<div class="cat-head reveal" id="all-jewelry">Jewelry</div>\n<div class="grid4 reveal-stagger" style="margin-bottom:56px;">\n';
+        MIX.forEach(function(p){ html += photoCard(p) + '\n'; });
+        html += '</div>\n';
+      }
+      order = order.filter(function(c){ return LAST_CATS.indexOf(c) !== -1; });
+    }
     order.forEach(function(cat){
       var items = byCat[cat];
       var hasVideo = items.some(function(p){ return p.type === 'video'; });
