@@ -141,7 +141,7 @@
             return saveOrder(rows, 3).then(function () { finish(true); }, function () { finish(false); });
           });
         },
-        onError: function () { msg.textContent = 'The payment could not be completed. You were not charged. Please try again, or send an order request below.'; },
+        onError: function (err) { var m = ''; try { m = String((err && (err.message || err.name)) || err || '').replace(/\s+/g, ' ').slice(0, 300); } catch (x) {} try { console.error('PayPal error', err); } catch (x) {} msg.textContent = 'The payment could not be completed. You were not charged. Please try again, or send an order request below.' + (m ? ' (' + m + ')' : ''); },
         onCancel: function () { msg.textContent = 'Payment cancelled. Your bag is saved.'; }
       }).render('#paypal-box');
     };
