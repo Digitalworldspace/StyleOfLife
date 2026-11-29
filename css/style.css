@@ -1070,3 +1070,11 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .tr-body{flex:1;display:flex;flex-direction:column}
 .tr-body .tr-price{margin-bottom:12px}
 .tr-body .tr-add,.tr-body > .btn{margin-top:auto;margin-bottom:0}
+
+/* equal cards on the catalog */
+.grid4 .card,.grid-4v .card{display:flex;flex-direction:column;height:100%}
+.grid4 .card .slot,.grid-4v .card .slot,.grid4 .card-art-photo,.grid-4v .card-art-photo{aspect-ratio:1/1;overflow:hidden;position:relative}
+.grid4 .card .slot img,.grid-4v .card .slot img{width:100%;height:100%;object-fit:cover;display:block}
+.grid4 .card-body,.grid-4v .card-body{display:flex;flex-direction:column;flex:1}
+.grid4 .card-ctas,.grid-4v .card-ctas{margin-top:auto}
+.grid4 .card-ctas .card-add,.grid-4v .card-ctas .card-add{width:100%}

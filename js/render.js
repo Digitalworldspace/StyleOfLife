@@ -137,7 +137,7 @@
       '<a class="card-link more-etsy" href="'+esc(p.etsy || ETSY_URL)+'" target="_blank" rel="noopener">View on Etsy \u2192</a>';
     return '<div class="card-body"><h3>'+esc(p.name)+'</h3>'+
       (p.sku ? '<div class="sku-line">SKU: '+esc(p.sku)+'</div>' : '')+
-      priceHtml(p)+variantsHtml(p)+ctasHtml(p, true)+
+      priceHtml(p)+ctasHtml(p, true)+
       '<div class="card-more"><div class="card-more-in">'+more+'</div></div></div>';
   }
   var slotN = 0;
