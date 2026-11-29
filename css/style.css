@@ -1078,3 +1078,18 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .grid4 .card-body,.grid-4v .card-body{display:flex;flex-direction:column;flex:1}
 .grid4 .card-ctas,.grid-4v .card-ctas{margin-top:auto}
 .grid4 .card-ctas .card-add,.grid-4v .card-ctas .card-add{width:100%}
+
+/* pill add-to-bag button with arrow knob */
+.bag-btn{position:relative;display:flex!important;align-items:center;justify-content:center;width:100%;min-height:52px;padding:0 64px 0 22px!important;border:0;border-radius:999px!important;background:#2b2f31!important;color:#fff!important;font:inherit;font-size:.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;overflow:hidden;isolation:isolate;transition:transform .2s,box-shadow .3s;margin-bottom:8px}
+.bag-btn::before{content:"";position:absolute;inset:0;background:#2e7d32;transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.bag-btn .bk{position:absolute;right:6px;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;background:#fff;color:#2b2f31;display:flex;align-items:center;justify-content:center;transition:transform .55s cubic-bezier(.2,.7,.2,1),color .3s}
+.bag-btn:hover .bk svg{animation:bkNudge .7s ease infinite}
+.bag-btn:hover{box-shadow:0 10px 22px rgba(0,0,0,.22)}
+.bag-btn:active{transform:scale(.98)}
+.bag-btn.went::before{transform:scaleX(1)}
+.bag-btn.went .bk{transform:translateX(-12px) rotate(360deg);color:#2e7d32}
+@keyframes bkNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+.bag-fly{position:fixed;z-index:9999;width:34px;height:34px;border-radius:50%;background:#2e7d32 center/cover no-repeat;border:2px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .85s cubic-bezier(.5,-.2,.6,1),opacity .85s;pointer-events:none}
+.cart-link.bump{animation:bagBump .5s ease}
+@keyframes bagBump{0%{transform:scale(1)}35%{transform:scale(1.35) rotate(-8deg)}70%{transform:scale(.95)}100%{transform:scale(1)}}
+.buy-row .btn-cart.bag-btn{height:auto;min-height:56px;flex:1;margin-bottom:0}

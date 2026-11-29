@@ -23,6 +23,24 @@
   var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function fmt(d) { return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear(); }
   function ship(a, b) { var x = document.getElementById(a), y = document.getElementById(b); if (x) x.textContent = fmt(wd(5)); if (y) y.textContent = fmt(wd(8)); }
-  window.SOLCart = { get: get, set: set, add: add, count: count, num: num, ship: ship, badge: badge };
+  function pop(btn) {
+    if (!btn || btn.classList.contains('went')) return;
+    btn.classList.add('went');
+    var t = btn.querySelector('.bt'); if (t) { btn.dataset.t = t.textContent; t.textContent = 'Added to bag'; }
+    var k = btn.querySelector('.bk'); if (k) k.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    var src = btn.dataset.img, r = btn.getBoundingClientRect();
+    var fly = document.createElement('div'); fly.className = 'bag-fly';
+    fly.style.cssText = 'left:' + (r.right - 34) + 'px;top:' + (r.top + r.height / 2 - 17) + 'px;' + (src ? 'background-image:url("' + String(src).replace(/"/g, '') + '")' : '');
+    document.body.appendChild(fly);
+    setTimeout(function () {
+      var a = document.querySelector('.cart-link'), q = a ? a.getBoundingClientRect() : { left: window.innerWidth - 60, top: 14, width: 30, height: 30 };
+      fly.style.transform = 'translate(' + (q.left + q.width / 2 - r.right + 17) + 'px,' + (q.top + q.height / 2 - r.top - r.height / 2) + 'px) scale(.25)';
+      fly.style.opacity = '.2';
+    }, 30);
+    setTimeout(function () { fly.remove(); var a = document.querySelector('.cart-link'); if (a) { a.classList.remove('bump'); void a.offsetWidth; a.classList.add('bump'); } }, 900);
+    setTimeout(function () { btn.classList.remove('went'); if (t) t.textContent = btn.dataset.t || 'Add to bag'; if (k) k.innerHTML = ARROW; }, 2600);
+  }
+  var ARROW = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  window.SOLCart = { pop: pop, get: get, set: set, add: add, count: count, num: num, ship: ship, badge: badge };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', badge); else badge();
 })();

@@ -98,14 +98,13 @@
     pr = String(pr).replace(/^\s*(from|starting at|starts at)\s*/i, '');
     var img = (p.images && p.images[0]) || p.image || '';
     if(img && typeof img === 'object') img = img.url || img.src || '';
-    return '<button type="button" class="btn btn-sm card-add ' + (cls || '') + '" data-sku="' + esc(p.sku || '') + '" data-name="' + esc(p.name) + '" data-img="' + esc(img) + '" data-url="/products/' + esc(slugOf(p)) + '.html" data-variant="' + esc(v ? v.label : '') + '" data-price="' + esc(pr) + '" data-ship="' + esc(v && v.ship ? v.ship : '') + '">Add to bag</button>';
+    return '<button type="button" class="btn btn-sm card-add bag-btn ' + (cls || '') + '" data-sku="' + esc(p.sku || '') + '" data-name="' + esc(p.name) + '" data-img="' + esc(img) + '" data-url="/products/' + esc(slugOf(p)) + '.html" data-variant="' + esc(v ? v.label : '') + '" data-price="' + esc(pr) + '" data-ship="' + esc(v && v.ship ? v.ship : '') + '"><span class="bt">Add to bag</span><span class="bk" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>';
   }
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('.card-add'); if(!b || !window.SOLCart) return;
     SOLCart.add({ sku: b.dataset.sku, name: b.dataset.name, img: b.dataset.img, url: b.dataset.url, variant: b.dataset.variant, price: b.dataset.price, ship: b.dataset.ship, qty: 1 });
-    b.textContent = 'Added \u2713 View bag'; b.classList.add('added');
-    b.onclick = function(){ location.href = '/cart.html'; };
     try{ SOLCart.badge(); }catch(err){}
+    SOLCart.pop(b);
   });
   function ctasHtml(p, hasMore){
     var ref = p.name + (p.sku ? ' (' + p.sku + ')' : '') + (p.type==='video' && p.video ? ' - https://youtube.com/shorts/'+p.video : '');
