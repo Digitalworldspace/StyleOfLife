@@ -1,0 +1,69 @@
+/* Cart page: list, change, remove, then send all items as one order request. */
+(function () {
+  var C = window.SOLCart, cfg = window.SOL_CONFIG || {};
+  var list = document.getElementById('cart-list'), empty = document.getElementById('cart-empty'), wrap = document.getElementById('cart-wrap');
+  var sub = document.getElementById('cart-sub'), form = document.getElementById('cart-form'), msg = form.querySelector('.of-msg'), done = document.getElementById('cart-done');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function money(n) { return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function draw() {
+    var a = C.get();
+    wrap.hidden = !a.length; empty.hidden = !!a.length;
+    list.innerHTML = a.map(function (it, i) {
+      var line = C.num(it.price) * (it.qty || 1);
+      return '<li class="ci" data-i="' + i + '">' +
+        (it.img ? '<a href="' + esc(it.url) + '"><img src="' + esc(it.img) + '" alt="' + esc(it.name) + '" width="96" height="96"></a>' : '') +
+        '<div class="ci-main"><a class="ci-name" href="' + esc(it.url) + '">' + esc(it.name) + '</a>' +
+        '<div class="ci-meta">' + (it.variant ? esc(it.variant) + ' &middot; ' : '') + esc(it.price || '') + ' each</div>' +
+        '<label class="ci-size">Size or length (if needed)<input data-f="size" maxlength="40" value="' + esc(it.size || '') + '" placeholder="ring size, wrist size, chain length"></label>' +
+        '<div class="ci-row"><div class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">&minus;</button><input data-f="qty" type="number" min="1" max="10" value="' + (it.qty || 1) + '" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div>' +
+        '<b class="ci-line">' + (line ? money(line) : '') + '</b><button type="button" class="ci-rm" data-rm="1">Remove</button></div></div></li>';
+    }).join('');
+    var t = a.reduce(function (s, it) { return s + C.num(it.price) * (it.qty || 1); }, 0);
+    sub.textContent = t ? money(t) : '';
+    C.badge();
+  }
+  list.addEventListener('click', function (e) {
+    var li = e.target.closest('.ci'); if (!li) return;
+    var a = C.get(), it = a[+li.dataset.i]; if (!it) return;
+    var q = e.target.closest('[data-q]'), rm = e.target.closest('[data-rm]');
+    if (q) { it.qty = Math.max(1, Math.min(10, (it.qty || 1) + parseInt(q.dataset.q, 10))); C.set(a); draw(); }
+    if (rm) { li.classList.add('ci-out'); setTimeout(function () { a.splice(+li.dataset.i, 1); C.set(a); draw(); }, 220); }
+  });
+  list.addEventListener('change', function (e) {
+    var li = e.target.closest('.ci'); if (!li) return;
+    var a = C.get(), it = a[+li.dataset.i]; if (!it) return;
+    if (e.target.dataset.f === 'size') { it.size = e.target.value.trim(); C.set(a); }
+    if (e.target.dataset.f === 'qty') { it.qty = Math.max(1, Math.min(10, parseInt(e.target.value, 10) || 1)); C.set(a); draw(); }
+  });
+  function val(n) { var e = form.elements[n]; return e ? String(e.value || '').trim() : ''; }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (val('website')) return;
+    var a = C.get(); if (!a.length) return;
+    if (!form.checkValidity()) { msg.textContent = 'Please fill your name, email and country.'; form.reportValidity && form.reportValidity(); return; }
+    if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) { msg.textContent = 'Sorry, ordering is not available right now. Please use WhatsApp.'; return; }
+    var ref = 'C' + Date.now().toString(36).toUpperCase();
+    var rows = a.map(function (it) {
+      var note = 'Cart ' + ref + (a.length > 1 ? ' (' + a.length + ' items)' : '') + (it.qty > 1 ? '. Quantity: ' + it.qty : '') + (val('note') ? '. ' + val('note') : '');
+      return { sku: it.sku || 'NA', product_name: it.name || 'NA', metal: it.variant || null, size: it.size || null, customer_name: val('name'), email: val('email'), whatsapp: val('whatsapp') || null, country: val('country'), address: val('address') || null, note: note };
+    });
+    var btn = form.querySelector('button[type=submit]'); btn.disabled = true; msg.textContent = 'Sending…';
+    fetch(cfg.SUPABASE_URL + '/rest/v1/order_requests', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: cfg.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + cfg.SUPABASE_ANON_KEY, Prefer: 'return=minimal' },
+      body: JSON.stringify(rows)
+    }).then(function (r) {
+      if (!r.ok) throw new Error('bad');
+      var lines = a.map(function (it) { return it.name + ' (' + it.sku + ')' + (it.variant ? ', ' + it.variant : '') + (it.size ? ', size ' + it.size : '') + ', qty ' + (it.qty || 1); });
+      var t = a.reduce(function (s, it) { return s + C.num(it.price) * (it.qty || 1); }, 0);
+      C.set([]);
+      wrap.hidden = true; done.hidden = false;
+      document.getElementById('cart-ref').textContent = ref;
+      var pp = document.getElementById('cart-paypal'); if (pp && cfg.PAYPAL_URL) { pp.href = cfg.PAYPAL_URL; pp.hidden = false; }
+      var wa = document.getElementById('cart-wa');
+      wa.href = wa.dataset.base + '?text=' + encodeURIComponent('Hi, I just sent an order request on your website (ref ' + ref + '). Items: ' + lines.join('; ') + (t ? '. Total: ' + money(t) : '') + '. Name: ' + val('name') + '.');
+      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }).catch(function () { btn.disabled = false; msg.textContent = 'Sorry, we could not send your request. Please try again or use WhatsApp.'; });
+  });
+  C.ship('se-a', 'se-b'); draw();
+})();
