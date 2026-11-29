@@ -7,7 +7,7 @@
   function ev(n,p){ try{ if(typeof gtag==='function'){ p=p||{}; p.transport_type='beacon'; gtag('event',n,p); } }catch(e){} }
   function xmasOpen(){ return new Date() < new Date(2026,11,11); }
   function perks(){
-    var li=['Free tracked delivery worldwide','Gift box included','Made to order, ships in about 5–8 business days'];
+    var li=['Tracked delivery worldwide','Gift box included','Made to order, ships in about 5–8 business days'];
     if(xmasOpen()) li.push('Order by Dec 10 for Christmas');
     return '<ul>'+li.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
   }

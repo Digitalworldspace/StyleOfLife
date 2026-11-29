@@ -1057,3 +1057,5 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 @media(prefers-reduced-motion:reduce){.v-chip{transition:none}}
 
 .cart-sh{opacity:.85;font-size:.95em}.cart-disc b{color:#2e7d32}.cart-tot{border-top:1px solid #ddd;margin-top:6px;padding-top:8px;font-size:1.1em}
+
+.ship-line{margin:4px 0 10px;font-size:.95em}
