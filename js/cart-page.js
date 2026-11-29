@@ -20,9 +20,9 @@
     }).join('');
     var t = a.reduce(function (s, it) { return s + C.num(it.price) * (it.qty || 1); }, 0);
     sub.textContent = t ? money(t) : '';
-    var SHIP = 40, sh = t ? SHIP : 0;
+    var sh = a.reduce(function (s2, it) { return s2 + C.num(it.ship) * (it.qty || 1); }, 0);
     var e1 = document.getElementById('cart-ship'), e2 = document.getElementById('cart-disc'), e3 = document.getElementById('cart-total');
-    if (e1) e1.textContent = sh ? money(sh) : '';
+    if (e1) e1.textContent = t ? (sh ? money(sh) : 'Free') : '';
         if (e3) e3.textContent = t ? money(t + sh) : '';
     C.badge();
   }

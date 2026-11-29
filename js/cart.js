@@ -7,7 +7,7 @@
   function num(s) { var m = String(s || '').replace(/,/g, '').match(/[0-9]+(\.[0-9]+)?/); return m ? parseFloat(m[0]) : 0; }
   function add(it) {
     var a = get(), f = a.filter(function (x) { return x.sku === it.sku && x.variant === it.variant; })[0];
-    if (f) f.qty = Math.min(10, (f.qty || 1) + (it.qty || 1)); else a.push({ sku: it.sku, name: it.name, img: it.img, url: it.url, variant: it.variant || '', price: it.price || '', qty: it.qty || 1, size: '' });
+    if (f) f.qty = Math.min(10, (f.qty || 1) + (it.qty || 1)); else a.push({ sku: it.sku, name: it.name, img: it.img, url: it.url, variant: it.variant || '', price: it.price || '', ship: it.ship || '', qty: it.qty || 1, size: '' });
     set(a);
   }
   function badge() {
