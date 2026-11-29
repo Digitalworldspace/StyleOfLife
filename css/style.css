@@ -1066,3 +1066,7 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .tr-price s{flex-basis:100%;margin:0 0 2px!important}
 .tr-name{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.6em;line-height:1.3}
 @media(max-width:760px){.tr-price{font-size:1rem}.tr-body{padding:12px 10px 14px}.tr-body .btn{padding-left:8px;padding-right:8px}}
+.tr-card{display:flex;flex-direction:column}
+.tr-body{flex:1;display:flex;flex-direction:column}
+.tr-body .tr-price{margin-bottom:12px}
+.tr-body .tr-add,.tr-body > .btn{margin-top:auto;margin-bottom:0}
