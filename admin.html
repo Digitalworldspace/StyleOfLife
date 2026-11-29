@@ -207,8 +207,26 @@
         <div class="hint">Order requests from the website bag and checkout. Items sent together in one bag are shown as one order. Change the status as you work on it.</div>
         <div class="toolbar">
           <select id="o-filter"><option value="all">All orders</option><option value="new">New</option><option value="confirmed">Confirmed</option><option value="paid">Paid</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select>
+          <select id="o-src"><option value="all">All sources</option><option value="website">Website</option><option value="etsy">Etsy</option><option value="offline">Offline</option></select>
           <input type="text" id="o-search" placeholder="Search name, email, product, SKU">
+          <button class="btn btn-sm" id="o-add">+ Add Etsy / offline order</button>
           <button class="btn btn-line btn-sm" id="o-refresh">Refresh</button>
+        </div>
+        <div id="oform" class="card" hidden style="margin:10px 0">
+          <div class="row">
+            <div><label>Source</label><select id="of-src"><option value="etsy">Etsy</option><option value="offline">Offline</option></select></div>
+            <div><label>Customer name</label><input type="text" id="of-name"></div>
+            <div><label>WhatsApp / contact</label><input type="text" id="of-contact"></div>
+            <div><label>Country</label><input type="text" id="of-country"></div>
+          </div>
+          <div class="row">
+            <div><label>Items (what we make)</label><input type="text" id="of-items" placeholder="e.g. BRC18 Tennis Bracelet 14K x1"></div>
+            <div><label>Amount (USD)</label><input type="text" id="of-amount"></div>
+            <div><label>Etsy order no. (optional)</label><input type="text" id="of-ext"></div>
+            <div><label>Status</label><select id="of-st"><option value="paid">Paid</option><option value="new">New</option><option value="confirmed">Confirmed</option></select></div>
+          </div>
+          <label>Note</label><input type="text" id="of-note">
+          <p><button class="btn btn-sm" id="of-save">Save order</button></p>
         </div>
         <div id="olist"></div>
       </div>
@@ -670,6 +688,7 @@
   //  ORDERS
   // =====================================================
   var orders = [];
+  var SRC = { website:'Website', etsy:'Etsy', offline:'Offline' };
   var ST = { 'new':'New', confirmed:'Confirmed', paid:'Paid', shipped:'Shipped', delivered:'Delivered', cancelled:'Cancelled' };
   function loadOrders(){
     return arpc('admin_list_orders').then(function(rows){ orders = rows || []; renderOrders(); }).catch(fail);
@@ -689,6 +708,7 @@
     var groups = orderGroups().filter(function(g){
       var st = g.first.status || 'new';
       if(f !== 'all' && st !== f) return false;
+      if($('o-src').value !== 'all' && (g.first.source || 'website') !== $('o-src').value) return false;
       if(!q) return true;
       var hay = g.rows.map(function(o){ return [o.customer_name, o.email, o.whatsapp, o.country, o.product_name, o.sku, o.note].join(' '); }).join(' ').toLowerCase();
       return q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
@@ -716,7 +736,7 @@
         '<b>Note</b><span>' + esc(note || '-') + '</span></div>' +
         '<div class="ord-act"><label style="margin:0">Status</label><select data-a="status">' +
         Object.keys(ST).map(function(k){ return '<option value="' + k + '"' + (k === st ? ' selected' : '') + '>' + ST[k] + '</option>'; }).join('') + '</select>' +
-        (wa ? '<a class="btn btn-green btn-sm" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent('Hi ' + o.customer_name + ', thank you for your order request at Style Of Life. ') + '">Message on WhatsApp</a>' : '') +
+        (wa ? '<a class="btn btn-green btn-sm" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(st === 'new' ? 'Hi ' + o.customer_name + ', thank you for your order request at Style Of Life. ' : 'Hi ' + o.customer_name + ', your payment is received and your order is confirmed. We will now make it for you and share the tracking details once it ships. Thank you! - Style Of Life') + '">' + (st === 'new' ? 'Message on WhatsApp' : 'Send confirmation (WhatsApp)') + '</a>' : '') + (/@/.test(o.email || '') && !/@offline$/.test(o.email) && st !== 'new' ? ' <a class="btn btn-line btn-sm" href="mailto:' + esc(o.email) + '?subject=' + encodeURIComponent('Your Style Of Life order is confirmed') + '&body=' + encodeURIComponent('Hi ' + o.customer_name + ',\n\nYour payment is received and your order is confirmed. We will now make it for you and share the tracking details once it ships.\n\nThank you!\nStyle Of Life') + '">Send confirmation (Email)</a>' : '') +
         '</div></div>';
     }).join('');
   }
@@ -727,6 +747,32 @@
     Promise.all(g.rows.map(function(r){ return arpc('admin_set_order_status', { p_id: r.id, p_status: val }); }))
       .then(function(){ toast('Status: ' + ST[val]); loadOrders(); }).catch(function(err){ fail(err); loadOrders(); });
   });
+  $('o-src').addEventListener('change', renderOrders);
+  $('o-add').addEventListener('click', function(){ $('oform').hidden = !$('oform').hidden; });
+  $('of-save').addEventListener('click', function(){
+    var amt = parseFloat($('of-amount').value);
+    arpc('admin_add_order', { p_source:$('of-src').value, p_name:$('of-name').value, p_items:$('of-items').value, p_amount:isNaN(amt)?null:amt, p_contact:$('of-contact').value, p_country:$('of-country').value, p_note:$('of-note').value, p_status:$('of-st').value, p_external_id:$('of-ext').value || null })
+      .then(function(){ toast('Order added'); ['of-name','of-contact','of-country','of-items','of-amount','of-ext','of-note'].forEach(function(i){ $(i).value=''; }); $('oform').hidden = true; loadOrders(); }).catch(fail);
+  });
+  // notification for new website orders
+  var seenNew = null;
+  function notifyCheck(){
+    arpc('admin_list_orders').then(function(rows){
+      orders = rows || [];
+      var ids = orders.filter(function(o){ return (o.status || 'new') === 'new' && (o.source || 'website') === 'website'; }).map(function(o){ return o.id; });
+      if(seenNew !== null){
+        var fresh = ids.filter(function(i){ return seenNew.indexOf(i) === -1; });
+        if(fresh.length){
+          toast('New order received!');
+          try{ new (window.AudioContext||window.webkitAudioContext)().resume(); var a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA='); a.play().catch(function(){}); }catch(e){}
+          try{ if(window.Notification && Notification.permission === 'granted') new Notification('Style Of Life: new order', { body: fresh.length + ' new order(s) received' }); }catch(e){}
+        }
+      }
+      seenNew = ids; renderOrders();
+    }).catch(function(){});
+  }
+  try{ if(window.Notification && Notification.permission === 'default') Notification.requestPermission(); }catch(e){}
+  setInterval(notifyCheck, 60000); notifyCheck();
   $('o-filter').addEventListener('change', renderOrders);
   $('o-search').addEventListener('input', renderOrders);
   $('o-refresh').addEventListener('click', loadOrders);
