@@ -207,6 +207,13 @@ ${ch.tail}`;
 // ---------- 4. building blocks ----------
 const pSlug = (p) => slugify(p.name).slice(0, 70).replace(/-+$/, '') + (p.sku ? '-' + slugify(p.sku) : '');
 const lowPrice = (p) => { const n = [].concat(...(p.variants || []).map((v) => num(v.price)), num(p.price)); return n.length ? Math.min(...n) : null; };
+// RND-20261130-1: the "From" price shown to buyers is the lowest price among the real metals (925 silver, 9K, 14K, 18K).
+// Alloy / American Diamond options stay listed as their own row but never set the headline. Prices are only read from the data.
+const isSimulantVariant = (v) => /american diamond|alloy/i.test((v && v.label) || '');
+const fromPrice = (p) => {
+  const real = [].concat(...(p.variants || []).filter((v) => v && v.label && !isSimulantVariant(v)).map((v) => num(v.price)));
+  return real.length ? Math.min(...real) : lowPrice(p);
+};
 const highPrice = (p) => { const n = [].concat(...(p.variants || []).map((v) => num(v.price)), num(p.price)); return n.length ? Math.max(...n) : null; };
 const money = (n) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const bullets = (d) => String(d || '').split(/\r?\n/).map((l) => l.replace(/^[\s\-•*]+/, '').trim()).filter(Boolean);
@@ -214,7 +221,7 @@ const breadcrumbLd = (items) => ({ '@context': 'https://schema.org', '@type': 'B
 const faqLd = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((q) => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) });
 
 function card(p) {
-  const lo = lowPrice(p);
+  const lo = fromPrice(p);
   return `<article class="scard">
   <a class="scard-img" href="/products/${p.slug}.html">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.alt || p.name)}" loading="lazy" width="600" height="600">` : '<span class="scard-ph" aria-hidden="true"></span>'}</a>
   <div class="scard-body"><h2><a href="/products/${p.slug}.html">${esc(p.name)}</a></h2>
@@ -276,6 +283,8 @@ const wristGuide = (name) => `<details class="size-guide wrist-guide"><summary>F
 
 // category pages
 // RND-20261129-2: link to the tennis bracelet gift guide from bracelet pages
+// RND-20261130-3: one-tap size help (WhatsApp) above the first card on the pages where size matters
+const sizeHelpLine = `<p class="size-help">Not sure of her size? <a href="${WA}?text=${encodeURIComponent('Hi Style Of Life, I need help with sizing.')}" target="_blank" rel="noopener">Message us on WhatsApp</a> and we confirm the fit.</p>`;
 const giftGuideLine = '<p class="gift-guide-link">Shopping for a gift? <a href="/guides/tennis-bracelet-gift-for-her.html">Read how to choose size, stone and metal</a></p>';
 const catPages = [];
 for (const [key, cfg] of Object.entries(CATS)) {
@@ -287,7 +296,7 @@ for (const [key, cfg] of Object.entries(CATS)) {
   const body = `<section class="section cat-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>${esc(cfg.short)}</span></nav>
   <div class="section-head"><h1>${esc(cfg.label)}</h1></div>
-  ${xmasLine()}
+  ${xmasLine()}${['bracelets', 'rings'].includes(key) ? sizeHelpLine : ''}
   <div class="cat-intro">${cfg.intro.map((t) => `<p${/^Christmas gift:/.test(t) ? ' class="xmas-until"' : ''}>${esc(t)}</p>`).join('')}${key === 'bracelets' ? giftGuideLine : ''}</div>
   <div class="sgrid">${list.map(card).join('\n')}</div>
   ${key === 'rings' ? ringGuide('ring-size-guide') : ''}
@@ -303,8 +312,8 @@ for (const [key, cfg] of Object.entries(CATS)) {
 }
 // RND-20261129-1: generated page of gifts whose starting price (read from the product data) is $500 or less
 const GIFT_MAX = 500;
-const giftItems = items.filter((p) => !['loose-diamonds', 'custom-design'].includes(p.category) && lowPrice(p) && lowPrice(p) <= GIFT_MAX)
-  .sort((a, b) => (a.category === 'bracelets' ? 0 : 1) - (b.category === 'bracelets' ? 0 : 1) || lowPrice(a) - lowPrice(b));
+const giftItems = items.filter((p) => !['loose-diamonds', 'custom-design'].includes(p.category) && lowPrice(p) && fromPrice(p) <= GIFT_MAX)
+  .sort((a, b) => (a.category === 'bracelets' ? 0 : 1) - (b.category === 'bracelets' ? 0 : 1) || fromPrice(a) - fromPrice(b));
 const giftsOk = giftItems.length >= 3;
 if (giftsOk) {
   const bf = (CATS.bracelets && CATS.bracelets.faq) || [];
@@ -314,7 +323,7 @@ if (giftsOk) {
   const body = `<section class="section cat-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>Gifts under $500</span></nav>
   <div class="section-head"><h1>Jewelry Gifts With Starting Prices Under $500</h1></div>
-  ${xmasLine()}
+  ${xmasLine()}${sizeHelpLine}
   <div class="cat-intro"><p>Every piece here has a starting price of $500 or less, with bracelets first. The final price depends on the metal you choose.</p><p>Each piece is made to order in Surat, India, with free tracked delivery worldwide and a gift box included. <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a></p></div>
   <div class="sgrid">${giftItems.map(card).join('\n')}</div>
   <div class="cat-more">${catNav('')}</div>
@@ -336,28 +345,28 @@ for (const p of items) {
   const cat = CATS[p.category];
   const catLabel = cat ? cat.short : (CAT_LABEL[p.category] || 'Jewelry');
   const catUrl = cat ? '/' + cat.slug + '.html' : '/jewelry.html';
-  const lo = lowPrice(p), hi = highPrice(p);
+  const lo = lowPrice(p), hi = highPrice(p), from = fromPrice(p);
   const bl = bullets(p.details);
   const gal = [p.image, ...(p.images || [])].filter((u, i, a) => u && a.indexOf(u) === i);
-  const desc = trim((p.description ? p.description.replace(/\.$/, '') + '. ' : '') + (lo ? `Made to order in 925 silver, 9K, 14K or 18K gold. From ${money(lo)}. Tracked worldwide delivery.` : 'Enquire on WhatsApp for today\'s price. Free worldwide delivery.'), 158);
+  const desc = trim((p.description ? p.description.replace(/\.$/, '') + '. ' : '') + (lo ? `Made to order in 925 silver, 9K, 14K or 18K gold. From ${money(from)}. Tracked worldwide delivery.` : 'Enquire on WhatsApp for today\'s price. Free worldwide delivery.'), 158);
   const title = trim(`${p.name} | ${catLabel} | Style Of Life`, 70);
   let related = items.filter((q) => q.category === p.category && q !== p);
   if (p.category === 'bracelets') {
     // RND-20261129-3: nearest alternatives first: same stone family (lab grown diamond vs moissanite/colorstone), then closest starting price. Prices come from the data.
     const fam = (x) => (/lab grown diamond/i.test(`${x.name} ${x.stone || ''}`) && !/moissanite/i.test(`${x.name} ${x.stone || ''}`) ? 'diamond' : 'other');
-    const base = lowPrice(p), myFam = fam(p);
-    const dist = (x) => (base && lowPrice(x) ? Math.abs(lowPrice(x) - base) : Infinity);
+    const base = fromPrice(p), myFam = fam(p);
+    const dist = (x) => (base && fromPrice(x) ? Math.abs(fromPrice(x) - base) : Infinity);
     related.sort((a, b) => (fam(a) === myFam ? 0 : 1) - (fam(b) === myFam ? 0 : 1) || dist(a) - dist(b));
   }
   related = related.slice(0, 4);
   const waText = encodeURIComponent(`Hi Style Of Life, I'm interested in ${p.name}${p.sku ? ' (SKU ' + p.sku + ')' : ''}.${p.category === 'bracelets' ? ' My wrist size is ___ inches.' : ''}`);
-  const pfaq = productFaq(p, lo, hi);
+  const pfaq = productFaq(p, from, hi);
   // RND-20261122-1: only lines that are true for this piece (certificate line only for SGL certified lab grown diamond pieces)
   const trustLines = [];
   if (/SGL/i.test(p.stone || '') && /diamond/i.test(p.stone || '') && !/moissanite|colorstone/i.test(p.stone || '')) trustLines.push('SGL certified lab grown diamond, for applicable orders');
   trustLines.push('Made to order in Surat, India');
   const chainNote = ['necklaces', 'initial-necklaces'].includes(p.category) && /chain/i.test(p.details || '');
-  const rows = (p.variants || []).map((v) => `<tr><th scope="row">${esc(v.label)}</th><td>${esc(v.price)}</td></tr>`).join('');
+  const rows = (p.variants || []).map((v) => `<tr><th scope="row">${esc(v.label)}${/american diamond/i.test(v.label || '') ? ' (diamond simulant)' : ''}</th><td>${esc(v.price)}</td></tr>`).join('');
   const body = `<section class="section prod-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <a href="${catUrl}">${esc(catLabel)}</a> › <span>${esc(p.name)}</span></nav>
   <div class="prod-grid">
@@ -367,7 +376,7 @@ for (const p of items) {
     <div class="prod-info">
       <h1>${esc(p.name)}</h1>
       ${p.sku ? `<p class="prod-sku">SKU: ${esc(p.sku)}</p>` : ''}
-      ${lo ? `<p class="prod-price">From ${money(lo)}${hi && hi > lo ? ` <span>– up to ${money(hi)} depending on ${p.category === 'loose-diamonds' ? 'carat range' : 'metal'}</span>` : ''}</p>` : '<p class="prod-price">Enquire on WhatsApp <span>for today\'s price</span></p>'}
+      ${lo ? `<p class="prod-price">From ${money(from)}${hi && hi > from ? ` <span>– up to ${money(hi)} depending on ${p.category === 'loose-diamonds' ? 'carat range' : 'metal'}</span>` : ''}</p>` : '<p class="prod-price">Enquire on WhatsApp <span>for today\'s price</span></p>'}
       ${lo && (p.variants || []).filter((v) => v.label).length ? `<div class="v-chips" role="radiogroup" aria-label="Choose your option"><p class="v-title">Choose your option</p><div class="v-list">${(p.variants || []).filter((v) => v.label).map((v, k) => `<button type="button" role="radio" aria-checked="${k ? 'false' : 'true'}" class="v-chip${k ? '' : ' on'}" data-i="${k}" data-label="${esc(v.label)}" data-price="${esc(v.price || '')}" data-ship="${esc(v.ship || '')}"><span class="vc-l">${esc(v.label)}</span>${v.price ? `<span class="vc-p">${esc(v.price)}</span>` : ''}</button>`).join('')}</div></div>` : ''}
       ${p.category === 'bracelets' && lo ? '<div class="scratch-slot"></div><script src="/js/scratch.js" defer></script>' : ''}
       ${trustLines.length ? `<ul class="prod-trust">${trustLines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
@@ -379,8 +388,8 @@ for (const p of items) {
       ${bl.length ? `<h2>Details</h2><ul class="prod-list">${bl.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
       ${lo ? `<p class="prod-gift">Made to order, ready to ship in about 5–8 business days. Tracked delivery worldwide. Gift box included. <span class="xmas-until">Order by Dec 10 for Christmas.</span></p>${XMAS_JS}` : ''}
       ${lo ? `${(p.variants || []).filter((v) => v.label).length ? `<input type="hidden" id="v-sel-fallback">` : ''}<div class="buy-row"><div class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">&minus;</button><input id="qty" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div><button type="button" class="btn-cart bag-btn" id="add-cart" data-sku="${esc(p.sku || '')}" data-name="${esc(p.name)}" data-img="${esc(gal[0] || '')}" data-url="/products/${esc(p.slug)}.html" data-price="${esc(lo ? money(lo) : '')}"><span class="bt">Add to bag</span><span class="bk" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
-      <p class="ship-est" id="ship-est">Estimated ship date between <b id="se-a">...</b> and <b id="se-b">...</b>. Tracked delivery worldwide.</p><p class="ship-line" id="ship-line"></p>
-      <script src="/js/cart.js"></script><script>(function(){var q=document.getElementById('qty'),add=document.getElementById('add-cart'),chips=[].slice.call(document.querySelectorAll('.v-chip')),cur=chips[0]||null;chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-checked','false');});c.classList.add('on');c.setAttribute('aria-checked','true');cur=c;sl();});});function sl(){var e=document.getElementById('ship-line');if(!e)return;var h=cur?cur.getAttribute('data-ship'):'';e.innerHTML=h?'Shipping: <b>'+h+'</b> tracked worldwide, added at checkout.':'Free tracked shipping worldwide.';}sl();[].forEach.call(document.querySelectorAll('.qty button'),function(x){x.addEventListener('click',function(){var v=parseInt(q.value,10)||1;v+=parseInt(x.getAttribute('data-q'),10);q.value=Math.max(1,Math.min(10,v));});});if(window.SOLCart)SOLCart.ship('se-a','se-b');if(add)add.addEventListener('click',function(){if(!window.SOLCart)return;SOLCart.add({sku:add.dataset.sku,name:add.dataset.name,img:add.dataset.img,url:add.dataset.url,variant:cur?cur.getAttribute('data-label'):'',price:cur?cur.getAttribute('data-price'):add.dataset.price,ship:cur?cur.getAttribute('data-ship'):'',qty:parseInt(q.value,10)||1});if(SOLCart.pop)SOLCart.pop(add);setTimeout(function(){location.href='/cart.html';},1100);});})();</script>` : ''}
+      <p class="ship-est" id="ship-est"><span id="se-fb">Made to order, ready to ship in about 5 to 8 business days.<span class="xmas-until"> Order by Dec 10 for Christmas.</span></span><span id="se-live" hidden>Estimated ship date between <b id="se-a"></b> and <b id="se-b"></b>. Tracked delivery worldwide.</span></p><p class="ship-line" id="ship-line"></p>
+      <script src="/js/cart.js"></script><script>(function(){var q=document.getElementById('qty'),add=document.getElementById('add-cart'),chips=[].slice.call(document.querySelectorAll('.v-chip')),cur=chips[0]||null;chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-checked','false');});c.classList.add('on');c.setAttribute('aria-checked','true');cur=c;sl();});});function sl(){var e=document.getElementById('ship-line');if(!e)return;var h=cur?cur.getAttribute('data-ship'):'';e.innerHTML=h?'Shipping: <b>'+h+'</b> tracked worldwide, added at checkout.':'Free tracked shipping worldwide.';}sl();[].forEach.call(document.querySelectorAll('.qty button'),function(x){x.addEventListener('click',function(){var v=parseInt(q.value,10)||1;v+=parseInt(x.getAttribute('data-q'),10);q.value=Math.max(1,Math.min(10,v));});});if(window.SOLCart){SOLCart.ship('se-a','se-b');var sa=document.getElementById('se-a'),sf=document.getElementById('se-fb'),sl=document.getElementById('se-live');if(sa&&sf&&sl&&sa.textContent){sf.hidden=true;sl.hidden=false;}}if(add)add.addEventListener('click',function(){if(!window.SOLCart)return;SOLCart.add({sku:add.dataset.sku,name:add.dataset.name,img:add.dataset.img,url:add.dataset.url,variant:cur?cur.getAttribute('data-label'):'',price:cur?cur.getAttribute('data-price'):add.dataset.price,ship:cur?cur.getAttribute('data-ship'):'',qty:parseInt(q.value,10)||1});if(SOLCart.pop)SOLCart.pop(add);setTimeout(function(){location.href='/cart.html';},1100);});})();</script>` : ''}
       <div class="prod-cta"${lo ? ' hidden' : ''}>
         ${lo ? '' : '<a class="btn btn-primary" href="#order-online">Order online</a>'}
         <a class="btn btn-whatsapp" href="${WA}?text=${waText}" target="_blank" rel="noopener">${lo ? 'Order on WhatsApp' : 'Enquire on WhatsApp'}</a>
@@ -454,7 +463,7 @@ const catTilesHtml = catPages.length ? '<ul class="cat-tiles">' + [...catPages].
 }).join('') + '</ul>' + (giftsOk ? '<p class="gifts-link">Shopping for a gift? <a href="/gifts-under-500.html">Jewelry gifts with starting prices under $500</a></p>' : '') : '';
 // RND-20261128-3: bracelet starting price card, price read from the product data (never typed by hand)
 const braceletPriceHtml = (() => {
-  const lows = items.filter((p) => p.category === 'bracelets').map(lowPrice).filter(Boolean);
+  const lows = items.filter((p) => p.category === 'bracelets').map(fromPrice).filter(Boolean);
   if (!lows.length) return '';
   const lo = Math.min(...lows);
   return `<div class="price-card"><h3>Bracelets</h3><span class="from">From</span><span class="amt">${money(lo)}</span><p>Diamond tennis and colorstone bracelets, made to order in 925 silver or gold.</p><a class="btn btn-primary btn-sm" href="/diamond-bracelets.html">View bracelets</a></div>`;
@@ -631,8 +640,8 @@ write('google-feed.xml', feedXml);
 console.log('Wrote google-feed.xml with', feedItems.length, 'products');
 
 // ---------- 8. llms.txt (plain-text guide to the shop for AI assistants) ----------
-const catLine = (c) => `- [${c.cfg.label}](${DOMAIN}/${c.cfg.slug}.html): ${c.list.length} designs, from ${money(Math.min(...c.list.map(lowPrice)))}`;
-const prodLine = (p) => `- [${p.name}](${DOMAIN}/products/${p.slug}.html): ${lowPrice(p) ? 'from ' + money(lowPrice(p)) : 'price on request via WhatsApp'}${p.sku ? ', SKU ' + p.sku : ''}${p.stone && p.stone.length < 90 ? ', ' + p.stone : ''}`;
+const catLine = (c) => `- [${c.cfg.label}](${DOMAIN}/${c.cfg.slug}.html): ${c.list.length} designs, from ${money(Math.min(...c.list.map(fromPrice)))}`;
+const prodLine = (p) => `- [${p.name}](${DOMAIN}/products/${p.slug}.html): ${lowPrice(p) ? 'from ' + money(fromPrice(p)) : 'price on request via WhatsApp'}${p.sku ? ', SKU ' + p.sku : ''}${p.stone && p.stone.length < 90 ? ', ' + p.stone : ''}`;
 const groups = {};
 items.forEach((p) => { const k = (CATS[p.category] ? CATS[p.category].label : (CAT_LABEL[p.category] || 'Jewelry')); (groups[k] = groups[k] || []).push(p); });
 write('llms.txt', `# Style Of Life
