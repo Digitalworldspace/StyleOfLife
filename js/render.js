@@ -354,7 +354,9 @@
     var get = HAS_DB
       ? sbGet('products?select=*&is_active=eq.true&order=sort_order.asc,created_at.asc').catch(function(){ return localJson('data/products.json'); })
       : localJson('data/products.json');
-    get.then(function(rows){
+    var slugsP = (SLUGS !== null || !window.fetch) ? Promise.resolve() : fetch('/products/slugs.json').then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; }).then(function(a){ SLUGS = Array.isArray(a) ? a : []; });
+    Promise.all([get, slugsP]).then(function(res){
+      var rows = res[0];
       var items = rows.map(norm).filter(function(p){ return p.type !== 'video'; }).slice(0, 14);
       if(!items.length){ track.innerHTML = '<p class="catalog-loading">New pieces are on their way. Message us on WhatsApp for the latest collection.</p>'; return; }
       track.innerHTML = items.map(function(p){
@@ -363,7 +365,7 @@
         return '<div class="tr-card">' + '<div class="tr-img">' + (p.oldPrice ? '<span class="tr-badge">SALE</span>' : '') + slotHtml(p) + '</div>' +
           '<div class="tr-body"><div class="tr-name" title="'+esc(p.name)+'">'+esc(p.name)+'</div>' +
           '<div class="tr-price">' + (amt ? (p.oldPrice ? '<s>'+esc(p.oldPrice)+'</s>' : '') + '<small>From</small>' + esc(amt) : '<small>Price on request</small>') + '</div>' +
-          (cartBtn(p, 'tr-add') || '<a class="btn btn-whatsapp btn-sm" href="'+waLink(enq)+'" target="_blank" rel="noopener">Enquire on WhatsApp</a>') + '</div></div>';
+          (cartBtn(p, 'tr-add') || '<a class="btn btn-whatsapp btn-sm" href="'+waLink(enq)+'" target="_blank" rel="noopener">Enquire on WhatsApp</a>') + (pageLink(p) ? '<div class="tr-more">'+pageLink(p)+'</div>' : '') + '</div></div>';
       }).join('');
       initCarousel(track);
     }).catch(function(){ track.innerHTML = ''; });
