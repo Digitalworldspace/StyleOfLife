@@ -1121,3 +1121,9 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .linkbtn{background:none; border:0; padding:0; font:inherit; color:var(--charcoal,#2b2f31); border-bottom:1px solid currentColor; cursor:pointer}
 
 .size-help{text-align:center; margin:0 auto 18px; font-size:.95rem; color:var(--charcoal-soft);} .size-help a{color:var(--gold-deep); text-decoration:underline; font-weight:600;}
+
+/* price cards: buttons on one line */
+.price-grid{align-items:stretch;}
+.price-card{display:flex; flex-direction:column; align-items:center;}
+.price-card p{flex:1 1 auto;}
+.price-card .btn{margin-top:auto;}
