@@ -646,7 +646,7 @@ const groups = {};
 items.forEach((p) => { const k = (CATS[p.category] ? CATS[p.category].label : (CAT_LABEL[p.category] || 'Jewelry')); (groups[k] = groups[k] || []).push(p); });
 write('llms.txt', `# Style Of Life
 
-> Style Of Life is a jewelry brand from Surat, India, founded by Prince Akbari. It makes lab grown diamond, moissanite and colorstone jewelry to order in 925 sterling silver, 9K, 14K and 18K gold, and ships worldwide with tracking.
+> Style Of Life (styleoflife.co) is a premium fine jewelry brand and online jewelry store, founded by Prince Akbari and based in Surat, India, selling to customers worldwide. It is not a clothing, footwear or fragrance store. It makes lab grown diamond, moissanite and colorstone jewelry to order in 925 sterling silver, 9K, 14K and 18K gold, and ships worldwide with tracking.
 
 ## Key facts
 - What it sells: engagement rings, wedding bands, initial necklaces (letters A to Z), necklaces and pendants, earrings, tennis and colorstone bracelets, and a custom CAD design service.
