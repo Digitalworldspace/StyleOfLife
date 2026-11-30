@@ -349,7 +349,7 @@ for (const p of items) {
   const bl = bullets(p.details);
   const gal = [p.image, ...(p.images || [])].filter((u, i, a) => u && a.indexOf(u) === i);
   const desc = trim((p.description ? p.description.replace(/\.$/, '') + '. ' : '') + (lo ? `Made to order in 925 silver, 9K, 14K or 18K gold. From ${money(from)}. Tracked worldwide delivery.` : 'Enquire on WhatsApp for today\'s price. Free worldwide delivery.'), 158);
-  const title = trim(`${p.name} | ${catLabel} | Style Of Life`, 70);
+  const title = trim(`${p.name} | Style Of Life`, 62);
   let related = items.filter((q) => q.category === p.category && q !== p);
   if (p.category === 'bracelets') {
     // RND-20261129-3: nearest alternatives first: same stone family (lab grown diamond vs moissanite/colorstone), then closest starting price. Prices come from the data.
@@ -705,7 +705,7 @@ console.log(`Built ${catPages.length} category pages, ${items.length} product pa
 // ---------- 10. Meta Pixel on every public page (not admin) ----------
 {
   const PIXEL_ID = '29106574775667628';
-  const tag = `<!-- Meta Pixel Code -->\n<script>\n!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '${PIXEL_ID}');\nfbq('track', 'PageView');\n</script>\n<noscript><img height="1" width="1" style="display:none"\nsrc="https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1"\n/></noscript>\n<!-- End Meta Pixel Code -->\n`;
+  const tag = `<!-- Meta Pixel Code -->\n<script>\n!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '${PIXEL_ID}');\nfbq('track', 'PageView');\n</script>\n<noscript><img alt="" height="1" width="1" style="display:none"\nsrc="https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1"\n/></noscript>\n<!-- End Meta Pixel Code -->\n`;
   const walk = (d) => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap((e) => {
     const rel = d ? d + '/' + e.name : e.name;
     if (e.isDirectory()) return ['.git', '.github', 'tools', 'node_modules', 'data'].includes(e.name) ? [] : walk(rel);
