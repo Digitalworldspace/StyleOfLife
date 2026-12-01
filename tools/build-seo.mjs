@@ -48,6 +48,11 @@ async function loadData() {
 }
 // HK-20261126-1: forbidden word guard. The words handmade / hand-made never go on the site; say made to order instead.
 const noHandmade = (t) => (typeof t === 'string' ? t.replace(/\bhand[- ]?made\b/gi, 'made to order') : t);
+// HK-20261130-1: a variant with a shipping fee in the data charges that fee; every other piece has free delivery (owner, 30 Nov).
+const shipFee = (v) => parseFloat(String((v && v.ship) || '').replace(/[^0-9.]/g, '')) || 0;
+const hasShipFee = (p) => (Array.isArray(p.variants) ? p.variants : []).some((v) => shipFee(v) > 0);
+const FEE_DELIVERY = 'Tracked worldwide delivery, shipping shown before you order';
+const feeDetails = (p) => (hasShipFee(p) && typeof p.details === 'string' ? p.details.replace(/free (tracked )?(worldwide )?delivery( worldwide)?/gi, FEE_DELIVERY) : p.details);
 function norm(p) {
   p = { ...p, name: noHandmade(p.name), description: noHandmade(p.description), details: noHandmade(p.details), metal: noHandmade(p.metal), stone: noHandmade(p.stone) };
   return { id: p.id, category: p.category, type: p.type || 'photo', name: p.name, sku: p.sku, price: p.price, oldPrice: p.old_price || p.oldPrice,
@@ -57,12 +62,12 @@ function norm(p) {
 }
 
 // ---------- 2. category copy (only true facts from the listings) ----------
-const COMMON_FAQ_SHIP = ['How long does it take and how is it shipped?', 'Every piece is made to order and usually ready to ship in about 5–8 business days. Delivery is free worldwide with tracking.'];
+const COMMON_FAQ_SHIP = ['How long does it take and how is it shipped?', 'Every piece is made to order and usually ready to ship in about 5–8 business days. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.'];
 const CATS = {
   rings: {
     slug: 'lab-grown-diamond-rings', label: 'Lab Grown Diamond Rings', short: 'Rings',
     title: 'Lab Grown Diamond Engagement Rings, SGL Certified | Style Of Life',
-    desc: 'SGL certified lab grown diamond engagement rings: halo, solitaire, pavé, toi et moi in 925 silver, 9K-18K gold. Made to order in Surat. Free worldwide delivery.',
+    desc: 'SGL certified lab grown diamond engagement rings: halo, solitaire, pavé, toi et moi in 925 silver, 9K-18K gold. Made to order in Surat.',
     intro: [
       'Every ring in this collection is made to order in Surat, India, in your choice of 925 sterling silver, 9K, 14K or 18K gold, with yellow, white or rose tones. Our diamond rings are set with SGL certified lab grown diamonds, most in DEF color and VVS–VS clarity, and each order comes with its own SGL certificate. Selected designs use moissanite, clearly labeled on the ring page.',
       'Browse classic solitaires, halo engagement rings, pavé and split shank bands, three row rings, bow rings and toi et moi designs. Prices shown are starting prices (925 silver); open a ring to see the exact price for every metal.',
@@ -79,16 +84,16 @@ const CATS = {
   'initial-necklaces': {
     slug: 'diamond-initial-necklaces', label: 'Diamond Initial Necklaces', short: 'Initial Necklaces',
     title: 'Diamond Initial Necklace, Letter Pendants A–Z | Style Of Life',
-    desc: 'Diamond initial necklace with a solid gold or 925 silver letter pendant, A to Z, in 9K, 14K, 18K gold. Made to order in Surat, India. Free worldwide delivery.',
+    desc: 'Diamond initial necklace with a solid gold or 925 silver letter pendant, A to Z, in 9K, 14K, 18K gold. Made to order in Surat, India.',
     intro: [
       'A diamond initial necklace is a personal piece: one letter for you, a partner, a child or someone you love. Choose any letter from A to Z, made to order in 925 sterling silver, 9K, 14K or 18K gold.',
       'Each pendant is available on a 16 inch close-fit chain or an 18 inch classic-fit chain. Prices shown are starting prices; open a letter to see the price for every metal.',
       'Looking for a letter M necklace, a letter S necklace or a K initial pendant? Every letter from A to Z is a lab diamond initial pendant, so you can pick the first letter of a name and open its page for the price in each metal.',
-      'Initial necklaces make a thoughtful gift for birthdays, anniversaries, Christmas and milestones. Every piece ships with tracking, free to most destinations worldwide.',
+      'Initial necklaces make a thoughtful gift for birthdays, anniversaries, Christmas and milestones. Every piece ships with tracking, and delivery is free on most pieces.',
       'Christmas gift: order by December 10 so your made-to-order letter necklace can reach you before Christmas.'
     ],
     faq: [
-      ['Can I get an initial necklace before Christmas?', 'Order by December 10. Every piece is made to order in about 5–8 business days and ships with free tracked delivery.'],
+      ['Can I get an initial necklace before Christmas?', 'Order by December 10. Every piece is made to order in about 5–8 business days and ships with tracked delivery (free on most pieces).'],
       ['What chain lengths are available?', 'A 16 inch close fit or an 18 inch classic fit chain.'],
       ['Do you have every letter, like a letter M necklace or a K initial pendant?', 'Yes. Every letter from A to Z is available as a lab diamond initial pendant, made to order in 925 sterling silver, 9K, 14K or 18K gold. Open your letter to see its price for each metal.'],
       ['Which metals can I choose?', '925 sterling silver, 9K gold, 14K gold and 18K gold.'],
@@ -99,7 +104,7 @@ const CATS = {
   necklaces: {
     slug: 'diamond-necklaces', label: 'Diamond Necklaces & Pendants', short: 'Necklaces',
     title: 'Diamond & Moissanite Necklaces, Pendants | Style Of Life',
-    desc: 'Lab grown diamond and moissanite bar, heart and tennis necklaces in 925 silver, 9K-18K gold. Diamond pieces SGL certified. Made to order in Surat. Free delivery.',
+    desc: 'Lab grown diamond and moissanite bar, heart and tennis necklaces in 925 silver, 9K-18K gold. Diamond pieces SGL certified. Made to order in Surat.',
     intro: [
       'Delicate bar necklaces, heart charm pendants, bow pendants and more, set with lab grown diamonds or moissanite and made to order in 925 sterling silver, 9K, 14K or 18K gold. They suit everyday wear, layering and gifts for birthdays, anniversaries and milestones.',
       'Each piece shows its stone details on its own page. Prices shown are starting prices; open a necklace to see the price for every metal. For your preferred chain length, message us before you order.'
@@ -114,10 +119,10 @@ const CATS = {
   earrings: {
     slug: 'diamond-earrings', label: 'Diamond & Moissanite Earrings', short: 'Earrings',
     title: 'Lab Grown Diamond Stud Earrings, Moissanite | Style Of Life',
-    desc: 'Lab grown diamond and moissanite stud, cluster and drop earrings in 925 silver, 9K-18K gold. Diamond pieces SGL certified. Made to order in Surat. Free delivery.',
+    desc: 'Lab grown diamond and moissanite stud, cluster and drop earrings in 925 silver, 9K-18K gold. Diamond pieces SGL certified. Made to order in Surat.',
     intro: [
       'From butterfly and flower studs to star clusters and drop earrings, every pair is made to order in 925 sterling silver, 9K, 14K or 18K gold, set with lab grown diamonds or moissanite. They are made for everyday wear, special occasions and gifts.',
-      'Prices shown are starting prices; open a pair to see the price for every metal and the stone details. Every order ships with tracking, free to most destinations worldwide.'
+      'Prices shown are starting prices; open a pair to see the price for every metal and the stone details. Every order ships with tracking, and delivery is free on most pieces.'
     ],
     faq: [
       ['Are the earrings SGL certified?', 'Lab grown diamond pieces are SGL certified; stone details are listed on each earring page.'],
@@ -130,10 +135,10 @@ const CATS = {
   'nose-pins': {
     slug: 'nose-pins', label: 'Nose Pins & Nose Studs', short: 'Nose Pins',
     title: 'Gold & Moissanite Nose Pins, Nose Studs | Style Of Life',
-    desc: 'Dainty moissanite and plain metal nose studs and nose pins in 925 silver, 9K, 14K and 18K gold. Made to order in Surat. Free delivery worldwide.',
+    desc: 'Dainty moissanite and plain metal nose studs and nose pins in 925 silver, 9K, 14K and 18K gold. Made to order in Surat.',
     intro: [
       'Small, light nose studs and nose pins for a healed nose piercing, made to order in 925 sterling silver, 9K, 14K or 18K gold in yellow, white or rose tone. Choose a sparkling moissanite stud or a plain spiral nose pin for everyday wear, weddings and gifts.',
-      'Prices shown are starting prices; open a nose pin to see the price for every metal. Every order ships with tracking, free to most destinations worldwide.'
+      'Prices shown are starting prices; open a nose pin to see the price for every metal. Every order ships with tracking, and delivery is free on most pieces.'
     ],
     faq: [
       ['Which metals can I choose?', '925 sterling silver, 9K gold, 14K gold and 18K gold, each in yellow, white or rose tone.'],
@@ -144,7 +149,7 @@ const CATS = {
   bracelets: {
     slug: 'diamond-bracelets', label: 'Diamond Tennis & Colorstone Bracelets', short: 'Bracelets',
     title: 'Diamond Tennis & Colorstone Bracelets | Style Of Life',
-    desc: 'Lab grown diamond, moissanite and colorstone tennis bracelets in 925 silver, 9K-18K gold. Diamond pieces SGL certified. Made to order in Surat. Free delivery.',
+    desc: 'Lab grown diamond, moissanite and colorstone tennis bracelets in 925 silver, 9K-18K gold. Diamond pieces SGL certified. Made to order in Surat.',
     intro: [
       'Lab grown diamond tennis bracelets, blue and multicolor colorstone bracelets and diamond-accented designs, all made to order in 925 sterling silver, 9K, 14K or 18K gold. They suit everyday wear, weddings, anniversaries and gifts.',
       'Prices shown are starting prices; open a bracelet to see the price for every metal and the stone details. Please message us your wrist size before ordering so the fit is right.'
@@ -171,7 +176,7 @@ function chrome() {
 const FAV = '<link rel="icon" type="image/jpeg" sizes="192x192" href="https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/fb20f659ba393e2be83110e8/1795144048771-3s3xvd.jpg"><link rel="apple-touch-icon" href="https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/fb20f659ba393e2be83110e8/1795144048771-3s3xvd.jpg">';
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Bodoni+Moda:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">';
 
-function page({ title, desc, urlPath, image, ogType, schema, body, ch }) {
+function page({ title, desc, urlPath, image, ogType, schema, body, ch, extraMeta }) {
   const url = DOMAIN + urlPath;
   return `<!DOCTYPE html>
 <html lang="en">
@@ -189,6 +194,7 @@ function page({ title, desc, urlPath, image, ogType, schema, body, ch }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
+${extraMeta || ''}
 ${image ? `<meta property="og:image" content="${esc(image)}">\n<meta name="twitter:image" content="${esc(image)}">` : ''}
 <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <meta name="twitter:title" content="${esc(title)}">
@@ -241,7 +247,7 @@ function productFaq(p, lo, hi) {
   if (!lo) faq.push([`How much does the ${p.name} cost?`, 'The price depends on the stone size and quantity you need. Message Style Of Life on WhatsApp at +91 63529 25472 for the current price. Prices are in US dollars.']);
   else faq.push([`How much does the ${p.name} cost?`, `It starts from ${money(lo)}${hi > lo ? ` and goes up to ${money(hi)} depending on the ${p.category === 'loose-diamonds' ? 'carat range' : 'metal'} you choose` : ''}.${vs ? ' Price by ' + (p.category === 'loose-diamonds' ? 'carat range' : 'metal') + ': ' + vs + '.' : ''} Prices are in US dollars.`]);
   if (!/moissanite/i.test([p.name, p.stone].join(' ')) && /SGL/i.test([p.stone, p.details, p.description].join(' '))) faq.push(['Is this piece certified?', 'Yes. This piece is SGL certified, as described in the details on this page. You can verify SGL reports at sgl-labs.com.']);
-  if (!lo) faq.push(['How is it delivered?', 'Delivery is free worldwide with tracking. Message us on WhatsApp for the current price and availability.']);
+  if (!lo) faq.push(['How is it delivered?', 'Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order. Message us on WhatsApp for the current price and availability.']);
   else faq.push(['How long does it take to make and deliver?', 'It is made to order in Surat, India, and is ready to ship in about 5–8 business days. Delivery is worldwide with tracking. Shipping, if any, is shown on the product page and added at checkout.']);
   if (p.category === 'rings') faq.push(['Can I return, exchange or resize this ring?', 'No. Rings are made to order in your size, so there are no returns, exchanges or resizing. Please message us your ring size before ordering; custom sizes are welcome.']);
   if (['necklaces', 'initial-necklaces', 'earrings', 'bracelets'].includes(p.category)) faq.push([`Can I return or exchange the ${p.name}?`, 'Because each piece is made to order just for you, we do not accept returns or exchanges on necklaces, earrings or bracelets. Every detail is shown on this page, and you are always welcome to message us before ordering with any question or change request.']);
@@ -257,7 +263,7 @@ const { products: all, images: siteImages } = await loadData();
 const ch = chrome();
 const LOOSE_SIZES = [['up to 0.80', '0.002'], ['0.80 – 0.90', '0.003'], ['0.90 – 1.00', '0.004'], ['1.00 – 1.10', '0.005'], ['1.10 – 1.15', '0.006'], ['1.15 – 1.20', '0.007'], ['1.20 – 1.25', '0.008'], ['1.25 – 1.30', '0.009'], ['1.30 – 1.35', '0.010'], ['1.35 – 1.40', '0.011'], ['1.40 – 1.45', '0.012'], ['1.45 – 1.50', '0.013'], ['1.50 – 1.55', '0.014'], ['1.55 – 1.60', '0.016'], ['1.60 – 1.70', '0.018'], ['1.70 – 1.80', '0.021'], ['1.80 – 1.90', '0.025'], ['1.90 – 2.00', '0.029'], ['2.00 – 2.10', '0.035'], ['2.10 – 2.20', '0.039'], ['2.20 – 2.30', '0.044'], ['2.30 – 2.40', '0.052'], ['2.40 – 2.50', '0.058'], ['2.50 – 2.60', '0.069'], ['2.60 – 2.70', '0.074'], ['2.70 – 2.80', '0.078'], ['2.80 – 2.90', '0.086'], ['2.90 – 3.00', '0.095'], ['3.00 – 3.10', '0.108'], ['3.10 – 3.20', '0.116'], ['3.20 – 3.30', '0.125'], ['3.30 – 3.40', '0.135'], ['3.40 – 3.50', '0.146'], ['3.50 – 3.60', '0.159'], ['3.60 – 3.70', '0.175'], ['3.80', '0.200'], ['4.10', '0.250'], ['4.50', '0.330'], ['4.80', '0.400'], ['5.20', '0.500'], ['5.80', '0.750'], ['6.50', '1.000']];  // [size mm, approx carat per stone] from the owner's sieve chart (2026-11-22)
 const isEnquiry = (p) => !lowPrice(p) && p.category === 'loose-diamonds';  // loose stones: no fixed price, enquire on WhatsApp
-const items = all.filter((p) => p.type !== 'video' && p.name && (lowPrice(p) || isEnquiry(p))).map((p) => ({ ...p, name: noHandmade(p.name), description: noHandmade(p.description), details: noHandmade(p.details), metal: noHandmade(p.metal), stone: noHandmade(p.stone) }));
+const items = all.filter((p) => p.type !== 'video' && p.name && (lowPrice(p) || isEnquiry(p))).map((p) => ({ ...p, name: noHandmade(p.name), description: noHandmade(p.description), details: noHandmade(feeDetails(p)), metal: noHandmade(p.metal), stone: noHandmade(p.stone) }));
 const used = new Set();
 // Keep the original page address for these products even though their titles changed (owner decision 2026-11-29).
 const PIN_SLUG = { BRC04: 'lab-grown-diamond-tennis-bracelet-mixed-shape-brc04', BRC05: 'lab-grown-diamond-princess-cut-tennis-bracelet-brc05', BRC07: 'lab-grown-diamond-wavy-cuff-bangle-brc07', BRC08: 'lab-grown-diamond-open-heart-bracelet-brc08', BRC19: 'multi-shape-lab-grown-diamond-heart-link-bracelet-brc19', BRC21: 'oval-lab-grown-diamond-tennis-bracelet-brc21', EAR01: 'lab-grown-diamond-butterfly-stud-earrings-ear01', EAR02: 'lab-grown-diamond-flower-cluster-threader-earrings-ear02', EAR03: 'lab-grown-diamond-star-cluster-threader-earrings-ear03', EAR04: 'lab-grown-diamond-dolphin-stud-earrings-ear04', EAR05: 'lab-grown-diamond-flower-stud-earrings-ear05', NCK02: 'diamond-bar-necklace-nck02', NCK04: 'lab-grown-diamond-heart-charm-necklace-nck04' };
@@ -277,7 +283,7 @@ const chainGuide = () => `<details class="size-guide"><summary>Chain length guid
 // RND-20261123-1 / RND-20261124-3: Christmas order-by text. The .xmas-until span hides itself from Dec 11 2026 (local time) by a date check; also delete it when it is stale.
 const XMAS_JS = `<script>(function(){if(new Date()>=new Date(2026,11,11)){[].forEach.call(document.querySelectorAll('.xmas-until'),function(e){e.style.display='none';});}})();</script>`;
 const faqItem = (q) => `<details${/Christmas/i.test(q[0]) ? ' class="xmas-until"' : ''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`;
-const xmasLine = () => `<p class="xmas-line">Made to order. <span class="xmas-until">Order by Dec 10 for Christmas.</span> Free tracked delivery. Gift box included.</p>${XMAS_JS}`;
+const xmasLine = () => `<p class="xmas-line">Made to order. <span class="xmas-until">Order by Dec 10 for Christmas.</span> Free tracked delivery on most pieces. Gift box included.</p>${XMAS_JS}`;
 // RND-20261124-1: wrist size helper for bracelet pages
 const wristGuide = (name) => `<details class="size-guide wrist-guide"><summary>Find your wrist size</summary><ol><li>Wrap a soft tape or a strip of paper around your wrist, just below the wrist bone.</li><li>Mark the spot where it meets.</li><li>Measure the length in inches.</li></ol><p>Add about half an inch for a comfortable fit. Not sure? Message us your wrist size and we will confirm.</p><a class="btn btn-whatsapp" href="${WA}?text=${encodeURIComponent('Hi, my wrist size is ___ inches. Bracelet: ' + name)}" target="_blank" rel="noopener">Send my wrist size</a></details>`;
 
@@ -318,13 +324,13 @@ const giftsOk = giftItems.length >= 3;
 if (giftsOk) {
   const bf = (CATS.bracelets && CATS.bracelets.faq) || [];
   const pick = (q) => bf.find((x) => x[0] === q);
-  const gfaq = [pick('How do I choose the right size?'), ['How long does it take to receive my order?', 'Every piece is made to order in Surat, India, and is usually ready to ship in about 5–8 business days. Delivery is free worldwide and every parcel ships with tracking.'], pick('Which metals can I choose?')].filter(Boolean);
-  const gdesc = 'Jewelry gifts with starting prices under $500 from Style Of Life: bracelets, earrings and necklaces made to order in Surat, India. Free tracked delivery worldwide.';
+  const gfaq = [pick('How do I choose the right size?'), ['How long does it take to receive my order?', 'Every piece is made to order in Surat, India, and is usually ready to ship in about 5–8 business days. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.'], pick('Which metals can I choose?')].filter(Boolean);
+  const gdesc = 'Jewelry gifts with starting prices under $500 from Style Of Life: bracelets, earrings and necklaces made to order in Surat, India. Free tracked delivery on most pieces.';
   const body = `<section class="section cat-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>Gifts under $500</span></nav>
   <div class="section-head"><h1>Jewelry Gifts With Starting Prices Under $500</h1></div>
   ${xmasLine()}${sizeHelpLine}
-  <div class="cat-intro"><p>Every piece here has a starting price of $500 or less, with bracelets first. The final price depends on the metal you choose.</p><p>Each piece is made to order in Surat, India, with free tracked delivery worldwide and a gift box included. <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a></p></div>
+  <div class="cat-intro"><p>Every piece here has a starting price of $500 or less, with bracelets first. The final price depends on the metal you choose.</p><p>Each piece is made to order in Surat, India, with tracked delivery worldwide (free on most pieces) and a gift box included. <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a></p></div>
   <div class="sgrid">${giftItems.map(card).join('\n')}</div>
   <div class="cat-more">${catNav('')}</div>
   <div class="cat-faq"><h2>Gift questions, answered</h2>${gfaq.map(faqItem).join('')}</div>${XMAS_JS}
@@ -348,7 +354,7 @@ for (const p of items) {
   const lo = lowPrice(p), hi = highPrice(p), from = fromPrice(p);
   const bl = bullets(p.details);
   const gal = [p.image, ...(p.images || [])].filter((u, i, a) => u && a.indexOf(u) === i);
-  const desc = trim((p.description ? p.description.replace(/\.$/, '') + '. ' : '') + (lo ? `Made to order in 925 silver, 9K, 14K or 18K gold. From ${money(from)}. Tracked worldwide delivery.` : 'Enquire on WhatsApp for today\'s price. Free worldwide delivery.'), 158);
+  const desc = trim((p.description ? p.description.replace(/\.$/, '') + '. ' : '') + (lo ? `Made to order in 925 silver, 9K, 14K or 18K gold. From ${money(from)}. Tracked worldwide delivery.` : 'Enquire on WhatsApp for today\'s price. Free delivery on most pieces.'), 158);
   const title = trim(`${p.name} | Style Of Life`, 62);
   let related = items.filter((q) => q.category === p.category && q !== p);
   if (p.category === 'bracelets') {
@@ -361,6 +367,11 @@ for (const p of items) {
   related = related.slice(0, 4);
   const waText = encodeURIComponent(`Hi Style Of Life, I'm interested in ${p.name}${p.sku ? ' (SKU ' + p.sku + ')' : ''}.${p.category === 'bracelets' ? ' My wrist size is ___ inches.' : ''}`);
   const pfaq = productFaq(p, from, hi);
+  // RND-20261201-1: plain text link to Pinterest's save page (no script, no widget, no tracking). Text comes from the product data; no certificate words.
+  const pinDesc = trim(`${p.name}, made to order jewelry gift from Style Of Life.${p.metal ? ' Metals: ' + p.metal + '.' : ''}`.replace(/\b(SGL|certified|certificate)\b/gi, '').replace(/\s{2,}/g, ' '), 480);
+  const pinLink = gal.length ? `<p class="pin-save"><a href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(DOMAIN + '/products/' + p.slug + '.html')}&amp;media=${encodeURIComponent(gal[0])}&amp;description=${encodeURIComponent(pinDesc)}" target="_blank" rel="noopener">Save to Pinterest</a></p>` : '';
+  // RND-20261201-2: product tags that Pinterest rich pins read; price is the same From price shown on the page
+  const pinMeta = lo ? `<meta property="product:price:amount" content="${from.toFixed(2)}">\n<meta property="product:price:currency" content="USD">` : '';
   // RND-20261122-1: only lines that are true for this piece (certificate line only for SGL certified lab grown diamond pieces)
   const trustLines = [];
   if (/SGL/i.test(p.stone || '') && /diamond/i.test(p.stone || '') && !/moissanite|colorstone/i.test(p.stone || '')) trustLines.push('SGL certified lab grown diamond, for applicable orders');
@@ -372,7 +383,7 @@ for (const p of items) {
   <div class="prod-grid">
     <div class="prod-media">${gal.length ? `<img id="pmain" fetchpriority="high" src="${esc(gal[0])}" alt="${esc(gal.length > 1 ? `${p.alt || p.name}, photo 1 of ${gal.length}` : (p.alt || p.name))}" width="900" height="900">` : '<div class="prod-ph" aria-hidden="true"></div>'}${gal.length > 1 ? `
       <div class="prod-thumbs">${gal.map((u, i) => `<button type="button" class="pt${i ? '' : ' on'}" data-src="${esc(u)}" aria-label="Show photo ${i + 1} of ${gal.length}"><img src="${esc(u)}" alt="${esc(p.name)}, photo ${i + 1} of ${gal.length}" width="120" height="120" loading="lazy"></button>`).join('')}</div>
-      <script>(function(){var m=document.getElementById('pmain');if(!m)return;var bs=[].slice.call(document.querySelectorAll('.prod-thumbs .pt')),cur=0,timer=null,resume=null,vis=true,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;bs.forEach(function(b){try{(new Image()).src=b.getAttribute('data-src');}catch(e){}});var wrap=m.parentNode,ov=document.createElement('div');ov.className='pg-ov';var cnt=document.createElement('span');cnt.className='pg-count';ov.appendChild(cnt);var dots=document.createElement('div');dots.className='pg-dots';bs.forEach(function(b,i){var d=document.createElement('button');d.type='button';d.className='pg-dot';d.setAttribute('aria-label','Photo '+(i+1));d.addEventListener('click',function(){show(i,i>cur?1:-1);pause();});dots.appendChild(d);});ov.appendChild(dots);var pv=document.createElement('button');pv.type='button';pv.className='pg-arr pg-prev';pv.setAttribute('aria-label','Previous photo');pv.textContent='\u2039';pv.addEventListener('click',function(){show(cur-1,-1);pause();});var nx=document.createElement('button');nx.type='button';nx.className='pg-arr pg-next';nx.setAttribute('aria-label','Next photo');nx.textContent='\u203a';nx.addEventListener('click',function(){show(cur+1,1);pause();});ov.appendChild(pv);ov.appendChild(nx);var hint=document.createElement('span');hint.className='pg-hint';hint.textContent='Swipe for more photos';ov.appendChild(hint);setTimeout(function(){hint.style.opacity='0';},5000);wrap.appendChild(ov);function upd(){cnt.textContent=(cur+1)+' / '+bs.length;[].slice.call(dots.children).forEach(function(d,i){d.classList.toggle('on',i===cur);});}upd();var busy=null;function show(i,dir,ax){dir=dir||1;ax=ax||'Y';cur=(i+bs.length)%bs.length;var src=bs[cur].getAttribute('data-src');if(reduce){m.src=src;}else{clearTimeout(busy);m.style.transition='transform .22s ease-in,opacity .22s ease-in';m.style.transform='translate'+ax+'('+(-40*dir)+'px)';m.style.opacity='0';busy=setTimeout(function(){m.style.transition='none';m.style.transform='translate'+ax+'('+(40*dir)+'px)';m.src=src;void m.offsetWidth;m.style.transition='transform .28s ease-out,opacity .28s ease-out';m.style.transform='translate'+ax+'(0)';m.style.opacity='1';},230);}bs.forEach(function(x){x.classList.remove('on');});bs[cur].classList.add('on');upd();try{var t=bs[cur].parentNode;t.scrollTo?t.scrollTo({left:bs[cur].offsetLeft-t.offsetLeft,behavior:'smooth'}):0;}catch(e){}}function stop(){clearInterval(timer);timer=null;}function start(){stop();if(reduce||!vis||document.hidden)return;timer=setInterval(function(){show(cur+1,1);},3500);}function pause(){stop();clearTimeout(resume);resume=setTimeout(start,7000);}bs.forEach(function(b,i){b.addEventListener('click',function(){show(i,i>cur?1:-1);pause();});});var x0=null,y0=null;m.addEventListener('touchstart',function(e){stop();clearTimeout(resume);x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});m.addEventListener('touchend',function(e){if(x0!==null){var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){show(dx<0?cur+1:cur-1,dx<0?1:-1,'X');}}pause();},{passive:true});m.addEventListener('touchcancel',function(){x0=null;pause();},{passive:true});m.addEventListener('mouseenter',stop);m.addEventListener('mouseleave',start);document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting;vis?start():stop();},{threshold:.4}).observe(m);}else{start();}})();</script>` : ''}</div>
+      <script>(function(){var m=document.getElementById('pmain');if(!m)return;var bs=[].slice.call(document.querySelectorAll('.prod-thumbs .pt')),cur=0,timer=null,resume=null,vis=true,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;bs.forEach(function(b){try{(new Image()).src=b.getAttribute('data-src');}catch(e){}});var wrap=m.parentNode,ov=document.createElement('div');ov.className='pg-ov';var cnt=document.createElement('span');cnt.className='pg-count';ov.appendChild(cnt);var dots=document.createElement('div');dots.className='pg-dots';bs.forEach(function(b,i){var d=document.createElement('button');d.type='button';d.className='pg-dot';d.setAttribute('aria-label','Photo '+(i+1));d.addEventListener('click',function(){show(i,i>cur?1:-1);pause();});dots.appendChild(d);});ov.appendChild(dots);var pv=document.createElement('button');pv.type='button';pv.className='pg-arr pg-prev';pv.setAttribute('aria-label','Previous photo');pv.textContent='\u2039';pv.addEventListener('click',function(){show(cur-1,-1);pause();});var nx=document.createElement('button');nx.type='button';nx.className='pg-arr pg-next';nx.setAttribute('aria-label','Next photo');nx.textContent='\u203a';nx.addEventListener('click',function(){show(cur+1,1);pause();});ov.appendChild(pv);ov.appendChild(nx);var hint=document.createElement('span');hint.className='pg-hint';hint.textContent='Swipe for more photos';ov.appendChild(hint);setTimeout(function(){hint.style.opacity='0';},5000);wrap.appendChild(ov);function upd(){cnt.textContent=(cur+1)+' / '+bs.length;[].slice.call(dots.children).forEach(function(d,i){d.classList.toggle('on',i===cur);});}upd();var busy=null;function show(i,dir,ax){dir=dir||1;ax=ax||'Y';cur=(i+bs.length)%bs.length;var src=bs[cur].getAttribute('data-src');if(reduce){m.src=src;}else{clearTimeout(busy);m.style.transition='transform .22s ease-in,opacity .22s ease-in';m.style.transform='translate'+ax+'('+(-40*dir)+'px)';m.style.opacity='0';busy=setTimeout(function(){m.style.transition='none';m.style.transform='translate'+ax+'('+(40*dir)+'px)';m.src=src;void m.offsetWidth;m.style.transition='transform .28s ease-out,opacity .28s ease-out';m.style.transform='translate'+ax+'(0)';m.style.opacity='1';},230);}bs.forEach(function(x){x.classList.remove('on');});bs[cur].classList.add('on');upd();try{var t=bs[cur].parentNode;t.scrollTo?t.scrollTo({left:bs[cur].offsetLeft-t.offsetLeft,behavior:'smooth'}):0;}catch(e){}}function stop(){clearInterval(timer);timer=null;}function start(){stop();if(reduce||!vis||document.hidden)return;timer=setInterval(function(){show(cur+1,1);},3500);}function pause(){stop();clearTimeout(resume);resume=setTimeout(start,7000);}bs.forEach(function(b,i){b.addEventListener('click',function(){show(i,i>cur?1:-1);pause();});});var x0=null,y0=null;m.addEventListener('touchstart',function(e){stop();clearTimeout(resume);x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});m.addEventListener('touchend',function(e){if(x0!==null){var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){show(dx<0?cur+1:cur-1,dx<0?1:-1,'X');}}pause();},{passive:true});m.addEventListener('touchcancel',function(){x0=null;pause();},{passive:true});m.addEventListener('mouseenter',stop);m.addEventListener('mouseleave',start);document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting;vis?start():stop();},{threshold:.4}).observe(m);}else{start();}})();</script>` : ''}${pinLink}</div>
     <div class="prod-info">
       <h1>${esc(p.name)}</h1>
       ${p.sku ? `<p class="prod-sku">SKU: ${esc(p.sku)}</p>` : ''}
@@ -431,13 +442,13 @@ for (const p of items) {
   ${related.length ? `<div class="prod-related"><h2>More ${esc(catLabel.toLowerCase())}</h2><div class="sgrid">${related.map(card).join('\n')}</div></div>` : ''}
   <script>(function(){if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var q=[['.prod-media','l'],['.prod-info > *','u'],['.prod-faq','u'],['.prod-related h2','u'],['.prod-related .card, .prod-related .sgrid > *','z']],n=[];q.forEach(function(a){[].forEach.call(document.querySelectorAll(a[0]),function(el,i){if(el.className&&String(el.className).indexOf('rv')>-1)return;el.classList.add('rv','rv-'+a[1]);el.style.transitionDelay=Math.min(i,6)*90+'ms';n.push(el);});});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});n.forEach(function(el){io.observe(el);});})();</script>
 </section>`;
-  const offer = !lo ? null : { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: lo.toFixed(2), highPrice: hi.toFixed(2), offerCount: Math.max(1, (p.variants || []).length), availability: 'https://schema.org/InStock', ...(p.etsy ? { url: p.etsy } : {}), seller: { '@id': DOMAIN + '/#store' }, shippingDetails: SHIPPING_LD };
+  const offer = !lo ? null : { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: lo.toFixed(2), highPrice: hi.toFixed(2), offerCount: Math.max(1, (p.variants || []).length), availability: 'https://schema.org/InStock', ...(p.etsy ? { url: p.etsy } : {}), seller: { '@id': DOMAIN + '/#store' }, ...(hasShipFee(p) ? {} : { shippingDetails: SHIPPING_LD }) };
   const schema = [breadcrumbLd([['Home', '/'], ['Jewelry', '/jewelry.html'], [catLabel, catUrl], [p.name, '/products/' + p.slug + '.html']]),
     { '@context': 'https://schema.org', '@type': 'Product', '@id': DOMAIN + '/products/' + p.slug + '.html#product', name: p.name, ...(p.sku ? { sku: p.sku } : {}), description: p.description || desc, brand: { '@type': 'Brand', name: 'Style Of Life' }, category: catLabel,
       ...(p.metal ? { material: p.metal } : {}), ...(gal.length ? { image: gal } : {}), url: DOMAIN + '/products/' + p.slug + '.html', countryOfOrigin: { '@type': 'Country', name: 'India' },
       ...(p.stone ? { additionalProperty: [{ '@type': 'PropertyValue', name: 'Stone', value: p.stone }] } : {}), ...(offer ? { offers: offer } : {}) },
     faqLd(pfaq)];
-  write('products/' + p.slug + '.html', page({ title, desc, urlPath: '/products/' + p.slug + '.html', image: p.image || siteOg, ogType: 'product', schema, body, ch }));
+  write('products/' + p.slug + '.html', page({ title, desc, urlPath: '/products/' + p.slug + '.html', image: p.image || siteOg, ogType: 'product', schema, body, ch, extraMeta: pinMeta }));
   urls.push(['/products/' + p.slug + '.html', 0.7, 'weekly']);
   if (gal.length) imgMap['/products/' + p.slug + '.html'] = { imgs: gal, title: p.name };
 }
@@ -452,7 +463,7 @@ const giftCardHtml = (() => {
   const glo = lowPrice(g), img = [g.image, ...(g.images || [])].find(Boolean);
   if (!glo || !img) return '';
   const wa = `${WA}?text=${encodeURIComponent('Hi, I want the ' + g.name + ' (BRC18) as a Christmas gift')}`;
-  return `<section class="gift-card xmas-until" aria-label="Christmas gift pick"><a class="gc-img" href="/products/${g.slug}.html"><img src="${esc(img)}" alt="${esc(g.name)} BRC18" width="320" height="320" loading="lazy"></a><div class="gc-body"><span class="gc-kicker">Christmas gift pick</span><h2>${esc(g.name)}</h2><p class="gc-price">From ${money(glo)}</p><p class="gc-note">Made to order. Order by Dec 10 for Christmas. Free tracked delivery. Gift box included.</p><div class="gc-btns"><a class="btn btn-primary btn-sm" href="/products/${g.slug}.html">View bracelet</a><a class="btn btn-whatsapp btn-sm" href="${wa}" target="_blank" rel="noopener">Ask on WhatsApp</a></div><p class="gc-links"><a href="/diamond-bracelets.html">See all bracelets</a> <span aria-hidden="true">·</span> <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a>${giftsOk ? ' <span aria-hidden="true">·</span> <a href="/gifts-under-500.html">Gifts under $500</a>' : ''}</p></div></section>${XMAS_JS}`;
+  return `<section class="gift-card xmas-until" aria-label="Christmas gift pick"><a class="gc-img" href="/products/${g.slug}.html"><img src="${esc(img)}" alt="${esc(g.name)} BRC18" width="320" height="320" loading="lazy"></a><div class="gc-body"><span class="gc-kicker">Christmas gift pick</span><h2>${esc(g.name)}</h2><p class="gc-price">From ${money(glo)}</p><p class="gc-note">Made to order. Order by Dec 10 for Christmas. Free tracked delivery on most pieces. Gift box included.</p><div class="gc-btns"><a class="btn btn-primary btn-sm" href="/products/${g.slug}.html">View bracelet</a><a class="btn btn-whatsapp btn-sm" href="${wa}" target="_blank" rel="noopener">Ask on WhatsApp</a></div><p class="gc-links"><a href="/diamond-bracelets.html">See all bracelets</a> <span aria-hidden="true">·</span> <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a>${giftsOk ? ' <span aria-hidden="true">·</span> <a href="/gifts-under-500.html">Gifts under $500</a>' : ''}</p></div></section>${XMAS_JS}`;
 })();
 const catLinksHtml = catPages.length ? '<ul class="catlinks">' + catPages.map((c) => `<li><a href="/${c.cfg.slug}.html">${esc(c.cfg.label)}</a></li>`).join('') + '</ul>' : '';
 // RND-20261128-1: bracelets first, photo tiles (first product photo of each category, read from the data)
@@ -481,8 +492,8 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
 // ---------- 6b. Shipping & returns page (needed for Google Merchant Center; facts confirmed by the owner) ----------
 {
   const faq = [
-    ['How long does it take to receive my order?', 'Every piece is made to order in Surat, India, and is usually ready to ship in about 5–8 business days. Delivery is free worldwide and every parcel ships with tracking.'],
-    ['Can I get my order in time for Christmas?', 'Yes. Every piece is made to order in Surat, India, so order by Dec 10 for Christmas. Delivery is free and tracked worldwide, and a gift box is included.'],
+    ['How long does it take to receive my order?', 'Every piece is made to order in Surat, India, and is usually ready to ship in about 5–8 business days. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.'],
+    ['Can I get my order in time for Christmas?', 'Yes. Every piece is made to order in Surat, India, so order by Dec 10 for Christmas. Delivery is tracked worldwide and free on most pieces (any shipping fee is shown before you order), and a gift box is included.'],
     ['Do you accept returns or exchanges?', 'Because each piece is made to order just for you, we do not accept returns or exchanges on rings, necklaces, earrings or bracelets. Every detail is shown on the product page, and you are always welcome to message us before ordering with any question or change request.'],
     ['Can a ring be resized?', 'Rings are made to order in your size and cannot be resized later, so please send us your ring size before you order. Custom sizes are welcome.'],
     ['Can I cancel my order?', 'Yes. Cancellation is free within 5 hours of placing your order.'],
@@ -493,14 +504,14 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
   <div class="section-head"><h1>Shipping &amp; Returns</h1></div>
   <div class="cat-intro">
     <p>Every Style Of Life piece is made to order in Surat, India. That is why we take a little time to make it right, and why we ask you to check the details before you order.</p>
-    <p><b>Shipping.</b> Your order is usually ready to ship in about 5–8 business days. Delivery is free worldwide and every parcel ships with tracking.</p>
+    <p><b>Shipping.</b> Your order is usually ready to ship in about 5–8 business days. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.</p>
     <p><b>Returns and exchanges.</b> Because each piece is made to order for you, we do not accept returns or exchanges on rings, necklaces, earrings or bracelets. All details are shown on each product page, and you can message us before ordering with any question or change request.</p>
     <p><b>Ring sizes.</b> Rings are made in your size and cannot be resized, so please send us your ring size before you order.</p>
     <p><b>Cancellations.</b> You can cancel free within 5 hours of placing your order.</p>
   </div>
   <div class="cat-faq"><h2>Shipping and returns questions, answered</h2>${faq.map(faqItem).join('')}</div>${XMAS_JS}
 </section>`;
-  const desc = 'Made to order in Surat, India. Ships in about 5–8 business days with free tracked worldwide delivery. No returns or exchanges on made-to-order pieces.';
+  const desc = 'Made to order in Surat, India. Ships in about 5–8 business days, tracked and free on most pieces. No returns or exchanges on made-to-order pieces.';
   write('shipping-returns.html', page({ title: 'Shipping & Returns | Style Of Life', desc, urlPath: '/shipping-returns.html', image: siteOg, schema: [breadcrumbLd([['Home', '/'], ['Shipping & Returns', '/shipping-returns.html']]), faqLd(faq)], body, ch }));
   urls.push(['/shipping-returns.html', 0.5, 'monthly']);
 }
@@ -557,7 +568,7 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
     <p>These terms explain in plain words how ordering from Style Of Life works. Last updated ${TODAY}.</p>
     <p><b>Who we are.</b> Style Of Life, run by Prince Rajvinbhai Akbari, Shrushti House, Amroli, Surat, Gujarat, India - 394107. Email styleoflife987@gmail.com, phone and WhatsApp +91 63529 25472.</p>
     <p><b>Ordering and payment.</b> You can order on this website and pay by PayPal or a credit or debit card, processed securely by PayPal, or order through our Etsy shop under Etsy's own terms. For custom requests you can message us on WhatsApp first. Your order is confirmed once payment is received and we email you.</p>
-    <p><b>Made to order.</b> Every piece is made for you in Surat. Delivery time, free tracked worldwide delivery, cancellation, returns and ring sizes are explained on our <a href="/shipping-returns.html">Shipping &amp; Returns</a> page, which is part of these terms.</p>
+    <p><b>Made to order.</b> Every piece is made for you in Surat. Delivery time, tracked worldwide delivery (free on most pieces), cancellation, returns and ring sizes are explained on our <a href="/shipping-returns.html">Shipping &amp; Returns</a> page, which is part of these terms.</p>
     <p><b>Prices.</b> Prices are shown in US dollars. The total you see in your bag, including tracked shipping where shown, is the amount you pay at checkout.</p>
     <p><b>Product information.</b> We describe our pieces as accurately as we can. Because each piece is made to order and screens show colors differently, small differences from the photos can happen. Where a product page mentions a certificate, it is the certificate named on that page.</p>
     <p><b>Our content.</b> The photos, videos and text on this website belong to Style Of Life. Please ask us before you copy or reuse them.</p>
@@ -653,7 +664,7 @@ write('llms.txt', `# Style Of Life
 - Stones: lab grown diamonds, moissanite and colorstones. The stone used in each piece is stated on its product page. Lab grown diamond pieces are SGL certified.
 - Metals: 925 sterling silver, 9K gold, 14K gold and 18K gold. Many designs are offered in yellow, white or rose tone.
 - Production: every piece is made to order in Surat, India, and is usually ready to ship in about 5–8 business days.
-- Shipping: free worldwide delivery with tracking.
+- Shipping: tracked worldwide delivery, free on most pieces; any shipping fee is shown before you order.
 - Rings: made to order in the buyer's size, so there are no returns, exchanges or resizing. Buyers should send their ring size before ordering.
 - Returns: because every piece is made to order, returns and exchanges are not accepted on rings, necklaces, earrings or bracelets. All details are shown on each product page, and buyers can message the shop before ordering with any question or change request. Cancellation is free within 5 hours of ordering.
 - Founded: the shop started in 2025.

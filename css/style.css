@@ -1145,3 +1145,6 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 }
 .tr-more{margin-top:10px; text-align:center} .tr-more .card-link{font-size:.8rem}
 @media(max-width:700px){.tr-more{margin-top:8px} .tr-more .card-link{font-size:.74rem}}
+
+/* RND-20261201-1: Save to Pinterest text link under the main photo */
+.pin-save{margin:10px 0 0; font-size:.9rem;} .pin-save a{color:var(--gold-deep); text-decoration:underline;}
