@@ -213,13 +213,8 @@ ${ch.tail}`;
 // ---------- 4. building blocks ----------
 const pSlug = (p) => slugify(p.name).slice(0, 70).replace(/-+$/, '') + (p.sku ? '-' + slugify(p.sku) : '');
 const lowPrice = (p) => { const n = [].concat(...(p.variants || []).map((v) => num(v.price)), num(p.price)); return n.length ? Math.min(...n) : null; };
-// RND-20261130-1: the "From" price shown to buyers is the lowest price among the real metals (925 silver, 9K, 14K, 18K).
-// Alloy / American Diamond options stay listed as their own row but never set the headline. Prices are only read from the data.
-const isSimulantVariant = (v) => /american diamond|alloy/i.test((v && v.label) || '');
-const fromPrice = (p) => {
-  const real = [].concat(...(p.variants || []).filter((v) => v && v.label && !isSimulantVariant(v)).map((v) => num(v.price)));
-  return real.length ? Math.min(...real) : lowPrice(p);
-};
+// Owner request 2026-12-02: the "From" price is the lowest price of ANY option (incl. American Diamond / Alloy), so it matches the cheapest option shown on the page.
+const fromPrice = (p) => lowPrice(p);
 const highPrice = (p) => { const n = [].concat(...(p.variants || []).map((v) => num(v.price)), num(p.price)); return n.length ? Math.max(...n) : null; };
 const money = (n) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const bullets = (d) => String(d || '').split(/\r?\n/).map((l) => l.replace(/^[\s\-•*]+/, '').trim()).filter(Boolean);
