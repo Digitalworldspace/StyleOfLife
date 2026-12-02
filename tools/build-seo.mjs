@@ -496,7 +496,7 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
 {
   const faq = [
     ['How long does it take to receive my order?', 'Every piece is made to order in Surat, India, and is usually ready to ship in about 5–8 business days. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.'],
-    ['Can I get my order in time for Christmas?', 'Yes. Every piece is made to order in Surat, India, so order by Dec 10 for Christmas. Delivery is tracked worldwide and free on most pieces (any shipping fee is shown before you order), and a gift box is included.'],
+    ['Can I get my order in time for Christmas?', 'Yes. Order by Dec 10, 2026 for Christmas. Every piece is made to order in Surat, India, and is ready to ship in about 5–8 business days. Delivery is tracked worldwide and free on most pieces (any shipping fee is shown before you order), and a gift box is included. If you are close to the date, message us on WhatsApp before you order.'],
     ['Do you accept returns or exchanges?', 'Because each piece is made to order just for you, we do not accept returns or exchanges on rings, necklaces, earrings or bracelets. Every detail is shown on the product page, and you are always welcome to message us before ordering with any question or change request.'],
     ['Can a ring be resized?', 'Rings are made to order in your size and cannot be resized later, so please send us your ring size before you order. Custom sizes are welcome.'],
     ['Can I cancel my order?', 'Yes. Cancellation is free within 5 hours of placing your order.'],
@@ -508,6 +508,7 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
   <div class="cat-intro">
     <p>Every Style Of Life piece is made to order in Surat, India. That is why we take a little time to make it right, and why we ask you to check the details before you order.</p>
     <p><b>Shipping.</b> Your order is usually ready to ship in about 5–8 business days. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.</p>
+    <p class="xmas-until"><b>Christmas 2026.</b> Order by Dec 10, 2026 for Christmas. Three steps: order by Dec 10; your piece is made to order in Surat and ready to ship in about 5–8 business days; it ships with tracking.</p>
     <p><b>Returns and exchanges.</b> Because each piece is made to order for you, we do not accept returns or exchanges on rings, necklaces, earrings or bracelets. All details are shown on each product page, and you can message us before ordering with any question or change request.</p>
     <p><b>Ring sizes.</b> Rings are made in your size and cannot be resized, so please send us your ring size before you order.</p>
     <p><b>Cancellations.</b> You can cancel free within 5 hours of placing your order.</p>
@@ -668,7 +669,7 @@ write('llms.txt', `# Style Of Life
 - Metals: 925 sterling silver, 9K gold, 14K gold and 18K gold. Many designs are offered in yellow, white or rose tone.
 - Production: every piece is made to order in Surat, India, and is usually ready to ship in about 5–8 business days.
 - Shipping: tracked worldwide delivery, free on most pieces; any shipping fee is shown before you order.
-- Rings: made to order in the buyer's size, so there are no returns, exchanges or resizing. Buyers should send their ring size before ordering.
+${TODAY <= '2026-12-10' ? `- Christmas 2026: order by Dec 10, 2026 for Christmas. Every piece is made to order in Surat and ready to ship in about 5–8 business days, with tracked delivery worldwide. Free on most pieces; any shipping fee is shown before you order.\n` : ''}- Rings: made to order in the buyer's size, so there are no returns, exchanges or resizing. Buyers should send their ring size before ordering.
 - Returns: because every piece is made to order, returns and exchanges are not accepted on rings, necklaces, earrings or bracelets. All details are shown on each product page, and buyers can message the shop before ordering with any question or change request. Cancellation is free within 5 hours of ordering.
 - Founded: the shop started in 2025.
 - How to order: add pieces to the bag on this website and pay securely with PayPal or a credit or debit card, or message WhatsApp (+91 63529 25472). The Etsy shop (${ETSY_SHOP}) is also open.
