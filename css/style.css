@@ -799,6 +799,7 @@ header nav{transition:padding .35s ease;} header.is-scrolled nav{padding-top:11p
 .scard-body h2 a:hover{color:var(--gold-deep);}
 .scard-price{margin:0; font-weight:600; color:var(--charcoal);}
 .scard-meta{margin:0; font-size:.82rem; color:var(--charcoal-soft);}
+.scard-xmas{margin:0; font-size:.78rem; font-weight:600; color:var(--charcoal-soft);}
 .scard .card-link{margin-top:auto; padding-top:6px;}
 .cat-more{margin:48px 0 8px; text-align:center;}
 .cat-more h2{font-size:1.3rem; margin-bottom:14px;}

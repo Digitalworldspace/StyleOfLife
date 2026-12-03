@@ -52,7 +52,9 @@ const noHandmade = (t) => (typeof t === 'string' ? t.replace(/\bhand[- ]?made\b/
 const shipFee = (v) => parseFloat(String((v && v.ship) || '').replace(/[^0-9.]/g, '')) || 0;
 const hasShipFee = (p) => (Array.isArray(p.variants) ? p.variants : []).some((v) => shipFee(v) > 0);
 const FEE_DELIVERY = 'Tracked worldwide delivery, shipping shown before you order';
-const feeDetails = (p) => (hasShipFee(p) && typeof p.details === 'string' ? p.details.replace(/free (tracked )?(worldwide )?delivery( worldwide)?/gi, FEE_DELIVERY) : p.details);
+// HK-20261203-1: one delivery wording in the details list: fee pieces say the fee is shown before ordering, all others say "free on most pieces" (same as the rest of the site).
+const FREE_MOST_DELIVERY = 'Tracked delivery worldwide, free on most pieces';
+const feeDetails = (p) => (typeof p.details === 'string' ? p.details.replace(/free (tracked )?(worldwide )?delivery( worldwide)?/gi, hasShipFee(p) ? FEE_DELIVERY : FREE_MOST_DELIVERY) : p.details);
 function norm(p) {
   p = { ...p, name: noHandmade(p.name), description: noHandmade(p.description), details: noHandmade(p.details), metal: noHandmade(p.metal), stone: noHandmade(p.stone) };
   return { id: p.id, category: p.category, type: p.type || 'photo', name: p.name, sku: p.sku, price: p.price, oldPrice: p.old_price || p.oldPrice,
@@ -228,6 +230,7 @@ function card(p) {
   <div class="scard-body"><h2><a href="/products/${p.slug}.html">${esc(p.name)}</a></h2>
   ${lo ? `<p class="scard-price">From ${money(lo)}</p>` : '<p class="scard-price">Enquire on WhatsApp</p>'}
   ${p.metal ? `<p class="scard-meta">${esc(p.metal)}</p>` : ''}
+  ${p.category === 'bracelets' && lo ? '<p class="scard-xmas xmas-until">Order by Dec 10, 2026 for Christmas</p>' : ''}
   <a class="card-link" href="/products/${p.slug}.html">View details →</a></div>
 </article>`;
 }
