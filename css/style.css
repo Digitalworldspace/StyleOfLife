@@ -748,6 +748,9 @@ header nav{transition:padding .35s ease;} header.is-scrolled nav{padding-top:11p
   .hb-text{display:flex; flex-direction:column; width:100%;}
   .hb-text .hero-copy{display:none;}
   .hb-text .hero-proof{margin-top:14px;}
+  /* phones: the photo is landscape, so keep the jewelry (right side) in view instead of the empty middle */
+  .hb-slot img{object-position:82% 55%;}
+  .hb-slot.has::after{background:linear-gradient(180deg,rgba(20,16,12,.45),rgba(20,16,12,.2) 45%,rgba(20,16,12,.5));}
 }
 
 
