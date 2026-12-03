@@ -359,7 +359,9 @@ for (const p of items) {
   const lo = lowPrice(p), hi = highPrice(p), from = fromPrice(p);
   const bl = bullets(p.details);
   const gal = [p.image, ...(p.images || [])].filter((u, i, a) => u && a.indexOf(u) === i);
-  const desc = trim((p.description ? p.description.replace(/\.$/, '') + '. ' : '') + (lo ? `Made to order in 925 silver, 9K, 14K or 18K gold. From ${money(from)}. Tracked worldwide delivery.` : 'Enquire on WhatsApp for today\'s price. Free delivery on most pieces.'), 158);
+  const descTail = lo ? `From ${money(from)}. Made to order, tracked worldwide delivery.` : 'Enquire on WhatsApp for today\'s price. Free delivery on most pieces.';
+  const descBase = (p.description || '').replace(/\s+/g, ' ').replace(/\.+$/, '').replace(/[,.]?\s*Made to order in (your choice of )?(925|metal).*$/i, '').trim();
+  const desc = descBase ? trim(descBase, 158 - descTail.length - 2).replace(/…$/, '') + '. ' + descTail : trim(descTail, 158);
   const title = trim(`${p.name} | Style Of Life`, 62);
   let related = items.filter((q) => q.category === p.category && q !== p);
   if (p.category === 'bracelets') {
