@@ -47,7 +47,7 @@ async function loadData() {
   return { products, images };
 }
 // HK-20261126-1: forbidden word guard. The words handmade / hand-made never go on the site; say made to order instead.
-const noHandmade = (t) => (typeof t === 'string' ? t.replace(/\bhand[- ]?made\b/gi, 'made to order') : t);
+const noHandmade = (t) => (typeof t === 'string' ? t.replace(/\bhand[- ]?made\b/gi, 'made to order').replace(/\bLab-([Gg])rown\b/g, 'Lab $1rown') : t); // HK-20261203-4: one spelling, Lab Grown
 // HK-20261130-1: a variant with a shipping fee in the data charges that fee; every other piece has free delivery (owner, 30 Nov).
 const shipFee = (v) => parseFloat(String((v && v.ship) || '').replace(/[^0-9.]/g, '')) || 0;
 const hasShipFee = (p) => (Array.isArray(p.variants) ? p.variants : []).some((v) => shipFee(v) > 0);
@@ -59,7 +59,7 @@ function norm(p) {
   p = { ...p, name: noHandmade(p.name), description: noHandmade(p.description), details: noHandmade(p.details), metal: noHandmade(p.metal), stone: noHandmade(p.stone) };
   return { id: p.id, category: p.category, type: p.type || 'photo', name: p.name, sku: p.sku, price: p.price, oldPrice: p.old_price || p.oldPrice,
     description: p.description, details: p.details, metal: p.metal, stone: p.stone, image: p.image_url || p.image, etsy: p.etsy_url || p.etsy,
-    variants: Array.isArray(p.variants) ? p.variants : [], alt: p.alt || p.name,
+    variants: Array.isArray(p.variants) ? p.variants : [], alt: noHandmade(p.alt) || p.name,
     images: Array.isArray(p.images) ? p.images.filter((u) => typeof u === 'string' && /^https?:\/\//.test(u)) : [] };
 }
 
@@ -321,32 +321,38 @@ for (const [key, cfg] of Object.entries(CATS)) {
   write(cfg.slug + '.html', page({ title: cfg.title, desc: cfg.desc, urlPath: '/' + cfg.slug + '.html', image: ogImg, schema, body, ch }));
   urls.push(['/' + cfg.slug + '.html', 0.8, 'weekly']);
 }
-// RND-20261129-1: generated page of gifts whose starting price (read from the product data) is $500 or less
-const GIFT_MAX = 500;
-const giftItems = items.filter((p) => !['loose-diamonds', 'custom-design'].includes(p.category) && lowPrice(p) && fromPrice(p) <= GIFT_MAX)
-  .sort((a, b) => (a.category === 'bracelets' ? 0 : 1) - (b.category === 'bracelets' ? 0 : 1) || fromPrice(a) - fromPrice(b));
-const giftsOk = giftItems.length >= 3;
-if (giftsOk) {
+// RND-20261129-1 / RND-20261204-1: generated gift pages by budget; starting prices are read from the product data (never typed by hand)
+const GIFT_TIERS = [50, 100, 500];
+const giftPages = [];
+for (const GIFT_MAX of GIFT_TIERS) {
+  const gItems = items.filter((p) => !['loose-diamonds', 'custom-design'].includes(p.category) && lowPrice(p) && fromPrice(p) <= GIFT_MAX)
+    .sort((a, b) => (a.category === 'bracelets' ? 0 : 1) - (b.category === 'bracelets' ? 0 : 1) || fromPrice(a) - fromPrice(b));
+  if (gItems.length < 3) continue; // fewer than 3 pieces: skip this tier
+  const gUrl = `/gifts-under-${GIFT_MAX}.html`;
+  giftPages.push({ max: GIFT_MAX, url: gUrl, label: `Gifts under $${GIFT_MAX}` });
   const bf = (CATS.bracelets && CATS.bracelets.faq) || [];
   const pick = (q) => bf.find((x) => x[0] === q);
   const gfaq = [pick('How do I choose the right size?'), ['How long does it take to receive my order?', 'Every piece is made to order in Surat, India, and is usually ready to ship in about 5–8 business days. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.'], pick('Which metals can I choose?')].filter(Boolean);
-  const gdesc = 'Jewelry gifts with starting prices under $500 from Style Of Life: bracelets, earrings and necklaces made to order in Surat, India. Free tracked delivery on most pieces.';
+  const gdesc = `Jewelry gifts with starting prices under $${GIFT_MAX} from Style Of Life: made to order in Surat, India. Tracked delivery worldwide, free on most pieces.`;
+  const gname = `Jewelry gifts with starting prices under $${GIFT_MAX}`;
   const body = `<section class="section cat-page">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>Gifts under $500</span></nav>
-  <div class="section-head"><h1>Jewelry Gifts With Starting Prices Under $500</h1></div>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>Gifts under $${GIFT_MAX}</span></nav>
+  <div class="section-head"><h1>Jewelry Gifts With Starting Prices Under $${GIFT_MAX}</h1></div>
   ${xmasLine()}${sizeHelpLine}
-  <div class="cat-intro"><p>Every piece here has a starting price of $500 or less, with bracelets first. The final price depends on the metal you choose.</p><p>Each piece is made to order in Surat, India, with tracked delivery worldwide (free on most pieces) and a gift box included. <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a></p></div>
-  <div class="sgrid">${giftItems.map(card).join('\n')}</div>
+  <div class="cat-intro"><p>Every piece here has a starting price of $${GIFT_MAX} or less, with bracelets first. The final price depends on the metal you choose. Pieces with an American Diamond option use a diamond simulant, sold without a certificate.</p><p>Each piece is made to order in Surat, India, with tracked delivery worldwide (free on most pieces; any shipping fee is shown before you order) and a gift box included. <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a></p></div>
+  <div class="sgrid">${gItems.map(card).join('\n')}</div>
   <div class="cat-more">${catNav('')}</div>
   <div class="cat-faq"><h2>Gift questions, answered</h2>${gfaq.map(faqItem).join('')}</div>${XMAS_JS}
 </section>`;
-  const gschema = [breadcrumbLd([['Home', '/'], ['Jewelry', '/jewelry.html'], ['Gifts under $500', '/gifts-under-500.html']]),
-    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Jewelry gifts with starting prices under $500', url: DOMAIN + '/gifts-under-500.html', description: gdesc, isPartOf: { '@id': DOMAIN + '/#website' }, about: { '@id': DOMAIN + '/#store' } },
-    { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Jewelry gifts with starting prices under $500', itemListElement: giftItems.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: DOMAIN + '/products/' + p.slug + '.html', name: p.name })) },
+  const gschema = [breadcrumbLd([['Home', '/'], ['Jewelry', '/jewelry.html'], [`Gifts under $${GIFT_MAX}`, gUrl]]),
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: gname, url: DOMAIN + gUrl, description: gdesc, isPartOf: { '@id': DOMAIN + '/#website' }, about: { '@id': DOMAIN + '/#store' } },
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: gname, itemListElement: gItems.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: DOMAIN + '/products/' + p.slug + '.html', name: p.name })) },
     faqLd(gfaq)];
-  write('gifts-under-500.html', page({ title: 'Jewelry Gifts With Starting Prices Under $500 | Style Of Life', desc: gdesc, urlPath: '/gifts-under-500.html', image: (giftItems.find((p) => p.image) || {}).image || siteOg, schema: gschema, body, ch }));
-  urls.push(['/gifts-under-500.html', 0.8, 'weekly']);
+  write(gUrl.slice(1), page({ title: `Jewelry Gifts With Starting Prices Under $${GIFT_MAX} | Style Of Life`, desc: gdesc, urlPath: gUrl, image: (gItems.find((p) => p.image) || {}).image || siteOg, schema: gschema, body, ch }));
+  urls.push([gUrl, 0.8, 'weekly']);
 }
+const giftsOk = giftPages.some((g) => g.max === 500);
+const giftTilesHtml = giftPages.length ? '<ul class="gift-tiles">' + giftPages.map((g) => `<li><a href="${g.url}">${esc(g.label)}</a></li>`).join('') + '</ul>' : '';
 function catNav(current) {
   return '<h2>Shop other categories</h2><ul>' + Object.entries(CATS).filter(([k]) => k !== current && items.some((p) => p.category === k)).map(([k, c]) => `<li><a href="/${c.slug}.html">${esc(c.label)}</a></li>`).join('') + '<li><a href="/jewelry.html">All jewelry</a></li></ul>';
 }
@@ -375,6 +381,17 @@ for (const p of items) {
   const waText = encodeURIComponent(`Hi Style Of Life, I'm interested in ${p.name}${p.sku ? ' (SKU ' + p.sku + ')' : ''}.${p.category === 'bracelets' ? ' My wrist size is ___ inches.' : ''}`);
   const askText = encodeURIComponent(`Hi, I have a question about ${p.name} (${DOMAIN}/products/${p.slug}.html)`);
   const pfaq = productFaq(p, from, hi);
+  // RND-20261203-2: descriptive photo alt text built from the product data (stone word only when exactly one of moissanite / lab grown diamond applies; no certificate words)
+  const altBase = (() => {
+    if (p.alt && p.alt !== p.name) return p.alt;
+    const src = `${p.name} ${p.stone || ''}`.toLowerCase();
+    const moi = /moissanite/.test(src), lab = /lab[ -]grown diamond/.test(src);
+    const stoneWord = moi && !lab ? 'moissanite' : lab && !moi ? 'lab grown diamond' : '';
+    let base = p.name;
+    if (stoneWord && !p.name.toLowerCase().includes(stoneWord)) base += ', ' + stoneWord;
+    if (/925/.test(p.metal || '')) base += ' in 925 silver or 9K to 18K gold';
+    return base;
+  })();
   // RND-20261201-1: plain text link to Pinterest's save page (no script, no widget, no tracking). Text comes from the product data; no certificate words.
   const pinDesc = trim(`${p.name}, made to order jewelry gift from Style Of Life.${p.metal ? ' Metals: ' + p.metal + '.' : ''}`.replace(/\b(SGL|certified|certificate)\b/gi, '').replace(/\s{2,}/g, ' '), 480);
   const pinLink = gal.length ? `<p class="pin-save"><a href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(DOMAIN + '/products/' + p.slug + '.html')}&amp;media=${encodeURIComponent(gal[0])}&amp;description=${encodeURIComponent(pinDesc)}" target="_blank" rel="noopener">Save to Pinterest</a></p>` : '';
@@ -389,8 +406,8 @@ for (const p of items) {
   const body = `<section class="section prod-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <a href="${catUrl}">${esc(catLabel)}</a> › <span>${esc(p.name)}</span></nav>
   <div class="prod-grid">
-    <div class="prod-media">${gal.length ? `<img id="pmain" fetchpriority="high" src="${esc(gal[0])}" alt="${esc(gal.length > 1 ? `${p.alt || p.name}, photo 1 of ${gal.length}` : (p.alt || p.name))}" width="900" height="900">` : '<div class="prod-ph" aria-hidden="true"></div>'}${gal.length > 1 ? `
-      <div class="prod-thumbs">${gal.map((u, i) => `<button type="button" class="pt${i ? '' : ' on'}" data-src="${esc(u)}" aria-label="Show photo ${i + 1} of ${gal.length}"><img src="${esc(u)}" alt="${esc(p.name)}, photo ${i + 1} of ${gal.length}" width="120" height="120" loading="lazy"></button>`).join('')}</div>
+    <div class="prod-media">${gal.length ? `<img id="pmain" fetchpriority="high" src="${esc(gal[0])}" alt="${esc(gal.length > 1 ? `${altBase}, photo 1 of ${gal.length}` : altBase)}" width="900" height="900">` : '<div class="prod-ph" aria-hidden="true"></div>'}${gal.length > 1 ? `
+      <div class="prod-thumbs">${gal.map((u, i) => `<button type="button" class="pt${i ? '' : ' on'}" data-src="${esc(u)}" aria-label="Show photo ${i + 1} of ${gal.length}"><img src="${esc(u)}" alt="${esc(altBase)}, photo ${i + 1} of ${gal.length}" width="120" height="120" loading="lazy"></button>`).join('')}</div>
       <script>(function(){var m=document.getElementById('pmain');if(!m)return;var bs=[].slice.call(document.querySelectorAll('.prod-thumbs .pt')),cur=0,timer=null,resume=null,vis=true,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;bs.forEach(function(b){try{(new Image()).src=b.getAttribute('data-src');}catch(e){}});var wrap=m.parentNode,ov=document.createElement('div');ov.className='pg-ov';var cnt=document.createElement('span');cnt.className='pg-count';ov.appendChild(cnt);var dots=document.createElement('div');dots.className='pg-dots';bs.forEach(function(b,i){var d=document.createElement('button');d.type='button';d.className='pg-dot';d.setAttribute('aria-label','Photo '+(i+1));d.addEventListener('click',function(){show(i,i>cur?1:-1);pause();});dots.appendChild(d);});ov.appendChild(dots);var pv=document.createElement('button');pv.type='button';pv.className='pg-arr pg-prev';pv.setAttribute('aria-label','Previous photo');pv.textContent='\u2039';pv.addEventListener('click',function(){show(cur-1,-1);pause();});var nx=document.createElement('button');nx.type='button';nx.className='pg-arr pg-next';nx.setAttribute('aria-label','Next photo');nx.textContent='\u203a';nx.addEventListener('click',function(){show(cur+1,1);pause();});ov.appendChild(pv);ov.appendChild(nx);var hint=document.createElement('span');hint.className='pg-hint';hint.textContent='Swipe for more photos';ov.appendChild(hint);setTimeout(function(){hint.style.opacity='0';},5000);wrap.appendChild(ov);function upd(){cnt.textContent=(cur+1)+' / '+bs.length;[].slice.call(dots.children).forEach(function(d,i){d.classList.toggle('on',i===cur);});}upd();var busy=null;function show(i,dir,ax){dir=dir||1;ax=ax||'Y';cur=(i+bs.length)%bs.length;var src=bs[cur].getAttribute('data-src');if(reduce){m.src=src;}else{clearTimeout(busy);m.style.transition='transform .22s ease-in,opacity .22s ease-in';m.style.transform='translate'+ax+'('+(-40*dir)+'px)';m.style.opacity='0';busy=setTimeout(function(){m.style.transition='none';m.style.transform='translate'+ax+'('+(40*dir)+'px)';m.src=src;void m.offsetWidth;m.style.transition='transform .28s ease-out,opacity .28s ease-out';m.style.transform='translate'+ax+'(0)';m.style.opacity='1';},230);}bs.forEach(function(x){x.classList.remove('on');});bs[cur].classList.add('on');upd();try{var t=bs[cur].parentNode;t.scrollTo?t.scrollTo({left:bs[cur].offsetLeft-t.offsetLeft,behavior:'smooth'}):0;}catch(e){}}function stop(){clearInterval(timer);timer=null;}function start(){stop();if(reduce||!vis||document.hidden)return;timer=setInterval(function(){show(cur+1,1);},3500);}function pause(){stop();clearTimeout(resume);resume=setTimeout(start,7000);}bs.forEach(function(b,i){b.addEventListener('click',function(){show(i,i>cur?1:-1);pause();});});var x0=null,y0=null;m.addEventListener('touchstart',function(e){stop();clearTimeout(resume);x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});m.addEventListener('touchend',function(e){if(x0!==null){var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){show(dx<0?cur+1:cur-1,dx<0?1:-1,'X');}}pause();},{passive:true});m.addEventListener('touchcancel',function(){x0=null;pause();},{passive:true});m.addEventListener('mouseenter',stop);m.addEventListener('mouseleave',start);document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting;vis?start():stop();},{threshold:.4}).observe(m);}else{start();}})();</script>` : ''}${pinLink}</div>
     <div class="prod-info">
       <h1>${esc(p.name)}</h1>
@@ -479,7 +496,7 @@ const TILE_ORDER = ['bracelets', 'initial-necklaces', 'necklaces', 'earrings', '
 const catTilesHtml = catPages.length ? '<ul class="cat-tiles">' + [...catPages].sort((a, b) => (TILE_ORDER.indexOf(a.key) + 1 || 99) - (TILE_ORDER.indexOf(b.key) + 1 || 99)).map((c) => {
   const im = (c.list.find((p) => p.image) || {}).image;
   return `<li><a href="/${c.cfg.slug}.html">${im ? `<img src="${esc(im)}" alt="${esc(c.cfg.label)}" width="300" height="300" loading="lazy">` : ''}<span>${esc(c.cfg.label)}</span></a></li>`;
-}).join('') + '</ul>' + (giftsOk ? '<p class="gifts-link">Shopping for a gift? <a href="/gifts-under-500.html">Jewelry gifts with starting prices under $500</a></p>' : '') : '';
+}).join('') + '</ul>' + (giftPages.length ? '<p class="gifts-link">Shopping for a gift?</p>' + giftTilesHtml : '') : '';
 // RND-20261128-3: bracelet starting price card, price read from the product data (never typed by hand)
 const braceletPriceHtml = (() => {
   const lows = items.filter((p) => p.category === 'bracelets').map(fromPrice).filter(Boolean);
@@ -689,7 +706,7 @@ ${TODAY <= '2026-12-10' ? `- Christmas 2026: order by Dec 10, 2026 for Christmas
 - [Privacy](${DOMAIN}/privacy.html): which analytics tools the site uses and how to opt out
 - [Contact](${DOMAIN}/contact.html): business name, owner, address, phone, WhatsApp and email
 - [Terms](${DOMAIN}/terms.html): how ordering, payment and delivery work
-${giftsOk ? `- [Gifts under $500](${DOMAIN}/gifts-under-500.html): made-to-order gifts with starting prices of $500 or less\n` : ''}- [Buyer guides](${DOMAIN}/guides/): plain-language answers about lab grown diamond, moissanite and jewelry metals
+${giftPages.map((g) => `- [${g.label}](${DOMAIN}${g.url}): made-to-order gifts with starting prices of $${g.max} or less\n`).join('')}- [Buyer guides](${DOMAIN}/guides/): plain-language answers about lab grown diamond, moissanite and jewelry metals
 ${GUIDES.map((g) => `- [${g.short}](${DOMAIN}/guides/${g.slug}.html): ${g.teaser}`).join('\n')}
 ${catPages.map(catLine).join('\n')}
 

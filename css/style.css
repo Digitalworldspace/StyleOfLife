@@ -978,6 +978,8 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .prod-faq + .gift-guide-link{max-width:760px; margin:18px auto 0; text-align:center;}
 /* RND-20261129-1 */
 .gifts-link{text-align:center; margin:18px 0 0; font-size:.95rem;} .gifts-link a{color:var(--gold-deep); text-decoration:underline;}
+/* RND-20261204-1 gift budget tiles */
+.gift-tiles{list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:10px 0 0; padding:0;} .gift-tiles a{display:block; padding:10px 18px; border:1px solid var(--gold-deep); border-radius:999px; color:var(--gold-deep); font-size:.95rem; text-decoration:none;} .gift-tiles a:hover{background:var(--gold-deep); color:#fff;}
 
 /* cart-style buy row: quantity, ADD TO CART, ship estimate; the checkout form opens on click */
 .buy-row{display:flex;align-items:stretch;gap:12px;margin:20px 0 12px;animation:buyIn .5s ease both}
