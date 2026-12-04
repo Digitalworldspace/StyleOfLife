@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir _site
           rsync -a --exclude='.git' --exclude='.github' --exclude='tools' --exclude='_site' --exclude='README.md' ./ _site/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - id: deployment
