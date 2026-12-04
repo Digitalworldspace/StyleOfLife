@@ -1189,3 +1189,8 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .occasion-card .occasion-eyebrow,.occasion-card .occasion-name,.occasion-card .occasion-sub{position:relative;z-index:1;text-shadow:0 1px 9px rgba(0,0,0,.24)}
 @keyframes occasionReveal{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.occasion-card{animation:none;transition:none}}
+
+/* Occasion cards: your own photo (Admin > Site Images) sits behind the text; the default picture stays until a photo is uploaded */
+.occasion-slot{display:none}
+.occasion-slot.has{display:block;position:absolute;inset:0;z-index:-2}
+.occasion-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
