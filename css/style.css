@@ -1194,3 +1194,10 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .occasion-slot{display:none}
 .occasion-slot.has{display:block;position:absolute;inset:0;z-index:-2}
 .occasion-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* Occasion photos fill the whole card; the old sprite hides once your photo is there */
+.occasion-card:has(.occasion-slot.has){background-image:none}
+.occasion-card .occasion-slot.has{position:absolute;inset:0;z-index:-2;display:block;background:none}
+.occasion-card .occasion-slot.has img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:none}
+.occasion-card:has(.occasion-slot.has):before{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.12) 38%,rgba(0,0,0,0) 62%)}
+.occasion-card:has(.occasion-slot.has):hover{background-size:auto}
