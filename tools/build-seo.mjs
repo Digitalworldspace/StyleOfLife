@@ -247,7 +247,7 @@ function productFaq(p, lo, hi) {
   // RND-20261202-1: certification answer follows the options of this piece. SGL only for lab grown diamond; American Diamond is a simulant without a certificate; no question at all for moissanite pieces.
   if (!/moissanite/i.test([p.name, p.stone].join(' '))) {
     const hasSgl = /SGL/i.test([p.stone, p.details, p.description].join(' '));
-    const adLabels = (p.variants || []).map((v) => v && v.label).filter((l) => l && /american diamond/i.test(l));
+    const adLabels = (p.variants || []).map((v) => v && v.label).filter((l) => l && /(american diamond|^AD\b)/i.test(l));
     const adText = adLabels.length ? `The ${adLabels.join(' and ')} option${adLabels.length > 1 ? 's are' : ' is'} a diamond simulant and comes${adLabels.length > 1 ? '' : ''} without a certificate.` : '';
     if (hasSgl) faq.push(['Is this piece certified?', adText ? `The lab grown diamond options come with an SGL certificate for the diamond in your order, as described in the details on this page. You can verify SGL reports at sgl-labs.com. ${adText}` : 'Yes. This piece is SGL certified, as described in the details on this page. You can verify SGL reports at sgl-labs.com.']);
     else if (adText) faq.push(['Is this piece certified?', adText]);
@@ -339,7 +339,7 @@ for (const GIFT_MAX of GIFT_TIERS) {
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>Gifts under $${GIFT_MAX}</span></nav>
   <div class="section-head"><h1>Jewelry Gifts With Starting Prices Under $${GIFT_MAX}</h1></div>
   ${xmasLine()}${sizeHelpLine}
-  <div class="cat-intro"><p>Every piece here has a starting price of $${GIFT_MAX} or less, with bracelets first. The final price depends on the metal you choose. Pieces with an American Diamond option use a diamond simulant, sold without a certificate.</p><p>Each piece is made to order in Surat, India, with tracked delivery worldwide (free on most pieces; any shipping fee is shown before you order) and a gift box included. <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a></p></div>
+  <div class="cat-intro"><p>Every piece here has a starting price of $${GIFT_MAX} or less, with bracelets first. The final price depends on the metal you choose. Pieces with an AD (American Diamond) option use a diamond simulant, sold without a certificate.</p><p>Each piece is made to order in Surat, India, with tracked delivery worldwide (free on most pieces; any shipping fee is shown before you order) and a gift box included. <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a></p></div>
   <div class="sgrid">${gItems.map(card).join('\n')}</div>
   <div class="cat-more">${catNav('')}</div>
   <div class="cat-faq"><h2>Gift questions, answered</h2>${gfaq.map(faqItem).join('')}</div>${XMAS_JS}
@@ -402,7 +402,7 @@ for (const p of items) {
   if (/SGL/i.test(p.stone || '') && /diamond/i.test(p.stone || '') && !/moissanite|colorstone/i.test(p.stone || '')) trustLines.push('SGL certified lab grown diamond, for applicable orders');
   trustLines.push('Made to order in Surat, India');
   const chainNote = ['necklaces', 'initial-necklaces'].includes(p.category) && /chain/i.test(p.details || '');
-  const rows = (p.variants || []).map((v) => `<tr><th scope="row">${esc(v.label)}${/american diamond/i.test(v.label || '') ? ' (diamond simulant)' : ''}</th><td>${esc(v.price)}</td></tr>`).join('');
+  const rows = (p.variants || []).map((v) => `<tr><th scope="row">${esc(v.label)}${/(american diamond|^AD\b)/i.test(v.label || "") ? ' (diamond simulant)' : ''}</th><td>${esc(v.price)}</td></tr>`).join('');
   const body = `<section class="section prod-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <a href="${catUrl}">${esc(catLabel)}</a> › <span>${esc(p.name)}</span></nav>
   <div class="prod-grid">
