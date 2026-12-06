@@ -338,6 +338,7 @@
       el.appendChild(im); el.classList.add('has');
       if(el.getAttribute('data-slot')==='hero-banner'){
         var hb=el.closest('.hero-banner');
+        hb && hb.style.setProperty('--hb-img','url("'+x.url+'")');
         var setAr=function(){ if(hb && im.naturalWidth) hb.style.setProperty('--hb-ar', im.naturalWidth+' / '+im.naturalHeight); };
         if(im.complete) setAr(); else im.addEventListener('load', setAr);
       }
