@@ -1273,3 +1273,7 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .v-chip.on::after{content:"Selected";align-self:flex-start;margin-top:4px;background:#e3f4e6;color:#1e7a34;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
 .v-note{font-size:.78rem;color:var(--charcoal-soft);margin:10px 0 0}
 .prod-price .sel-line{display:block;font-size:.8rem;font-weight:400;color:var(--charcoal-soft);margin-top:4px}
+
+/* catalog cards: price hidden (shown on the product page); buttons stay at the bottom of every card */
+.grid4 .card-body .price,.grid-4v .card-body .price,.grid3 .card-body .price,.grid .card-body .price{display:none!important}
+.grid4 .card-ctas,.grid-4v .card-ctas,.grid3 .card-ctas,.grid .card-ctas{margin-top:auto}
