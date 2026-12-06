@@ -521,9 +521,13 @@
   }
   // photos go to Supabase Storage using a one-time upload ticket that only a logged-in admin can get
   function skuFolder(){ return ($('e-sku').value || '').trim().replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64); }
-  function uploadPhoto(blob, folder){
+  function tidyName(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70); }
+  var SITE_FILE = {'hero-banner':'home-banner-desktop','hero-banner-mobile':'home-banner-mobile','logo':'logo','split-1':'home-where-beauty-meets-brilliance','split-2':'home-made-around-your-idea','about-photo':'about-page-photo','occasion-1':'home-occasion-engagement','occasion-2':'home-occasion-wedding','occasion-3':'home-occasion-anniversary','occasion-4':'home-occasion-birthday','occasion-5':'home-occasion-everyday'};
+  // photos are saved with a readable name: site photos as site/<where-it-is-used>-<time>.jpg, product photos as <SKU>/<product-name>-<time>.jpg
+  function uploadPhoto(blob, folder, label){
     return arpc('admin_new_upload', folder ? { p_folder: folder } : {}).then(function(t){
-      var path = (t.folder || t.code) + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+      var nm = tidyName(label);
+      var path = (t.folder || t.code) + '/' + (nm ? nm + '-' + Date.now() : Date.now() + '-' + Math.random().toString(36).slice(2, 8)) + '.jpg';
       return fetch(BASE + '/storage/v1/object/product-images/' + path, {
         method: 'POST', headers: hdr({'Content-Type':'image/jpeg', 'x-upsert':'false', 'cache-control':'max-age=31536000'}), body: blob
       }).then(parse).then(function(){ return BASE + '/storage/v1/object/public/product-images/' + path; });
@@ -562,7 +566,7 @@
     (function next(){
       if(!files.length){ toast(n + ' photo' + (n === 1 ? '' : 's') + ' added. Press Save product to keep them.'); e.target.value = ''; return; }
       var f = files.shift(); toast('Uploading photo ' + (n + 1) + '...');
-      shrink(f, 1600).then(function(blob){ return uploadPhoto(blob, folder); }).then(function(url){ gallery.push(url); n++; renderGallery(); next(); })
+      shrink(f, 1600).then(function(blob){ return uploadPhoto(blob, folder, ($('e-name').value || folder || '') + '-' + (n + 1)); }).then(function(url){ gallery.push(url); n++; renderGallery(); next(); })
         .catch(function(err){ e.target.value = ''; fail(err); });
     })();
   });
@@ -619,7 +623,7 @@
     }
 
     btn.disabled = true;
-    var upload = (type === 'photo' && pendingBlob) ? uploadPhoto(pendingBlob, skuFolder()) : Promise.resolve(null);
+    var upload = (type === 'photo' && pendingBlob) ? uploadPhoto(pendingBlob, skuFolder(), $('e-name').value) : Promise.resolve(null);
     upload.then(function(url){
       if(url) payload.image_url = url;
       payload.images = (type === 'photo') ? gallery.filter(function(u, i, a){ return u && u !== payload.image_url && a.indexOf(u) === i; }) : [];
@@ -673,7 +677,7 @@
     var inp = e.target.closest('.img-file'); if(!inp || !inp.files[0]) return;
     var key = inp.closest('.prow').dataset.key, slot = SLOTS.filter(function(s){ return s.key === key; })[0];
     toast('Uploading...');
-    shrink(inp.files[0], slot.max).then(uploadPhoto).then(function(url){
+    shrink(inp.files[0], slot.max).then(function(blob){ return uploadPhoto(blob, 'site', SITE_FILE[key] || key); }).then(function(url){
       return arpc('admin_save_image', { p_key: key, p_url: url, p_alt: slot.name });
     }).then(function(){ toast('Photo saved - live on the site now'); loadImages(); }).catch(fail);
     inp.value = '';
