@@ -57,7 +57,7 @@ const FREE_MOST_DELIVERY = 'Tracked delivery worldwide, free on most pieces';
 const feeDetails = (p) => (typeof p.details === 'string' ? p.details.replace(/free (tracked )?(worldwide )?delivery( worldwide)?/gi, hasShipFee(p) ? FEE_DELIVERY : FREE_MOST_DELIVERY) : p.details);
 function norm(p) {
   p = { ...p, name: noHandmade(p.name), description: noHandmade(p.description), details: noHandmade(p.details), metal: noHandmade(p.metal), stone: noHandmade(p.stone) };
-  return { id: p.id, category: p.category, type: p.type || 'photo', name: p.name, sku: p.sku, price: p.price, oldPrice: p.old_price || p.oldPrice,
+  return { id: p.id, category: p.category, type: p.type || 'photo', name: p.name, sku: p.sku, price: p.price, oldPrice: '',
     description: p.description, details: p.details, metal: p.metal, stone: p.stone, image: p.image_url || p.image, etsy: p.etsy_url || p.etsy,
     variants: Array.isArray(p.variants) ? p.variants : [], alt: noHandmade(p.alt) || p.name,
     images: Array.isArray(p.images) ? p.images.filter((u) => typeof u === 'string' && /^https?:\/\//.test(u)) : [] };

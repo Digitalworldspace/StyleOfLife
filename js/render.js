@@ -38,7 +38,7 @@
   function norm(p){
     return {
       id: p.id, category: p.category, type: p.type || 'photo', name: p.name, sku: p.sku,
-      price: p.price, oldPrice: p.old_price || p.oldPrice, description: p.description,
+      price: p.price, oldPrice: '', description: p.description,
       details: p.details, metal: p.metal, stone: p.stone,
       image: p.image_url || p.image, etsy: p.etsy_url || p.etsy, variants: Array.isArray(p.variants) ? p.variants : [], alt: p.alt || p.name, video: p.video_id || p.video, images: Array.isArray(p.images) ? p.images : []
     };
@@ -65,7 +65,7 @@
     return /^[\d.,]+$/.test(v) ? '$' + v : v;
   }
   function priceHtml(p){
-    p = Object.assign({}, p, {price: money(p.price), oldPrice: money(p.oldPrice)});
+    p = Object.assign({}, p, {price: money(p.price), oldPrice: ''});
     if(!p.price && !p.oldPrice) return '<div class="price price-ask"><span class="p-from">Price</span><span class="p-amt p-ask">On request</span></div>';
     var m = String(p.price||'').match(/^\s*(from|starting at|starts at)?\s*(.*)$/i);
     var pre = m && m[1] ? m[1] : '', amt = m ? m[2] : String(p.price||'');
