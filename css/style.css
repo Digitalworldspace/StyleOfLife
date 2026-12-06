@@ -1264,3 +1264,13 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
   .pg-dots,.pg-hint,.pg-count{display:none}
   .prod-media img,.prod-ph{border-radius:0}
 }
+
+/* metal picker as option cards + live price line */
+.v-chips .v-title{font-size:1.05rem;font-weight:600;margin:0 0 10px}
+.v-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v-chip{min-height:78px;padding:14px 16px;border-radius:10px;justify-content:center;position:relative}
+.v-chip .vc-l{font-size:1rem}
+.v-chip.on{background:#fff;color:#1b1b1b;border:1.5px solid #1b1b1b;box-shadow:none}
+.v-chip.on::after{content:"Selected";align-self:flex-start;margin-top:4px;background:#e3f4e6;color:#1e7a34;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.v-note{font-size:.78rem;color:var(--charcoal-soft);margin:10px 0 0}
+.prod-price .sel-line{display:block;font-size:.8rem;font-weight:400;color:var(--charcoal-soft);margin-top:4px}
