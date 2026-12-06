@@ -771,7 +771,9 @@ header nav{transition:padding .35s ease;} header.is-scrolled nav{padding-top:11p
   /* the photo fills the whole banner down to the green strip: sharp full photo on top, a darkened blurred copy behind the headline */
   .hero-banner:has(.hb-slot.has)::before{content:""; position:absolute; inset:-20px; background:linear-gradient(rgba(20,17,13,.55),rgba(20,17,13,.7)),var(--hb-img) center/cover; filter:blur(14px); z-index:0;}
   .hero-banner:has(.hb-slot.has) .hb-slot.has{z-index:1;}
-  .hero-banner:has(.hb-slot.has) .hb-slot.has::after{background:linear-gradient(180deg,rgba(20,17,13,0) 80%,rgba(20,17,13,.35) 100%);}
+  .hero-banner:has(.hb-slot.has) .hb-slot.has::after{display:none;}
+  /* soft melt: the sharp photo fades out at the bottom into the blurred copy, no hard border */
+  .hero-banner:has(.hb-slot.has) .hb-slot img{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%); mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);}
   .hero-banner:has(.hb-slot.has) .hb-overlay{min-height:0; padding:20px 20px 26px; align-items:flex-start;}
   .hero-banner:has(.hb-slot.has) .hb-text{align-items:stretch; text-align:center;}
   .hero-banner:has(.hb-slot.has) .hb-text .hero-title{font-size:clamp(1.8rem,7.4vw,2.4rem);}
