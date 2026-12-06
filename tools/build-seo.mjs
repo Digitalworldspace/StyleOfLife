@@ -223,6 +223,14 @@ const bullets = (d) => String(d || '').split(/\r?\n/).map((l) => l.replace(/^[\s
 const breadcrumbLd = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it[0], item: DOMAIN + it[1] })) });
 const faqLd = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((q) => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) });
 
+// RND-20261206-2: length and clasp on bracelet cards, only when the product data states them (never guessed)
+function fitFacts(p) {
+  if (p.category !== 'bracelets') return '';
+  const line = String(p.details || '').split(/\r?\n/).find((l) => /bracelet/i.test(l) && (/\b\d+(?:\.\d+)?\s*in\b/i.test(l) || /lobster clasp/i.test(l))) || '';
+  const len = (line.match(/\b(\d+(?:\.\d+)?)\s*in\b/i) || [])[1];
+  const bits = [len ? len + ' in' : '', /lobster clasp/i.test(line) ? 'lobster clasp' : ''].filter(Boolean);
+  return bits.length ? bits.join(', ').replace(/^./, (c) => c.toUpperCase()) : '';
+}
 function card(p) {
   const lo = fromPrice(p);
   return `<article class="scard">
@@ -230,6 +238,7 @@ function card(p) {
   <div class="scard-body"><h2><a href="/products/${p.slug}.html">${esc(p.name)}</a></h2>
   ${lo ? `<p class="scard-price">From ${money(lo)}</p>` : '<p class="scard-price">Enquire on WhatsApp</p>'}
   ${p.metal ? `<p class="scard-meta">${esc(p.metal)}</p>` : ''}
+  ${fitFacts(p) ? `<p class="scard-meta scard-fit">${esc(fitFacts(p))}</p>` : ''}
   ${p.category === 'bracelets' && lo ? '<p class="scard-xmas xmas-until">Order by Dec 10, 2026 for Christmas</p>' : ''}
   <a class="card-link" href="/products/${p.slug}.html">View details →</a></div>
 </article>`;
@@ -296,6 +305,7 @@ const wristGuide = (name) => `<details class="size-guide wrist-guide"><summary>F
 // RND-20261129-2: link to the tennis bracelet gift guide from bracelet pages
 // RND-20261130-3: one-tap size help (WhatsApp) above the first card on the pages where size matters
 const sizeHelpLine = `<p class="size-help">Not sure of her size? <a href="${WA}?text=${encodeURIComponent('Hi Style Of Life, I need help with sizing.')}" target="_blank" rel="noopener">Message us on WhatsApp</a> and we confirm the fit.</p>`;
+const wristHelpLine = `<p class="size-help">Not sure of her wrist size? <a href="${WA}?text=${encodeURIComponent('Hi Style Of Life, I need help with her wrist size.')}" target="_blank" rel="noopener">Message us on WhatsApp</a> and we will help. <a href="/guides/tennis-bracelet-gift-for-her.html">How to measure a wrist</a></p>`;
 const giftGuideLine = '<p class="gift-guide-link">Shopping for a gift? <a href="/guides/tennis-bracelet-gift-for-her.html">Read how to choose size, stone and metal</a></p>';
 const catPages = [];
 for (const [key, cfg] of Object.entries(CATS)) {
@@ -307,7 +317,7 @@ for (const [key, cfg] of Object.entries(CATS)) {
   const body = `<section class="section cat-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>${esc(cfg.short)}</span></nav>
   <div class="section-head"><h1>${esc(cfg.label)}</h1></div>
-  ${xmasLine()}${['bracelets', 'rings'].includes(key) ? sizeHelpLine : ''}
+  ${xmasLine()}${key === 'bracelets' ? wristHelpLine : key === 'rings' ? sizeHelpLine : ''}
   <div class="cat-intro">${cfg.intro.map((t) => `<p${/^Christmas gift:/.test(t) ? ' class="xmas-until"' : ''}>${esc(t)}</p>`).join('')}${key === 'bracelets' ? giftGuideLine : ''}</div>
   <div class="sgrid">${list.map(card).join('\n')}</div>
   ${key === 'rings' ? ringGuide('ring-size-guide') : ''}
