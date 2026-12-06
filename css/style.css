@@ -1216,3 +1216,8 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .occasion-card .occasion-slot.has img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:none}
 .occasion-card:has(.occasion-slot.has):before{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.12) 38%,rgba(0,0,0,0) 62%)}
 .occasion-card:has(.occasion-slot.has):hover{background-size:auto}
+
+/* prices + buttons sit on the same line in every card */
+.grid4 .card-body .price,.grid-4v .card-body .price,.grid3 .card-body .price,.grid .card-body .price{margin-top:auto}
+.grid4 .card-ctas,.grid-4v .card-ctas,.grid3 .card-ctas,.grid .card-ctas{margin-top:0}
+.card-body .price{min-height:62px; box-sizing:border-box; align-content:flex-start}
