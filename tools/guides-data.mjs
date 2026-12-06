@@ -182,6 +182,32 @@ export const GUIDES = [
       ['Can I get a tennis bracelet in time for Christmas?', 'Yes. Every bracelet is made to order in Surat, India, so order by Dec 10 for Christmas 2026. Delivery is tracked worldwide and free on most pieces; any shipping fee is shown before you order.'],
       ['Do the bracelets come with a certificate?', 'Lab grown diamond bracelets come with an SGL certificate for the diamond. Moissanite pieces are labeled as moissanite on the product page.']
     ]
+  },
+  {
+    slug: 'does-moissanite-pass-a-diamond-tester',
+    title: 'Does Moissanite Pass a Diamond Tester? | Style Of Life',
+    desc: 'Does moissanite pass a diamond tester? Why many testers read moissanite as diamond, which tests tell the two apart, and what it means when you buy.',
+    h1: 'Does Moissanite Pass a Diamond Tester?',
+    short: 'Does moissanite pass a diamond tester?',
+    teaser: 'Why some testers read moissanite as diamond, and how jewelers tell the two stones apart.',
+    published: '2026-12-06',
+    answer: 'Often yes. Many common diamond testers measure how fast a stone conducts heat, and moissanite conducts heat much like diamond, so those testers can read it as a diamond. A tester that also checks electrical conductivity, or a look under magnification, can tell the two stones apart.',
+    sections: [
+      ['Why can a diamond tester read moissanite as diamond?', '<p>The most common handheld diamond testers touch a heated probe to the stone and measure how quickly heat moves away. Diamond is an excellent heat conductor, and so is moissanite, so a basic thermal tester can show the same result for both. That is a property of the tool, not a sign that the two stones are the same material. A diamond is pure carbon, and moissanite is silicon carbide.</p>'],
+      ['Which tests can tell moissanite and diamond apart?', '<p>A moissanite-aware tester also checks electrical conductivity. Moissanite conducts electricity, while most diamonds do not, so a tester with that mode can separate them. A jeweler can also look at the stone under magnification. Moissanite is doubly refractive, so when you look through the stone you can often see the back facet edges appear doubled, which a diamond does not show. Bench instruments in a gem laboratory give a firm answer.</p>'],
+      ['Does a lab grown diamond pass a diamond tester?', '<p>Yes. A lab grown diamond has the same chemical makeup and crystal structure as a mined diamond, so a standard diamond tester reads it as diamond. Telling a lab grown diamond from a mined one needs laboratory equipment, which is why a grading report states whether a stone is laboratory-grown. Our lab grown diamond pieces come with an SGL certificate for the diamond; see our guide on <a href="/guides/sgl-certificate-lab-grown-diamond.html">how to verify an SGL certificate</a>.</p>'],
+      ['Does passing a tester mean a stone is a diamond?', '<p>No. Because a basic thermal tester can read moissanite as diamond, a pass on that kind of tester alone does not prove the stone is a diamond. For a diamond purchase, the more reliable proof is a laboratory report for the specific stone. That is also why each piece in our shop names its stone on the product page: moissanite is sold as moissanite, and lab grown diamond is sold as lab grown diamond.</p>'],
+      ['How do moissanite and diamond look different without a tester?', '<p>Moissanite splits light into more colored, rainbow-like flashes, while a diamond shows whiter, crisper brilliance. Moissanite is also slightly lighter than diamond and is usually described by its diameter in millimeters. Looks are a matter of taste, and the two stones can be hard to tell apart at a glance. Our comparison <a href="/guides/moissanite-vs-lab-grown-diamond.html">moissanite vs lab grown diamond</a> explains hardness, sparkle and sizing in more detail.</p>'],
+      ['What should you do if you want to be sure what you are buying?', '<p>Buy from a seller that names the stone and, for diamonds, provides a laboratory report you can check online. Read the stone line on the product page before ordering, and message the shop with any question. You can message us on WhatsApp at +91 63529 25472 before ordering. Each piece is made to order in Surat, India, and delivery details are on the <a href="/shipping-returns.html">Shipping &amp; Returns</a> page.</p>'],
+      ['Where can I see moissanite and lab grown diamond pieces?', '<p>Browse <a href="/lab-grown-diamond-rings.html">rings</a>, <a href="/diamond-necklaces.html">necklaces and pendants</a>, <a href="/diamond-earrings.html">earrings</a> and <a href="/diamond-bracelets.html">tennis and colorstone bracelets</a>. The stone, metal and price for each piece are shown on its product page.</p>']
+    ],
+    faq: [
+      ['Does moissanite pass a diamond tester?', 'Many basic thermal diamond testers read moissanite as diamond because both conduct heat well. A tester with an electrical conductivity mode can tell them apart.'],
+      ['Is moissanite a diamond?', 'No. Moissanite is silicon carbide, while diamond is pure carbon. They are different gemstones.'],
+      ['Does a lab grown diamond pass a diamond tester?', 'Yes. A lab grown diamond is chemically a diamond, so a standard diamond tester reads it as diamond.'],
+      ['How can a jeweler tell moissanite from diamond?', 'With an electrical conductivity test or under magnification, where moissanite often shows doubled back facet edges because it is doubly refractive.'],
+      ['Does Style Of Life sell moissanite as diamond?', 'No. Every product page names the stone. Moissanite is labeled as moissanite, and lab grown diamond pieces come with an SGL certificate for the diamond.']
+    ]
   }
 
 ];
