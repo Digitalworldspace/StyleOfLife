@@ -768,17 +768,16 @@ header nav{transition:padding .35s ease;} header.is-scrolled nav{padding-top:11p
   .hero-banner:has(.hb-slot.has) .hb-text .hero-ctas{justify-content:flex-start;}
 }
 @media(max-width:760px){
-  /* the photo fills the whole banner down to the green strip: sharp full photo on top, a darkened blurred copy behind the headline */
-  .hero-banner:has(.hb-slot.has)::before{content:""; position:absolute; inset:-20px; background:linear-gradient(rgba(20,17,13,.55),rgba(20,17,13,.7)),var(--hb-img) center/cover; filter:blur(14px); z-index:0;}
-  .hero-banner:has(.hb-slot.has) .hb-slot.has{z-index:1;}
-  .hero-banner:has(.hb-slot.has) .hb-slot.has::after{display:none;}
-  /* soft melt: the whole photo block fades out at the bottom into the blurred copy, no hard border */
-  .hero-banner:has(.hb-slot.has) .hb-slot.has{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,0) 100%); mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,0) 100%);}
-  .hero-banner:has(.hb-slot.has) .hb-overlay{min-height:0; padding:20px 20px 26px; align-items:flex-start;}
-  .hero-banner:has(.hb-slot.has) .hb-text{align-items:stretch; text-align:center;}
-  .hero-banner:has(.hb-slot.has) .hb-text .hero-title{font-size:clamp(1.8rem,7.4vw,2.4rem);}
-  .hero-banner:has(.hb-slot.has) .hb-text .hero-ctas{margin-top:0; padding-top:16px;}
-  .hero-banner:has(.hb-slot.has) .hb-text .hero-proof{font-size:.72rem; line-height:1.7;}
+  /* phones: no blur, the headline and buttons sit on top of the photo (darkened at the bottom for easy reading) */
+  .hero-banner:has(.hb-slot.has)::before{display:none;}
+  .hero-banner:has(.hb-slot.has) .hb-slot.has{-webkit-mask-image:none; mask-image:none;}
+  .hero-banner:has(.hb-slot.has) .hb-slot img{min-height:560px; object-fit:cover;}
+  .hero-banner:has(.hb-slot.has) .hb-slot.has::after{display:block; background:linear-gradient(180deg,rgba(20,17,13,0) 25%,rgba(20,17,13,.55) 55%,rgba(20,17,13,.88) 100%);}
+  .hero-banner:has(.hb-slot.has) .hb-overlay{position:absolute; inset:0; min-height:0; padding:20px 20px 24px; align-items:flex-end; justify-content:flex-end;}
+  .hero-banner:has(.hb-slot.has) .hb-text{align-items:stretch; text-align:center; width:100%;}
+  .hero-banner:has(.hb-slot.has) .hb-text .hero-title{font-size:clamp(1.6rem,6.6vw,2.2rem);}
+  .hero-banner:has(.hb-slot.has) .hb-text .hero-ctas{margin-top:0; padding-top:14px;}
+  .hero-banner:has(.hb-slot.has) .hb-text .hero-proof{font-size:.72rem; line-height:1.6;}
 }
 
 /* Christmas touches (auto-hide after the date in data-xmas-until) */
