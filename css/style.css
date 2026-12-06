@@ -754,12 +754,13 @@ header nav{transition:padding .35s ease;} header.is-scrolled nav{padding-top:11p
 }
 
 
-/* Home banner shows the WHOLE photo (never cropped). Desktop: photo full width at its own ratio, headline over the left side. Phones: photo on top at its own ratio, headline and buttons below it on dark. */
+/* Home banner shows the WHOLE photo (never cropped, no empty strips). The photo sits in normal flow at its own ratio.
+   Desktop: headline sits over the left side of the photo. Phones: headline and buttons sit below the photo on dark. */
+.hero-banner:has(.hb-slot.has){background:#14110D;}
+.hero-banner:has(.hb-slot.has) .hb-slot.has{position:relative; inset:auto; width:100%; display:block;}
+.hero-banner:has(.hb-slot.has) .hb-slot img{position:static; display:block; width:100%; height:auto; object-fit:initial;}
 @media(min-width:761px){
-  .hero-banner:has(.hb-slot.has){background:#14110D; aspect-ratio:var(--hb-ar,2.4/1); max-height:88vh;}
-  .hb-slot.has{inset:0; width:100%;}
-  .hb-slot img{object-fit:contain; object-position:center;}
-  .hb-slot.has::after{background:linear-gradient(90deg,rgba(20,17,13,.88) 0%,rgba(20,17,13,.55) 32%,rgba(20,17,13,0) 52%);}
+  .hb-slot.has::after{background:linear-gradient(90deg,rgba(20,17,13,.9) 0%,rgba(20,17,13,.6) 30%,rgba(20,17,13,0) 52%);}
   .hero-banner:has(.hb-slot.has) .hb-overlay{position:absolute; inset:0; min-height:0; justify-content:flex-start; text-align:left; padding:24px 24px 24px max(48px,calc((100vw - 1120px)/2));}
   .hero-banner:has(.hb-slot.has) .hb-text{max-width:42%;}
   .hero-banner:has(.hb-slot.has) .hb-text .hero-title{font-size:clamp(1.8rem,3.4vw,3.2rem);}
@@ -767,15 +768,12 @@ header nav{transition:padding .35s ease;} header.is-scrolled nav{padding-top:11p
   .hero-banner:has(.hb-slot.has) .hb-text .hero-ctas{justify-content:flex-start;}
 }
 @media(max-width:760px){
-  .hero-banner:has(.hb-slot.has){background:#14110D; display:flex; flex-direction:column;}
-  .hero-banner:has(.hb-slot.has) .hb-slot.has{position:relative; inset:auto; width:100%; aspect-ratio:var(--hb-ar,2.4/1);}
-  .hero-banner:has(.hb-slot.has) .hb-slot.has::after{background:linear-gradient(180deg,rgba(20,17,13,0) 70%,#14110D 100%);}
-  .hb-slot img{object-fit:contain; object-position:center; height:100%;}
-  .hero-banner:has(.hb-slot.has) .hb-overlay{min-height:0; padding:22px 20px 28px; align-items:flex-start;}
-  .hero-banner:has(.hb-slot.has) .hb-text{align-items:stretch;}
+  .hero-banner:has(.hb-slot.has) .hb-slot.has::after{background:linear-gradient(180deg,rgba(20,17,13,0) 75%,#14110D 100%);}
+  .hero-banner:has(.hb-slot.has) .hb-overlay{min-height:0; padding:20px 20px 26px; align-items:flex-start;}
+  .hero-banner:has(.hb-slot.has) .hb-text{align-items:stretch; text-align:center;}
   .hero-banner:has(.hb-slot.has) .hb-text .hero-title{font-size:clamp(1.8rem,7.4vw,2.4rem);}
-  .hero-banner:has(.hb-slot.has) .hb-text .hero-ctas{margin-top:0; padding-top:18px;}
-  .hero-banner:has(.hb-slot.has) .snow{inset:0;}
+  .hero-banner:has(.hb-slot.has) .hb-text .hero-ctas{margin-top:0; padding-top:16px;}
+  .hero-banner:has(.hb-slot.has) .hb-text .hero-proof{font-size:.72rem; line-height:1.7;}
 }
 
 /* Christmas touches (auto-hide after the date in data-xmas-until) */
