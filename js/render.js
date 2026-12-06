@@ -340,7 +340,17 @@
         var hb=el.closest('.hero-banner');
         hb && hb.style.setProperty('--hb-img','url("'+x.url+'")');
         var setAr=function(){ if(hb && im.naturalWidth) hb.style.setProperty('--hb-ar', im.naturalWidth+' / '+im.naturalHeight); };
-        if(im.complete) setAr(); else im.addEventListener('load', setAr);
+        im.addEventListener('load', setAr);
+        // separate phone banner (uploaded in admin as "HOME PAGE BANNER - PHONE"): used on narrow screens
+        var mob = map['hero-banner-mobile'], mq = window.matchMedia ? window.matchMedia('(max-width:760px)') : null;
+        var pick = function(){
+          var u = (mob && mq && mq.matches) ? mob.url : x.url;
+          if(im.getAttribute('src') !== u){ im.src = u; }
+          hb && hb.style.setProperty('--hb-img','url("'+u+'")');
+          if(im.complete) setAr();
+        };
+        pick();
+        if(mob && mq){ if(mq.addEventListener) mq.addEventListener('change', pick); else if(mq.addListener) mq.addListener(pick); }
       }
     });
     if(map.logo){
