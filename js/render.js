@@ -336,6 +336,11 @@
       var im = document.createElement('img');
       im.alt = x.alt || el.getAttribute('data-alt') || ''; im.src = x.url; im.decoding = 'async';
       el.appendChild(im); el.classList.add('has');
+      if(el.getAttribute('data-slot')==='hero-banner'){
+        var hb=el.closest('.hero-banner');
+        var setAr=function(){ if(hb && im.naturalWidth) hb.style.setProperty('--hb-ar', im.naturalWidth+' / '+im.naturalHeight); };
+        if(im.complete) setAr(); else im.addEventListener('load', setAr);
+      }
     });
     if(map.logo){
       document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){ l.remove(); });

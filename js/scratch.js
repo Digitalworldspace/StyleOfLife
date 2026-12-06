@@ -14,6 +14,19 @@
   function money(n){ return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
   function parse(t){ var m=/\$\s*([\d,]+(?:\.\d+)?)/.exec(t||''); return m?parseFloat(m[1].replace(/,/g,'')):null; }
   function off(n){ return Math.round(n*0.95*100)/100; }
+  // live price: Supabase (same source as the product cards), falls back to the data file; never cached
+  function livePrice(sku){
+    var C=window.SOL_CONFIG||{};
+    function file(){ return fetch('/data/products.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(l){ for(var i=0;i<l.length;i++){ if(l[i].sku===sku) return l[i]; } return null; }); }
+    if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY) return file();
+    return fetch(C.SUPABASE_URL.replace(/\/+$/,'')+'/rest/v1/products?select=name,price&is_active=eq.true&sku=eq.'+encodeURIComponent(sku)+'&limit=1',{cache:'no-store',headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+C.SUPABASE_ANON_KEY}})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(a){ if(!a.length) throw 0; return a[0]; }).catch(file);
+  }
+  function setAmt(root,price){
+    var a=root.querySelector('.sc-amt'); if(!price) return;
+    var h='<s>'+money(price)+'</s> <b>'+money(off(price))+'</b><small>starting price, 5% off applied on WhatsApp</small>';
+    if(a){ a.innerHTML=h; } else { var t=root.querySelector('.sc-title'); if(t){ var e=document.createElement('p'); e.className='sc-amt'; e.innerHTML=h; (root.querySelector('.sc-for')||t).insertAdjacentElement('afterend',e); } }
+  }
   function waLink(msg){ return WA+'?text='+encodeURIComponent(msg); }
   function build(opts){
     var amt='';
@@ -70,6 +83,7 @@
     var price=pe?parse(pe.textContent):null, name=h?h.textContent.trim():'bracelet', sku=sk?sk.textContent.replace(/^SKU:\s*/,'').trim():'';
     var c=build({price:price, priceNote:'starting price, 5% off applied on WhatsApp', wa:waLink('Hi, I unlocked 5% off on the website. Bracelet: '+name+(sku?' ('+sku+')':'')+'. Please confirm my price.')});
     slot.appendChild(c); init(c);
+    if(sku){ livePrice(sku).then(function(p){ var v=p&&parse(p.price); if(v) setAmt(c,v); }).catch(function(){}); }
   }
   // 2) popup on the home page for every visitor, once per visit
   function fromAd(){ return /[?&](fbclid|gclid|msclkid)=|[?&]utm_medium=(paid|cpc|ppc|social_paid)|[?&]utm_source=(facebook|fb|ig|instagram|meta)/i.test(location.search); }
@@ -84,8 +98,7 @@
       function mount(o){ var c=build(o); host.appendChild(c); init(c); }
       var fallback={wa:waLink('Hi, I unlocked 5% off on the website. Please confirm my price.')};
       try{
-        fetch('/data/products.json').then(function(r){return r.json();}).then(function(list){
-          var p=null; for(var i=0;i<list.length;i++){ if(list[i].sku==='BRC18'){ p=list[i]; break; } }
+        livePrice('BRC18').then(function(p){
           var pr=p?parse(p.price):null;
           if(!p||!pr){ mount(fallback); return; }
           mount({price:pr, priceNote:'starting price, 5% off applied on WhatsApp', label:p.name, wa:waLink('Hi, I unlocked 5% off on the website. Bracelet: '+p.name+' (BRC18). Please confirm my price.')});
