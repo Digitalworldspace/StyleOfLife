@@ -377,8 +377,24 @@ for (const p of items) {
   const gal = [p.image, ...(p.images || [])].filter((u, i, a) => u && a.indexOf(u) === i);
   const descTail = lo ? `From ${money(from)}. Made to order, tracked worldwide delivery.` : 'Enquire on WhatsApp for today\'s price. Free delivery on most pieces.';
   const descBase = (p.description || '').replace(/\s+/g, ' ').replace(/\.+$/, '').replace(/[,.]?\s*Made to order in (your choice of )?(925|metal).*$/i, '').trim();
-  const desc = descBase ? trim(descBase, 158 - descTail.length - 2).replace(/…$/, '') + '. ' + descTail : trim(descTail, 158);
-  const title = trim(`${p.name} | Style Of Life`, 62);
+  let desc = descBase ? trim(descBase, 158 - descTail.length - 2).replace(/…$/, '') + '. ' + descTail : trim(descTail, 158);
+  // RND-20261207-1: metal wording in title and meta description, taken only from the product data (p.metal)
+  const metalPhrase = (() => {
+    const m = String(p.metal || '');
+    if (!m.trim()) return '';
+    const silver = /925/.test(m), golds = (m.match(/\b(9|14|18|22)\s?K\b/gi) || []).map((x) => x.replace(/\s/g, '').toUpperCase());
+    if (silver && golds.length > 1) return '925 silver or 9K to 18K gold';
+    if (silver && golds.length === 1) return `925 silver or ${golds[0]} gold`;
+    if (silver) return '925 sterling silver';
+    if (golds.length) return `${golds.join(', ')} gold`;
+    return '';
+  })();
+  const oldTitle = trim(`${p.name} | Style Of Life`, 62);
+  const shortMetal = /^925 silver or/.test(metalPhrase) ? '925 silver and gold' : metalPhrase;
+  const titleTry = [metalPhrase, shortMetal].filter(Boolean).map((m) => `${p.name} in ${m} | Style Of Life`).find((t) => t.length <= 72);
+  const title = titleTry || oldTitle;
+  const metalDesc = metalPhrase && lo ? `${p.name} in ${metalPhrase}. ${descTail}` : '';
+  if (metalDesc && metalDesc.length <= 160) desc = metalDesc;
   let related = items.filter((q) => q.category === p.category && q !== p);
   if (p.category === 'bracelets') {
     // RND-20261129-3: nearest alternatives first: same stone family (lab grown diamond vs moissanite/colorstone), then closest starting price. Prices come from the data.
