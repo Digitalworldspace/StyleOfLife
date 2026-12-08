@@ -159,3 +159,24 @@ window.SOL_startHero = function(items){
     snow.innerHTML = h;
   }catch(e){}
 })();
+
+// ---- Simple privacy-friendly visit counter (no cookies, no personal data) ----
+(function(){
+  try{
+    var c = window.SOL_CONFIG; if(!c || !c.SUPABASE_URL || /^\/admin/.test(location.pathname) || /admin\.html/.test(location.pathname)) return;
+    if(/bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent)) return;
+    var isNew = false;
+    try{ if(!localStorage.getItem('sol_v')){ localStorage.setItem('sol_v','1'); isNew = true; } }catch(e){}
+    var src = 'direct', ref = document.referrer, q = location.search;
+    var m = q.match(/[?&]utm_source=([^&]+)/);
+    if(m) src = decodeURIComponent(m[1]).toLowerCase();
+    else if(/fbclid=/.test(q)) src = 'facebook';
+    else if(ref){ try{ var h = new URL(ref).hostname.replace(/^www\./,''); if(h && h !== location.hostname.replace(/^www\./,'')) src = h; else src = 'internal'; }catch(e){} }
+    var dev = window.matchMedia('(max-width:760px)').matches ? 'mobile' : 'desktop';
+    fetch(c.SUPABASE_URL + '/rest/v1/rpc/track_visit', {
+      method:'POST', keepalive:true,
+      headers:{'Content-Type':'application/json', apikey:c.SUPABASE_ANON_KEY, Authorization:'Bearer '+c.SUPABASE_ANON_KEY},
+      body: JSON.stringify({p_path: location.pathname, p_source: src, p_device: dev, p_new: isNew})
+    }).catch(function(){});
+  }catch(e){}
+})();
