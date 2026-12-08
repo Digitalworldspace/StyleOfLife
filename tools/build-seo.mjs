@@ -519,7 +519,7 @@ const giftCardHtml = (() => {
 const catLinksHtml = catPages.length ? '<ul class="catlinks">' + catPages.map((c) => `<li><a href="/${c.cfg.slug}.html">${esc(c.cfg.label)}</a></li>`).join('') + '</ul>' : '';
 // RND-20261128-1: bracelets first, photo tiles (first product photo of each category, read from the data)
 const TILE_ORDER = ['bracelets', 'initial-necklaces', 'necklaces', 'earrings', 'rings', 'nose-pins'];
-const catTilesHtml = catPages.length ? '<ul class="cat-tiles">' + [...catPages].sort((a, b) => (TILE_ORDER.indexOf(a.key) + 1 || 99) - (TILE_ORDER.indexOf(b.key) + 1 || 99)).map((c) => {
+const catTilesHtml = catPages.length ? '<ul class="cat-tiles">' + [...catPages].filter((c) => c.key !== 'rings').sort((a, b) => (TILE_ORDER.indexOf(a.key) + 1 || 99) - (TILE_ORDER.indexOf(b.key) + 1 || 99)).map((c) => {
   const im = (c.list.find((p) => p.image) || {}).image;
   return `<li><a href="/${c.cfg.slug}.html">${im ? `<img src="${esc(im)}" alt="${esc(c.cfg.label)}" width="300" height="300" loading="lazy">` : ''}<span>${esc(c.cfg.label)}</span></a></li>`;
 }).join('') + '</ul>' + (giftPages.length ? '<p class="gifts-link">Shopping for a gift?</p>' + giftTilesHtml : '') : '';
