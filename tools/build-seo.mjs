@@ -832,7 +832,8 @@ console.log(`Built ${catPages.length} category pages, ${items.length} product pa
   let n = 0;
   walkHtml('.').forEach((f) => {
     const s = fs.readFileSync(path.join(ROOT, f), 'utf8');
-    const r = s.replace(/href="\/css\/style\.css(\?v=[a-z0-9]+)?"/g, `href="/css/style.css?v=${v}"`);
+    const r = s.replace(/href="\/css\/style\.css(\?v=[a-z0-9]+)?"/g, `href="/css/style.css?v=${v}"`)
+      .replace(/src="(\/?js\/[a-z-]+\.js)(\?v=[a-z0-9]+)?"/g, `src="$1?v=${v}"`);
     if (r !== s) { fs.writeFileSync(path.join(ROOT, f), r); n++; }
   });
   console.log('Stylesheet version', v, 'set on', n, 'pages');
