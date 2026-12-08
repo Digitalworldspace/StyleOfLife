@@ -172,11 +172,14 @@ window.SOL_startHero = function(items){
     if(m) src = decodeURIComponent(m[1]).toLowerCase();
     else if(/fbclid=/.test(q)) src = 'facebook';
     else if(ref){ try{ var h = new URL(ref).hostname.replace(/^www\./,''); if(h && h !== location.hostname.replace(/^www\./,'')) src = h; else src = 'internal'; }catch(e){} }
+    var TZ={'Asia/Calcutta':'IN','Asia/Kolkata':'IN','Asia/Dubai':'AE','Asia/Karachi':'PK','Asia/Dhaka':'BD','Asia/Colombo':'LK','Asia/Kathmandu':'NP','Asia/Singapore':'SG','Asia/Hong_Kong':'HK','Asia/Tokyo':'JP','Asia/Seoul':'KR','Asia/Shanghai':'CN','Asia/Manila':'PH','Asia/Bangkok':'TH','Asia/Jakarta':'ID','Asia/Riyadh':'SA','Asia/Qatar':'QA','Asia/Kuwait':'KW','Asia/Muscat':'OM','Asia/Jerusalem':'IL','Europe/London':'GB','Europe/Dublin':'IE','Europe/Stockholm':'SE','Europe/Berlin':'DE','Europe/Paris':'FR','Europe/Madrid':'ES','Europe/Rome':'IT','Europe/Amsterdam':'NL','Europe/Brussels':'BE','Europe/Zurich':'CH','Europe/Vienna':'AT','Europe/Oslo':'NO','Europe/Copenhagen':'DK','Europe/Helsinki':'FI','Europe/Warsaw':'PL','Europe/Lisbon':'PT','Europe/Athens':'GR','Europe/Istanbul':'TR','Europe/Moscow':'RU','Europe/Kiev':'UA','Europe/Kyiv':'UA','Australia/Sydney':'AU','Australia/Melbourne':'AU','Australia/Perth':'AU','Australia/Brisbane':'AU','Pacific/Auckland':'NZ','America/Toronto':'CA','America/Vancouver':'CA','America/Edmonton':'CA','America/Halifax':'CA','America/Winnipeg':'CA','America/Mexico_City':'MX','America/Sao_Paulo':'BR','America/Argentina/Buenos_Aires':'AR','America/Bogota':'CO','America/Santiago':'CL','America/Lima':'PE','Africa/Johannesburg':'ZA','Africa/Lagos':'NG','Africa/Nairobi':'KE','Africa/Cairo':'EG','Africa/Casablanca':'MA'};
+    var ctry = 'XX';
+    try{ var tzn = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; ctry = TZ[tzn] || (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Indiana|Boise|Kentucky)/.test(tzn) || /^US\//.test(tzn) || tzn==='Pacific/Honolulu' ? 'US' : ''); if(!ctry){ var lm = (navigator.language||'').match(/-([A-Za-z]{2})$/); ctry = lm ? lm[1].toUpperCase() : 'XX'; } }catch(e){}
     var dev = window.matchMedia('(max-width:760px)').matches ? 'mobile' : 'desktop';
     fetch(c.SUPABASE_URL + '/rest/v1/rpc/track_visit', {
       method:'POST', keepalive:true,
       headers:{'Content-Type':'application/json', apikey:c.SUPABASE_ANON_KEY, Authorization:'Bearer '+c.SUPABASE_ANON_KEY},
-      body: JSON.stringify({p_path: location.pathname, p_source: src, p_device: dev, p_new: isNew})
+      body: JSON.stringify({p_path: location.pathname, p_source: src, p_device: dev, p_new: isNew, p_country: ctry})
     }).catch(function(){});
   }catch(e){}
 })();
