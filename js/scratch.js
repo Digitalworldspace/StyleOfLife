@@ -6,6 +6,8 @@
   var WA='https://wa.me/916352925472';
   function ev(n,p){ try{ if(typeof gtag==='function'){ p=p||{}; p.transport_type='beacon'; gtag('event',n,p); } }catch(e){} }
   function xmasOpen(){ return new Date() < new Date(2026,11,11); }
+  // Christmas scratch: shown only until the end of Christmas Day
+  function xmasSeason(){ return new Date() < new Date(2026,11,26); }
   function perks(){
     var li=['Tracked delivery worldwide','Gift box included','Made to order, ships in about 5–8 business days'];
     if(xmasOpen()) li.push('Order by Dec 10 for Christmas');
@@ -21,6 +23,23 @@
     if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY) return file();
     return fetch(C.SUPABASE_URL.replace(/\/+$/,'')+'/rest/v1/products?select=name,price&is_active=eq.true&sku=eq.'+encodeURIComponent(sku)+'&limit=1',{cache:'no-store',headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+C.SUPABASE_ANON_KEY}})
       .then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(a){ if(!a.length) throw 0; return a[0]; }).catch(file);
+  }
+  // random active product with a price (same live source as the product cards); falls back to the data file
+  function pick(l){ l=(l||[]).filter(function(p){ return p&&p.name&&p.sku&&parse(p.price); }); return l.length?l[Math.floor(Math.random()*l.length)]:null; }
+  function randomProduct(){
+    var C=window.SOL_CONFIG||{};
+    function file(){ return fetch('/data/products.json',{cache:'no-store'}).then(function(r){return r.json();}).then(pick); }
+    if(!C.SUPABASE_URL||!C.SUPABASE_ANON_KEY) return file();
+    return fetch(C.SUPABASE_URL.replace(/\/+$/,'')+'/rest/v1/products?select=name,price,sku&is_active=eq.true&limit=300',{cache:'no-store',headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+C.SUPABASE_ANON_KEY}})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(a){ var p=pick(a); if(!p) throw 0; return p; }).catch(file);
+  }
+  // product page address from the sitemap (page slugs end with the SKU)
+  function pageFor(sku){
+    return fetch('/sitemap.xml',{cache:'force-cache'}).then(function(r){return r.text();}).then(function(t){
+      var m=null, all=t.match(/<loc>[^<]+<\/loc>/g)||[], k=sku.toLowerCase();
+      for(var i=0;i<all.length;i++){ var u=all[i].replace(/<\/?loc>/g,''); if(/\/products\//.test(u)&&u.toLowerCase().slice(-(k.length+6))==='-'+k+'.html'){ m=u; break; } }
+      return m;
+    }).catch(function(){ return null; });
   }
   function setAmt(root,price){
     var a=root.querySelector('.sc-amt'); if(!price) return;
@@ -53,7 +72,7 @@
       var g=ctx.createLinearGradient(0,0,W,H); g.addColorStop(0,'#E7D2A9'); g.addColorStop(.5,'#C9A961'); g.addColorStop(1,'#E9DDBB');
       ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
       ctx.fillStyle='rgba(20,17,13,.78)'; ctx.font='600 '+Math.round(Math.min(W/11,22))+'px Georgia,serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillText('SCRATCH TO REVEAL', W/2, H/2-10); ctx.font='500 '+Math.round(Math.min(W/20,13))+'px sans-serif'; ctx.fillText('your Christmas offer', W/2, H/2+14);
+      ctx.fillText('SCRATCH TO REVEAL', W/2, H/2-10); ctx.font='500 '+Math.round(Math.min(W/20,13))+'px sans-serif'; ctx.fillText('your Christmas gift', W/2, H/2+14);
     }
     paint();
     function pos(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*W/r.width, y:(e.clientY-r.top)*H/r.height}; }
@@ -78,6 +97,7 @@
   }
   // 1) product page card
   function productCard(){
+    if(!xmasSeason()) return;
     var slot=document.querySelector('.scratch-slot'); if(!slot) return;
     var pe=document.querySelector('.prod-price'), h=document.querySelector('.prod-info h1'), sk=document.querySelector('.prod-sku');
     var price=pe?parse(pe.textContent):null, name=h?h.textContent.trim():'bracelet', sku=sk?sk.textContent.replace(/^SKU:\s*/,'').trim():'';
@@ -88,20 +108,22 @@
   // 2) popup on the home page for every visitor, once per visit
   function fromAd(){ return /[?&](fbclid|gclid|msclkid)=|[?&]utm_medium=(paid|cpc|ppc|social_paid)|[?&]utm_source=(facebook|fb|ig|instagram|meta)/i.test(location.search); }
   function popup(){
+    if(!xmasSeason()) return;
     if(!(location.pathname==='/'||/\/index\.html$/.test(location.pathname))) return;
     try{ if(sessionStorage.getItem('sol_scratch')) return; sessionStorage.setItem('sol_scratch','1'); }catch(e){}
     setTimeout(function(){
       var ov=document.createElement('div'); ov.className='sc-overlay'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Scratch to reveal your Christmas offer');
-      ov.innerHTML='<div class="sc-modal"><button type="button" class="sc-x" aria-label="Close">×</button><p class="sc-brand">STYLE OF LIFE</p><h2>Try your luck</h2><p class="sc-sub">Scratch below to reveal your Christmas offer</p><div class="sc-host"></div><a class="sc-shop" href="/diamond-bracelets.html">Shop bracelets</a></div>';
+      ov.innerHTML='<div class="sc-modal"><button type="button" class="sc-x" aria-label="Close">×</button><p class="sc-brand">STYLE OF LIFE</p><h2>Christmas Scratch Card</h2><p class="sc-sub">Scratch to reveal a Christmas piece picked for you</p><div class="sc-host"></div><a class="sc-shop" href="/jewelry.html">Shop all jewelry</a></div>';
       document.body.appendChild(ov);
       var host=ov.querySelector('.sc-host');
       function mount(o){ var c=build(o); host.appendChild(c); init(c); }
       var fallback={wa:waLink('Hi, I unlocked 5% off on the website. Please confirm my price.')};
       try{
-        livePrice('BRC18').then(function(p){
+        randomProduct().then(function(p){
           var pr=p?parse(p.price):null;
           if(!p||!pr){ mount(fallback); return; }
-          mount({price:pr, priceNote:'starting price, 5% off applied on WhatsApp', label:p.name, wa:waLink('Hi, I unlocked 5% off on the website. Bracelet: '+p.name+' (BRC18). Please confirm my price.')});
+          mount({price:pr, priceNote:'starting price, 5% off applied on WhatsApp', label:p.name, wa:waLink('Hi, I unlocked 5% off on the website. Piece: '+p.name+' ('+p.sku+'). Please confirm my price.')});
+          pageFor(p.sku).then(function(u){ var a=ov.querySelector('.sc-shop'); if(a&&u){ a.href=u; a.textContent='See this piece'; } });
         }).catch(function(){ mount(fallback); });
       }catch(e){ mount(fallback); }
       function close(){ if(ov.parentNode) ov.parentNode.removeChild(ov); document.removeEventListener('keydown',key); }
