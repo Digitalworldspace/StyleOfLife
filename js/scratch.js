@@ -1,4 +1,4 @@
-/* Scratch-to-reveal card: reveals 5% off for orders placed on WhatsApp (owner decision 2026-11-24) plus the real gift perks. No data is collected or stored on a server.
+/* Scratch-to-reveal card: reveals a lucky 3%, 4% or 5% off for orders placed on WhatsApp (owner decision 2026-12-09, was a fixed 5% from 2026-11-24) plus the real gift perks. No data is collected or stored on a server.
    1) Bracelet product pages: card under the price (.scratch-slot).
    2) Home page: popup once per visit for visitors who arrive from an ad link (fbclid, gclid or paid utm params). */
 (function(){
@@ -15,7 +15,9 @@
   }
   function money(n){ return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
   function parse(t){ var m=/\$\s*([\d,]+(?:\.\d+)?)/.exec(t||''); return m?parseFloat(m[1].replace(/,/g,'')):null; }
-  function off(n){ return Math.round(n*0.95*100)/100; }
+  // lucky draw: 3%, 4% or 5% off (5% is the top prize); kept for the visit so a reload does not re-roll
+  var PCT=(function(){ var v=0; try{ v=parseInt(sessionStorage.getItem('sol_pct'),10); }catch(e){} if(!(v>=3&&v<=5)){ v=3+Math.floor(Math.random()*3); try{ sessionStorage.setItem('sol_pct',String(v)); }catch(e){} } return v; })();
+  function off(n){ return Math.round(n*(100-PCT)) /100; }
   // live price: Supabase (same source as the product cards), falls back to the data file; never cached
   function livePrice(sku){
     var C=window.SOL_CONFIG||{};
@@ -43,7 +45,7 @@
   }
   function setAmt(root,price){
     var a=root.querySelector('.sc-amt'); if(!price) return;
-    var h='<s>'+money(price)+'</s> <b>'+money(off(price))+'</b><small>starting price, 5% off applied on WhatsApp</small>';
+    var h='<s>'+money(price)+'</s> <b>'+money(off(price))+'</b><small>starting price, '+PCT+'% off applied on WhatsApp</small>';
     if(a){ a.innerHTML=h; } else { var t=root.querySelector('.sc-title'); if(t){ var e=document.createElement('p'); e.className='sc-amt'; e.innerHTML=h; (root.querySelector('.sc-for')||t).insertAdjacentElement('afterend',e); } }
   }
   function waLink(msg){ return WA+'?text='+encodeURIComponent(msg); }
@@ -51,9 +53,9 @@
     var amt='';
     if(opts.price){ amt='<p class="sc-amt"><s>'+money(opts.price)+'</s> <b>'+money(off(opts.price))+'</b><small>'+(opts.priceNote||'from price')+'</small></p>'; }
     var root=document.createElement('div'); root.className='scratch-card';
-    root.innerHTML='<div class="sc-under"><b class="sc-title">You unlocked 5% off</b>'+(opts.label?'<span class="sc-for">'+opts.label+'</span>':'')+amt+
-      '<p class="sc-claim">Claim it when you order on WhatsApp.</p>'+perks()+
-      '<a class="btn btn-whatsapp sc-cta" target="_blank" rel="noopener" href="'+(opts.wa||WA)+'">Claim 5% off on WhatsApp</a></div>'+
+    root.innerHTML='<div class="sc-under"><b class="sc-title">You won <span class="sc-pct">'+PCT+'%</span> off!</b>'+(opts.label?'<span class="sc-for">'+opts.label+'</span>':'')+amt+
+      '<p class="sc-claim">'+(PCT===5?'Top prize! ':PCT===4?'Great luck! ':'Nice! ')+'Claim it when you order on WhatsApp. Lucky draw is 3% to 5%.</p>'+perks()+
+      '<a class="btn btn-whatsapp sc-cta" target="_blank" rel="noopener" href="'+(opts.wa||WA)+'">Claim '+PCT+'% off on WhatsApp</a></div>'+
       '<canvas class="sc-foil" aria-hidden="true"></canvas>'+
       '<button type="button" class="sc-reveal">Tap to reveal</button>';
     return root;
@@ -101,7 +103,7 @@
     var slot=document.querySelector('.scratch-slot'); if(!slot) return;
     var pe=document.querySelector('.prod-price'), h=document.querySelector('.prod-info h1'), sk=document.querySelector('.prod-sku');
     var price=pe?parse(pe.textContent):null, name=h?h.textContent.trim():'bracelet', sku=sk?sk.textContent.replace(/^SKU:\s*/,'').trim():'';
-    var c=build({price:price, priceNote:'starting price, 5% off applied on WhatsApp', wa:waLink('Hi, I unlocked 5% off on the website. Bracelet: '+name+(sku?' ('+sku+')':'')+'. Please confirm my price.')});
+    var c=build({price:price, priceNote:'starting price, '+PCT+'% off applied on WhatsApp', wa:waLink('Hi, I won '+PCT+'% off on the website. Bracelet: '+name+(sku?' ('+sku+')':'')+'. Please confirm my price.')});
     slot.appendChild(c); init(c);
     if(sku){ livePrice(sku).then(function(p){ var v=p&&parse(p.price); if(v) setAmt(c,v); }).catch(function(){}); }
   }
@@ -113,16 +115,16 @@
     try{ if(sessionStorage.getItem('sol_scratch')) return; sessionStorage.setItem('sol_scratch','1'); }catch(e){}
     setTimeout(function(){
       var ov=document.createElement('div'); ov.className='sc-overlay'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Scratch to reveal your Christmas offer');
-      ov.innerHTML='<div class="sc-modal"><button type="button" class="sc-x" aria-label="Close">×</button><p class="sc-brand">STYLE OF LIFE</p><h2>Christmas Scratch Card</h2><p class="sc-sub">Scratch to reveal a Christmas piece picked for you</p><div class="sc-host"></div><a class="sc-shop" href="/jewelry.html">Shop all jewelry</a></div>';
+      ov.innerHTML='<div class="sc-modal"><button type="button" class="sc-x" aria-label="Close">×</button><p class="sc-brand">STYLE OF LIFE</p><h2>Christmas Scratch Card</h2><p class="sc-sub">Scratch to win 3% to 5% off a Christmas piece picked for you</p><div class="sc-host"></div><a class="sc-shop" href="/jewelry.html">Shop all jewelry</a></div>';
       document.body.appendChild(ov);
       var host=ov.querySelector('.sc-host');
       function mount(o){ var c=build(o); host.appendChild(c); init(c); }
-      var fallback={wa:waLink('Hi, I unlocked 5% off on the website. Please confirm my price.')};
+      var fallback={wa:waLink('Hi, I won '+PCT+'% off on the website. Please confirm my price.')};
       try{
         randomProduct().then(function(p){
           var pr=p?parse(p.price):null;
           if(!p||!pr){ mount(fallback); return; }
-          mount({price:pr, priceNote:'starting price, 5% off applied on WhatsApp', label:p.name, wa:waLink('Hi, I unlocked 5% off on the website. Piece: '+p.name+' ('+p.sku+'). Please confirm my price.')});
+          mount({price:pr, priceNote:'starting price, '+PCT+'% off applied on WhatsApp', label:p.name, wa:waLink('Hi, I won '+PCT+'% off on the website. Piece: '+p.name+' ('+p.sku+'). Please confirm my price.')});
           pageFor(p.sku).then(function(u){ var a=ov.querySelector('.sc-shop'); if(a&&u){ a.href=u; a.textContent='See this piece'; } });
         }).catch(function(){ mount(fallback); });
       }catch(e){ mount(fallback); }
