@@ -420,9 +420,12 @@ for (const p of items) {
   })();
   // RND-20261201-1: plain text link to Pinterest's save page (no script, no widget, no tracking). Text comes from the product data; no certificate words.
   const pinDesc = trim(`${p.name}, made to order jewelry gift from Style Of Life.${p.metal ? ' Metals: ' + p.metal + '.' : ''}`.replace(/\b(SGL|certified|certificate)\b/gi, '').replace(/\s{2,}/g, ' '), 480);
-  const pinLink = gal.length ? `<p class="pin-save"><a href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(DOMAIN + '/products/' + p.slug + '.html')}&amp;media=${encodeURIComponent(gal[0])}&amp;description=${encodeURIComponent(pinDesc)}" target="_blank" rel="noopener">Save to Pinterest</a></p>` : '';
+  const pinLink = gal.length ? `<p class="pin-save"><a href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(DOMAIN + '/products/' + p.slug + '.html')}&amp;media=${encodeURIComponent(gal[0])}&amp;description=${encodeURIComponent(desc)}" target="_blank" rel="noopener">Save to Pinterest</a></p>` : '';
   // RND-20261201-2: product tags that Pinterest rich pins read; price is the same From price shown on the page
-  const pinMeta = lo ? `<meta property="product:price:amount" content="${from.toFixed(2)}">\n<meta property="product:price:currency" content="USD">` : '';
+  // RND-20261209-1: meta price = price of the option shown selected on landing (first option, same as the page script); falls back to the From price. Prices come only from the data.
+  const defVar = (p.variants || []).filter((v) => v.label)[0];
+  const defPrice = defVar && num(defVar.price).length ? num(defVar.price)[0] : from;
+  const pinMeta = lo ? `<meta property="product:price:amount" content="${Number(defPrice).toFixed(2)}">\n<meta property="product:price:currency" content="USD">` : '';
   // RND-20261122-1: only lines that are true for this piece (certificate line only for SGL certified lab grown diamond pieces)
   const trustLines = [];
   if (/SGL/i.test(p.stone || '') && /diamond/i.test(p.stone || '') && !/moissanite|colorstone/i.test(p.stone || '')) trustLines.push('SGL certified lab grown diamond, for applicable orders');
@@ -530,8 +533,11 @@ const braceletPriceHtml = (() => {
   const lo = Math.min(...lows);
   return `<div class="price-card"><h3>Bracelets</h3><span class="from">From</span><span class="amt">${money(lo)}</span><p>Diamond tennis and colorstone bracelets, made to order in 925 silver or gold.</p><a class="btn btn-primary btn-sm" href="/diamond-bracelets.html">View bracelets</a></div>`;
 })();
+const prodLinksHtml = '<!--PRODLINKS--><noscript><ul class="plain-links">' + items.map((p) => `<li><a href="/products/${p.slug}.html">${esc(p.name)}</a></li>`).join('') + '</ul></noscript><!--/PRODLINKS-->';
 for (const f of ['index.html', 'jewelry.html', 'about.html']) {
   let s = read(f);
+  // RND-20261209-3: plain product links (names only, no prices) for crawlers and visitors without scripts; the script grid replaces the container content
+  if (prodLinksHtml) s = s.replace(/<!--PRODLINKS-->[\s\S]*?<!--\/PRODLINKS-->/g, () => prodLinksHtml);
   s = s.replace(/<!--CATLINKS-->/g, catLinksHtml);
   if (catTilesHtml) s = s.replace(/<!--CATTILES-->[\s\S]*?<!--\/CATTILES-->/g, () => catTilesHtml);
   s = s.replace(/<!--BRCPRICE-->/g, () => braceletPriceHtml);
