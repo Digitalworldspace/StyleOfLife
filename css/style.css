@@ -1295,3 +1295,12 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .prod-info>.ready-badge{order:3; align-self:flex-start; display:inline-block; background:#e3f4e6; color:#1e7a34; font-size:.85rem; font-weight:600; padding:6px 12px; border-radius:999px; margin:-4px 0 14px}
 /* 2026-12-10: an option with its own shipping fee shows it on the option card */
 .v-chip .vc-s{display:block;font-size:.74rem;opacity:.7;margin-top:2px}
+
+/* RND-20261210-1/-2: gift card line and 3-step strip */
+.prod-giftcard{margin:8px 0 0; font-size:.92rem; line-height:1.5; color:var(--charcoal-soft);}
+.after-order{margin:14px 0 0; padding:14px 16px; border:1px solid rgba(0,0,0,.1); border-radius:10px;}
+.after-order .ao-title{margin:0 0 8px; font-weight:600; font-size:.92rem;}
+.after-order ol{list-style:none; margin:0; padding:0; display:grid; gap:8px;}
+.after-order li{display:flex; gap:10px; align-items:flex-start; font-size:.9rem; line-height:1.45;}
+.after-order li b{flex:0 0 22px; height:22px; border-radius:50%; background:#14281E; color:#F4EBD6; font-size:.78rem; display:flex; align-items:center; justify-content:center;}
+.xmas-after{display:inline;}
