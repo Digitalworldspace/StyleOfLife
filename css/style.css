@@ -1290,3 +1290,6 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
   .prod-media,.prod-info{min-width:0}
   .prod-thumbs{max-width:100%}
 }
+/* 2026-12-10: product page: secure checkout line under the bag button; ready-to-ship badge under the price (only for pieces already made) */
+.prod-info>.pay-note{order:6; margin:-6px 0 12px; text-align:center}
+.prod-info>.ready-badge{order:3; align-self:flex-start; display:inline-block; background:#e3f4e6; color:#1e7a34; font-size:.85rem; font-weight:600; padding:6px 12px; border-radius:999px; margin:-4px 0 14px}
