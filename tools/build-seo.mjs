@@ -682,6 +682,7 @@ write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 
 // ---------- 7b. Google Merchant Center product feed (google-feed.xml) ----------
 //  Prices come straight from the product data (lowest price across metals, same as the "From $" on each page); nothing is changed here.
+//  2026-12-10: when that lowest option has its own shipping fee (American Diamond / Alloy options), the item carries that fee as g:shipping, so Google shows the same total as the checkout.
 //  Every active product with a name, a price and a photo is included automatically (new products appear on the next nightly build). Unknown categories fall back to the general Jewelry category.
 const GCAT = { rings: 'Apparel & Accessories > Jewelry > Rings', 'initial-necklaces': 'Apparel & Accessories > Jewelry > Necklaces', necklaces: 'Apparel & Accessories > Jewelry > Necklaces',
   earrings: 'Apparel & Accessories > Jewelry > Earrings', bracelets: 'Apparel & Accessories > Jewelry > Bracelets', 'nose-pins': 'Apparel & Accessories > Jewelry > Body Jewelry', 'signature-pieces': 'Apparel & Accessories > Jewelry' };
@@ -700,7 +701,7 @@ const feedXml = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmln
 <g:image_link>${esc(p.image)}</g:image_link>
 ${(p.images || []).filter((u) => u !== p.image).slice(0, 10).map((u) => `<g:additional_image_link>${esc(u)}</g:additional_image_link>`).join('\n')}
 <g:availability>in_stock</g:availability>
-<g:price>${lo.toFixed(2)} USD</g:price>
+<g:price>${lo.toFixed(2)} USD</g:price>${(() => { const lv = (p.variants || []).find((v) => num(v.price).some((x) => x === lo)); const fee = lv ? shipFee(lv) : 0; return fee > 0 ? `\n<g:shipping><g:country>US</g:country><g:service>Tracked</g:service><g:price>${fee.toFixed(2)} USD</g:price></g:shipping>` : ''; })()}
 <g:brand>Style Of Life</g:brand>
 <g:condition>new</g:condition>
 <g:identifier_exists>no</g:identifier_exists>
