@@ -1283,3 +1283,10 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .scratch-card.revealed .sc-pct{animation:sc-pop .7s cubic-bezier(.2,1.6,.4,1) both;}
 @keyframes sc-pop{0%{transform:scale(.3) rotate(-8deg);opacity:0}60%{transform:scale(1.35) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 @media (prefers-reduced-motion:reduce){.scratch-card.revealed .sc-pct{animation:none}}
+
+/* fix 2026-12-10: on phones a product with many photos made the photo strip push the gallery wider than the screen (photo looked zoomed and cut on the right). Keep the column at screen width; the strip scrolls inside it. */
+@media(max-width:820px){
+  .prod-grid{grid-template-columns:minmax(0,1fr)}
+  .prod-media,.prod-info{min-width:0}
+  .prod-thumbs{max-width:100%}
+}
