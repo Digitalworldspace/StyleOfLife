@@ -299,7 +299,9 @@
     if(bar){
       if(b.promoEnabled === false){ bar.style.display = 'none'; }
       else {
-        bar.querySelectorAll('.promo-track span').forEach(function(sp, i){
+        // Fill only the 4-span pattern (text, sub 1, text, sub 2). Spans marked .xmas-after keep their own
+        // text, so the sub 1 slot always lands on the .xmas-until span and still hides itself from Dec 11.
+        [].filter.call(bar.querySelectorAll('.promo-track span'), function(sp){ return !sp.classList.contains('xmas-after'); }).forEach(function(sp, i){
           var slot = i % 4;
           if(slot === 0 || slot === 2) sp.textContent = '✦ ' + b.promoText + ' ✦';
           else if(slot === 1) sp.textContent = b.promoSubText1;
