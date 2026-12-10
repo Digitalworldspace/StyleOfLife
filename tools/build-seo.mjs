@@ -17,6 +17,8 @@ const DOMAIN = 'https://styleoflife.co';
 const ETSY_SHOP = 'https://styleoflifein.etsy.com';
 const WA = 'https://wa.me/916352925472';
 const TODAY = new Date().toISOString().slice(0, 10);
+// India date for date-bound shop text (the nightly build runs at 03:00 IST, when the UTC date is still the day before).
+const TODAY_IST = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), s); };
@@ -556,7 +558,7 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
 {
   const faq = [
     ['How long does it take to receive my order?', 'Every piece is made to order in Surat, India, and is usually ready to ship in about 5–8 business days. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.'],
-    ['Can I get my order in time for Christmas?', 'Yes. Order by Dec 10, 2026 for Christmas. Every piece is made to order in Surat, India, and is ready to ship in about 5–8 business days. Delivery is tracked worldwide and free on most pieces (any shipping fee is shown before you order), and a gift box is included. If you are close to the date, message us on WhatsApp before you order.'],
+    ...(TODAY_IST <= '2026-12-10' ? [['Can I get my order in time for Christmas?', 'Yes. Order by Dec 10, 2026 for Christmas. Every piece is made to order in Surat, India, and is ready to ship in about 5–8 business days. Delivery is tracked worldwide and free on most pieces (any shipping fee is shown before you order), and a gift box is included. If you are close to the date, message us on WhatsApp before you order.']] : []),
     ['Do you accept returns or exchanges?', 'Because each piece is made to order just for you, we do not accept returns or exchanges on rings, necklaces, earrings or bracelets. Every detail is shown on the product page, and you are always welcome to message us before ordering with any question or change request.'],
     ['Can a ring be resized?', 'Rings are made to order in your size and cannot be resized later, so please send us your ring size before you order. Custom sizes are welcome.'],
     ['Can I cancel my order?', 'Yes. Cancellation is free within 5 hours of placing your order.'],
@@ -730,7 +732,7 @@ write('llms.txt', `# Style Of Life
 - Metals: 925 sterling silver, 9K gold, 14K gold and 18K gold. Many designs are offered in yellow, white or rose tone.
 - Production: every piece is made to order in Surat, India, and is usually ready to ship in about 5–8 business days.
 - Shipping: tracked worldwide delivery, free on most pieces; any shipping fee is shown before you order.
-${TODAY <= '2026-12-10' ? `- Christmas 2026: order by Dec 10, 2026 for Christmas. Every piece is made to order in Surat and ready to ship in about 5–8 business days, with tracked delivery worldwide. Free on most pieces; any shipping fee is shown before you order.\n` : ''}- Rings: made to order in the buyer's size, so there are no returns, exchanges or resizing. Buyers should send their ring size before ordering.
+${TODAY_IST <= '2026-12-10' ? `- Christmas 2026: order by Dec 10, 2026 for Christmas. Every piece is made to order in Surat and ready to ship in about 5–8 business days, with tracked delivery worldwide. Free on most pieces; any shipping fee is shown before you order.\n` : ''}- Rings: made to order in the buyer's size, so there are no returns, exchanges or resizing. Buyers should send their ring size before ordering.
 - Returns: because every piece is made to order, returns and exchanges are not accepted on rings, necklaces, earrings or bracelets. All details are shown on each product page, and buyers can message the shop before ordering with any question or change request. Cancellation is free within 5 hours of ordering.
 - Founded: the shop started in 2025.
 - How to order: add pieces to the bag on this website and pay securely with PayPal or a credit or debit card, or message WhatsApp (+91 63529 25472). The Etsy shop (${ETSY_SHOP}) is also open.
