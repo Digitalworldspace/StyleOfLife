@@ -2,7 +2,8 @@
 (function(){
   "use strict";
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce || !('IntersectionObserver' in window)) return;
+  // A page that opens hidden (in-app browser, background tab) gets no entrance animation, so nothing waits on an observer that may not fire.
+  if(reduce || !('IntersectionObserver' in window) || document.visibilityState === 'hidden') return;
   var root = document.documentElement;
   root.classList.add('js-anim');
 
@@ -77,6 +78,12 @@
   }
   window.SOL_initReveal = scan;          // render.js calls this after it adds products / reviews
   scan();
+  // Safety net: if the observer has not shown what is already on screen after 2.5 s, show it anyway.
+  setTimeout(function(){
+    document.querySelectorAll('[data-a]:not(.a-in)').forEach(function(el){
+      if(el.getBoundingClientRect().top < window.innerHeight){ el.classList.add('a-in'); io.unobserve(el); }
+    });
+  }, 2500);
 
   // ---- 3D tilt on cards (mouse only) ----
   if(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
