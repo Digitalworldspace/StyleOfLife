@@ -49,7 +49,7 @@ async function loadData() {
   return { products, images };
 }
 // HK-20261126-1: forbidden word guard. The words handmade / hand-made never go on the site; say made to order instead.
-const noHandmade = (t) => (typeof t === 'string' ? t.replace(/\bhand[- ]?made\b/gi, 'made to order').replace(/\bLab-([Gg])rown\b/g, 'Lab $1rown') : t); // HK-20261203-4: one spelling, Lab Grown
+const noHandmade = (t) => (typeof t === 'string' ? t.replace(/\bhand[- ]?made\b/gi, 'made to order').replace(/\bLab-([Gg])rown\b/g, 'Lab $1rown').replace(/\b([Cc])olour\b/g, '$1olor') : t); // HK-20261203-4; HK-20261210-1 US spelling: one spelling, Lab Grown
 // HK-20261130-1: a variant with a shipping fee in the data charges that fee; every other piece has free delivery (owner, 30 Nov).
 const shipFee = (v) => parseFloat(String((v && v.ship) || '').replace(/[^0-9.]/g, '')) || 0;
 const hasShipFee = (p) => (Array.isArray(p.variants) ? p.variants : []).some((v) => shipFee(v) > 0);
