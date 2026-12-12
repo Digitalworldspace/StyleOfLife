@@ -19,9 +19,13 @@ const WA = 'https://wa.me/916352925472';
 const TODAY = new Date().toISOString().slice(0, 10);
 // India date for date-bound shop text (the nightly build runs at 03:00 IST, when the UTC date is still the day before).
 const TODAY_IST = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10);
+// GEO: Christmas order-by text is written into the pages only until the order-by date has passed (the nightly build drops it after Dec 10, 2026 IST).
+const XMAS_ON = TODAY_IST <= '2026-12-10';
+const noXmasFaq = (f) => (XMAS_ON ? f : f.filter((q) => !/Christmas/i.test(q[0])));
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), s); };
+const dropExpiredXmas = (s) => (typeof s === 'string' && TODAY_IST > '2026-12-10' ? s.replace(/<(span|li|p|details) class="xmas-until">[\s\S]*?<\/\1>/g, '') : s);
+const write = (f, s) => { s = dropExpiredXmas(s); fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), s); };
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = (s) => String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const trim = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; };
@@ -245,7 +249,7 @@ function card(p) {
   ${lo ? `<p class="scard-price">From ${money(lo)}</p>` : '<p class="scard-price">Enquire on WhatsApp</p>'}
   ${p.metal ? `<p class="scard-meta">${esc(p.metal)}</p>` : ''}
   ${fitFacts(p) ? `<p class="scard-meta scard-fit">${esc(fitFacts(p))}</p>` : ''}
-  ${p.category === 'bracelets' && lo ? '<p class="scard-xmas xmas-until">Order by Dec 10, 2026 for Christmas</p>' : ''}
+  ${XMAS_ON && p.category === 'bracelets' && lo ? '<p class="scard-xmas xmas-until">Order by Dec 10, 2026 for Christmas</p>' : ''}
   <a class="card-link" href="/products/${p.slug}.html">View details →</a></div>
 </article>`;
 }
@@ -304,7 +308,7 @@ const chainGuide = () => `<details class="size-guide"><summary>Chain length guid
 // RND-20261123-1 / RND-20261124-3: Christmas order-by text. The .xmas-until span hides itself from Dec 11 2026 (local time) by a date check; also delete it when it is stale.
 const XMAS_JS = `<script>(function(){if(new Date()>=new Date(2026,11,11)){[].forEach.call(document.querySelectorAll('.xmas-until'),function(e){e.style.display='none';});}})();</script>`;
 const faqItem = (q) => `<details${/Christmas/i.test(q[0]) ? ' class="xmas-until"' : ''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`;
-const xmasLine = () => `<p class="xmas-line">Made to order. <span class="xmas-until">Order by Dec 10 for Christmas.</span> Free tracked delivery on most pieces. Gift box included.</p>${XMAS_JS}`;
+const xmasLine = () => !XMAS_ON ? '' : `<p class="xmas-line">Made to order. <span class="xmas-until">Order by Dec 10 for Christmas.</span> Free tracked delivery on most pieces. Gift box included.</p>${XMAS_JS}`;
 // RND-20261124-1: wrist size helper for bracelet pages
 const wristGuide = (name) => `<details class="size-guide wrist-guide"><summary>Find your wrist size</summary><ol><li>Wrap a soft tape or a strip of paper around your wrist, just below the wrist bone.</li><li>Mark the spot where it meets.</li><li>Measure the length in inches.</li></ol><p>Add about half an inch for a comfortable fit. Not sure? Message us your wrist size and we will confirm.</p><a class="btn btn-whatsapp" href="${WA}?text=${encodeURIComponent('Hi, my wrist size is ___ inches. Bracelet: ' + name)}" target="_blank" rel="noopener">Send my wrist size</a></details>`;
 
@@ -319,13 +323,13 @@ for (const [key, cfg] of Object.entries(CATS)) {
   const list = items.filter((p) => p.category === key);
   if (list.length < 2) continue;
   catPages.push({ key, cfg, list });
-  const faq = cfg.faq;
+  const faq = noXmasFaq(cfg.faq);
   const ogImg = (list.find((p) => p.image) || {}).image || siteOg;
   const body = `<section class="section cat-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>${esc(cfg.short)}</span></nav>
   <div class="section-head"><h1>${esc(cfg.label)}</h1></div>
   ${xmasLine()}${key === 'bracelets' ? wristHelpLine : key === 'rings' ? sizeHelpLine : ''}
-  <div class="cat-intro">${cfg.intro.map((t) => `<p${/^Christmas gift:/.test(t) ? ' class="xmas-until"' : ''}>${esc(t)}</p>`).join('')}${key === 'bracelets' ? giftGuideLine : ''}</div>
+  <div class="cat-intro">${cfg.intro.filter((t) => XMAS_ON || !/^Christmas gift:/.test(t)).map((t) => `<p${/^Christmas gift:/.test(t) ? ' class="xmas-until"' : ''}>${esc(t)}</p>`).join('')}${key === 'bracelets' ? giftGuideLine : ''}</div>
   <div class="sgrid">${list.map(card).join('\n')}</div>
   ${key === 'rings' ? ringGuide('ring-size-guide') : ''}
   <div class="cat-more">${catNav(key)}</div>
@@ -459,7 +463,7 @@ for (const p of items) {
       ${(p.metal || p.stone) ? `<ul class="prod-specs">${p.metal ? `<li><b>Metal</b> ${esc(p.metal)}</li>` : ''}${p.stone ? `<li><b>Stone</b> ${esc(p.stone)}</li>` : ''}</ul>` : ''}
       ${!lo ? `<table class="prod-table"><caption>Details</caption><tbody><tr><th scope="row">Product</th><td>${esc(p.name)}</td></tr>${p.stone ? `<tr><th scope="row">Stone</th><td>${esc(p.stone)}</td></tr>` : ''}${p.sku ? `<tr><th scope="row">SKU</th><td>${esc(p.sku)}</td></tr>` : ''}<tr><th scope="row">Price</th><td>Enquire on WhatsApp</td></tr><tr><th scope="row">Delivery</th><td>Ships worldwide with tracking</td></tr></tbody></table><details class="prod-sizes-d"><summary>Diamond size</summary><div class="size-pick"><label>Size (mm)<select id="sz-mm"><option value="">Choose mm</option>${LOOSE_SIZES.map((z, i) => `<option value="${i}">${z[0]} mm</option>`).join('')}</select></label><label>Weight (carat) per stone, approx.<select id="sz-ct"><option value="">Choose carat</option>${LOOSE_SIZES.map((z, i) => `<option value="${i}">${z[1]} ct</option>`).join('')}</select></label></div><table class="prod-table prod-sizes"><caption>Size and approx. weight per stone</caption><thead><tr><th scope="col">No.</th><th scope="col">mm</th><th scope="col">Weight (carat) per stone, approx.</th></tr></thead><tbody>${LOOSE_SIZES.map((z, i) => `<tr><td>${i + 1}</td><td>${z[0]} mm</td><td>${z[1]}</td></tr>`).join('')}</tbody></table></details><script>(function(){var a=document.getElementById("sz-mm"),b=document.getElementById("sz-ct");if(!a||!b)return;var rows=document.querySelectorAll(".prod-sizes tbody tr");function hi(v){for(var i=0;i<rows.length;i++)rows[i].style.background=(String(i)===v)?"#f6efe0":"";}a.onchange=function(){b.value=a.value;hi(a.value);};b.onchange=function(){a.value=b.value;hi(b.value);};})();</script>` : ''}
       ${bl.length ? `<h2>Details</h2><ul class="prod-list">${bl.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
-      ${lo ? (ready ? `<p class="prod-gift">Ready to ship: this piece is already made and ships in 1 to 2 business days. ${freeShip ? 'Free tracked' : 'Tracked'} delivery worldwide. Gift box included.</p>` : `<p class="prod-gift">Made to order, ready to ship in about 5–8 business days. ${freeShip ? 'Free tracked' : 'Tracked'} delivery worldwide. Gift box included. <span class="xmas-until">Order by Dec 10 for Christmas.</span></p>${XMAS_JS}`) : ''}
+      ${lo ? (ready ? `<p class="prod-gift">Ready to ship: this piece is already made and ships in 1 to 2 business days. ${freeShip ? 'Free tracked' : 'Tracked'} delivery worldwide. Gift box included.</p>` : `<p class="prod-gift">Made to order, ready to ship in about 5–8 business days. ${freeShip ? 'Free tracked' : 'Tracked'} delivery worldwide. Gift box included.${XMAS_ON ? ' <span class="xmas-until">Order by Dec 10 for Christmas.</span>' : ''}</p>${XMAS_ON ? XMAS_JS : ''}`) : ''}
       ${lo ? `<p class="prod-giftcard"><b>Order a gift now:</b> we send you a printable gift card with a photo of your piece the same day. ${ready ? 'Ready to ship in 1 to 2 business days' : 'Made to order (5 to 8 business days)'}, tracked delivery.</p>` : ''}
       ${lo ? `${(p.variants || []).filter((v) => v.label).length ? `<input type="hidden" id="v-sel-fallback">` : ''}<div class="pers-box"><label for="pers">Add personalisation <span>(optional)</span></label><textarea id="pers" rows="2" maxlength="200" placeholder="Engraving, initials, ring size or any note"></textarea></div><div class="buy-row"><div class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">&minus;</button><input id="qty" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div><button type="button" class="btn-cart bag-btn" id="add-cart" data-sku="${esc(p.sku || '')}" data-name="${esc(p.name)}" data-img="${esc(gal[0] || '')}" data-url="/products/${esc(p.slug)}.html" data-price="${esc(lo ? money(lo) : '')}"><span class="bt">Add to bag</span><span class="bk" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div><p class="v-note pay-note">Secure checkout with PayPal or a credit or debit card.</p>
       ${ready ? `<p class="ship-est" id="ship-est"><span id="se-fb">Ready to ship: ships in 1 to 2 business days${freeShip ? ', with free tracked delivery worldwide' : ''}.</span></p>` : `<p class="ship-est" id="ship-est"><span id="se-fb">Made to order, ready to ship in about 5 to 8 business days.<span class="xmas-until"> Order by Dec 10 for Christmas.</span></span><span id="se-live" hidden>Estimated ship date between <b id="se-a"></b> and <b id="se-b"></b>. ${freeShip ? 'Free tracked' : 'Tracked'} delivery worldwide.</span></p>`}<p class="ship-line" id="ship-line"${freeShip ? ' data-free="1"' : ''}>${(() => { const v0 = (p.variants || []).filter((v) => v.label)[0]; if (freeShip || !v0) return ''; return shipFee(v0) > 0 ? `Shipping: <b>${esc(money(shipFee(v0)))}</b> tracked worldwide, added at checkout.` : 'Free tracked shipping worldwide.'; })()}</p><p class="ask-q"><a href="${WA}?text=${askText}" target="_blank" rel="noopener">${ready ? 'Ask on WhatsApp for more photos or a video of this piece' : 'Ask a question on WhatsApp'}</a></p><ol class="ship-steps" aria-label="How your order arrives">${ready ? '' : '<li class="xmas-until">Order by Dec 10 for Christmas</li>'}<li>${ready ? 'Already made in Surat, ships in 1 to 2 business days' : 'Made to order in Surat, ready to ship in about 5 to 8 business days'}</li><li>Tracked delivery worldwide, gift box included. <a href="${WA}?text=${askText}" target="_blank" rel="noopener">Ask us on WhatsApp for your delivery date.</a></li></ol>${XMAS_JS}
@@ -526,7 +530,7 @@ const giftCardHtml = (() => {
   const g = items.find((p) => String(p.sku || '').toUpperCase() === 'BRC18');
   if (!g) return '';
   const glo = lowPrice(g), img = [g.image, ...(g.images || [])].find(Boolean);
-  if (!glo || !img) return '';
+  if (!XMAS_ON || !glo || !img) return '';
   const wa = `${WA}?text=${encodeURIComponent('Hi, I want the ' + g.name + ' (BRC18) as a Christmas gift')}`;
   return `<section class="gift-card xmas-until" aria-label="Christmas gift pick"><a class="gc-img" href="/products/${g.slug}.html"><img src="${esc(img)}" alt="${esc(g.name)} BRC18" width="320" height="320" loading="lazy"></a><div class="gc-body"><span class="gc-kicker">Christmas gift pick</span><h2>${esc(g.name)}</h2><p class="gc-price">From ${money(glo)}</p><p class="gc-note">Made to order. Order by Dec 10 for Christmas. Free tracked delivery on most pieces. Gift box included.</p><div class="gc-btns"><a class="btn btn-primary btn-sm" href="/products/${g.slug}.html">View bracelet</a><a class="btn btn-whatsapp btn-sm" href="${wa}" target="_blank" rel="noopener">Ask on WhatsApp</a></div><p class="gc-links"><a href="/diamond-bracelets.html">See all bracelets</a> <span aria-hidden="true">·</span> <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a>${giftsOk ? ' <span aria-hidden="true">·</span> <a href="/gifts-under-500.html">Gifts under $500</a>' : ''}</p></div></section>${XMAS_JS}`;
 })();
@@ -573,7 +577,7 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
   <div class="cat-intro">
     <p>Every Style Of Life piece is made to order in Surat, India. That is why we take a little time to make it right, and why we ask you to check the details before you order.</p>
     <p><b>Shipping.</b> Your order is usually ready to ship in about 5–8 business days. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.</p>
-    <p class="xmas-until"><b>Christmas 2026.</b> Order by Dec 10, 2026 for Christmas. Three steps: order by Dec 10; your piece is made to order in Surat and ready to ship in about 5–8 business days; it ships with tracking.</p>
+${XMAS_ON ? `<p class="xmas-until"><b>Christmas 2026.</b> Order by Dec 10, 2026 for Christmas. Three steps: order by Dec 10; your piece is made to order in Surat and ready to ship in about 5–8 business days; it ships with tracking.</p>` : ''}
     <p><b>Returns and exchanges.</b> Because each piece is made to order for you, we do not accept returns or exchanges on rings, necklaces, earrings or bracelets. All details are shown on each product page, and you can message us before ordering with any question or change request.</p>
     <p><b>Ring sizes.</b> Rings are made in your size and cannot be resized, so please send us your ring size before you order.</p>
     <p><b>Cancellations.</b> You can cancel free within 5 hours of placing your order.</p>
