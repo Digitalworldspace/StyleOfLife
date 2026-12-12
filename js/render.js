@@ -131,7 +131,7 @@
   var slotN = 0;
   function slotHtml(p){
     var n = slotN++;
-    var attrs = n === 0 ? ' fetchpriority="high"' : (n < 2 ? '' : ' loading="lazy"');
+    var attrs = n === 0 ? ' fetchpriority="high"' : (n < 2 ? '' : ' loading="lazy" decoding="async"');
     return '<div class="slot">' + (p.image ? '<img src="'+esc(p.image)+'" alt="'+esc(p.alt)+'"'+attrs+'>' : '') + '</div>';
   }
   function photoCard(p){
@@ -304,7 +304,7 @@
         [].filter.call(bar.querySelectorAll('.promo-track span'), function(sp){ return !sp.classList.contains('xmas-after'); }).forEach(function(sp, i){
           var slot = i % 4;
           if(slot === 0 || slot === 2) sp.textContent = '✦ ' + b.promoText + ' ✦';
-          else if(slot === 1) sp.textContent = b.promoSubText1;
+          else if(slot === 1){ if(b.promoSubText1 && !/dec(ember)?\.? ?10/i.test(b.promoSubText1)) sp.textContent = b.promoSubText1; } // HK-20261211-1: keep the span's own text when the stored sub text is the past Dec 10 line
           else sp.textContent = b.promoSubText2;
         });
       }
