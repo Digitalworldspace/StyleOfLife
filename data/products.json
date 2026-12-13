@@ -7,30 +7,53 @@
     "sku": "SOL-INI-A",
     "price": "From $280.81",
     "oldPrice": "$330.37",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter A diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter A set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-A/etsy-8764073837.jpg",
     "alt": "Diamond Initial Necklace, Letter A",
     "etsy": "https://www.etsy.com/listing/4563742662/certified-14k-gold-letter-a-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$280.81 - $298.97"
+        "label": "925 Silver, 16 in",
+        "price": "$280.81"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,041.44 - $1,179.73"
+        "label": "925 Silver, 18 in",
+        "price": "$298.97"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,346.57 - $1,496.65"
+        "label": "9K Gold, 16 in",
+        "price": "$1,041.44"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,800.26 - $1,920.63"
+        "label": "9K Gold, 18 in",
+        "price": "$1,179.73"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,346.57"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,496.65"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,800.26"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,920.63"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-A/etsy-8764073837.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-A/etsy-8764073909.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-A/etsy-8716247812.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-A/etsy-8764074061.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-A/etsy-8716248786.jpg"
     ]
   },
   {
@@ -41,30 +64,53 @@
     "sku": "SOL-INI-B",
     "price": "From $276.22",
     "oldPrice": "$324.97",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter B diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter B set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-B/etsy-8717739226.jpg",
     "alt": "Diamond Initial Necklace, Letter B",
     "etsy": "https://www.etsy.com/listing/4564108632/certified-14k-gold-letter-b-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$276.22 - $294.19"
+        "label": "925 Silver, 16 in",
+        "price": "$276.22"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,013.78 - $1,152.07"
+        "label": "925 Silver, 18 in",
+        "price": "$294.19"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,314.13 - $1,461.51"
+        "label": "9K Gold, 16 in",
+        "price": "$1,013.78"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,807.38 - $1,920.63"
+        "label": "9K Gold, 18 in",
+        "price": "$1,152.07"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,314.13"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,461.51"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,807.38"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,920.63"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-B/etsy-8717739226.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-B/etsy-8717719004.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-B/etsy-8765545719.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-B/etsy-8765545809.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-B/etsy-8717719338.jpg"
     ]
   },
   {
@@ -75,30 +121,53 @@
     "sku": "SOL-INI-C",
     "price": "From $280.36",
     "oldPrice": "$329.84",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter C diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter C set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-C/etsy-8770535819.jpg",
     "alt": "Diamond Initial Necklace, Letter C",
     "etsy": "https://www.etsy.com/listing/4564112002/certified-14k-gold-letter-c-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$280.36 - $298.50"
+        "label": "925 Silver, 16 in",
+        "price": "$280.36"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,025.35 - $1,163.64"
+        "label": "925 Silver, 18 in",
+        "price": "$298.50"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,327.69 - $1,476.19"
+        "label": "9K Gold, 16 in",
+        "price": "$1,025.35"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,871.32 - $1,917.44"
+        "label": "9K Gold, 18 in",
+        "price": "$1,163.64"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,327.69"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,476.19"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,871.32"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,917.44"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-C/etsy-8770535819.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-C/etsy-8770535919.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-C/etsy-8770536001.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-C/etsy-8722708964.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-C/etsy-8722710102.jpg"
     ]
   },
   {
@@ -109,30 +178,53 @@
     "sku": "SOL-INI-D",
     "price": "From $277.05",
     "oldPrice": "$325.94",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter D diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter D set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-D/etsy-8705591176.jpg",
     "alt": "Diamond Initial Necklace, Letter D",
     "etsy": "https://www.etsy.com/listing/4564116820/certified-14k-gold-letter-d-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$277.05 - $303.64"
+        "label": "925 Silver, 16 in",
+        "price": "$277.05"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,015.70 - $1,154.00"
+        "label": "925 Silver, 18 in",
+        "price": "$303.64"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,316.38 - $1,463.94"
+        "label": "9K Gold, 16 in",
+        "price": "$1,015.70"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,871.56 - $1,930.35"
+        "label": "9K Gold, 18 in",
+        "price": "$1,154.00"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,316.38"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,463.94"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,871.56"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,930.35"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-D/etsy-8705591176.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-D/etsy-8753409103.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-D/etsy-8705591552.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-D/etsy-8753409695.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-D/etsy-8753412193.jpg"
     ]
   },
   {
@@ -143,30 +235,53 @@
     "sku": "SOL-INI-E",
     "price": "From $275.46",
     "oldPrice": "$324.07",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter E diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter E set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-E/etsy-8722709614.jpg",
     "alt": "Diamond Initial Necklace, Letter E",
     "etsy": "https://www.etsy.com/listing/4564096219/certified-14k-gold-letter-e-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$275.46 - $309.97"
+        "label": "925 Silver, 16 in",
+        "price": "$275.46"
       },
       {
-        "label": "9K Gold",
-        "price": "$982.42 - $1,120.72"
+        "label": "925 Silver, 18 in",
+        "price": "$309.97"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,277.34 - $1,421.64"
+        "label": "9K Gold, 16 in",
+        "price": "$982.42"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,806.62 - $1,918.23"
+        "label": "9K Gold, 18 in",
+        "price": "$1,120.72"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,277.34"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,421.64"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,806.62"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,918.23"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-E/etsy-8722709614.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-E/etsy-8722709744.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-E/etsy-8722709918.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-E/etsy-8722710026.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-E/etsy-8722711806.jpg"
     ]
   },
   {
@@ -177,30 +292,53 @@
     "sku": "SOL-INI-F",
     "price": "From $274.20",
     "oldPrice": "$322.59",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter F diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter F set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-F/etsy-8697559740.jpg",
     "alt": "Diamond Initial Necklace, Letter F",
     "etsy": "https://www.etsy.com/listing/4564122620/certified-14k-gold-letter-f-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$274.20 - $308.57"
+        "label": "925 Silver, 16 in",
+        "price": "$274.20"
       },
       {
-        "label": "9K Gold",
-        "price": "$988.19 - $1,126.50"
+        "label": "925 Silver, 18 in",
+        "price": "$308.57"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,284.12 - $1,428.99"
+        "label": "9K Gold, 16 in",
+        "price": "$988.19"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,811.26 - $1,930.34"
+        "label": "9K Gold, 18 in",
+        "price": "$1,126.50"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,284.12"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,428.99"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,811.26"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,930.34"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-F/etsy-8697559740.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-F/etsy-8697559784.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-F/etsy-8745380309.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-F/etsy-8697559892.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-F/etsy-8764152273.jpg"
     ]
   },
   {
@@ -211,30 +349,53 @@
     "sku": "SOL-INI-G",
     "price": "From $287.87",
     "oldPrice": "$338.67",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter G diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter G set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-G/etsy-8753405825.jpg",
     "alt": "Diamond Initial Necklace, Letter G",
     "etsy": "https://www.etsy.com/listing/4564125464/certified-14k-gold-letter-g-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$287.87 - $300.98"
+        "label": "925 Silver, 16 in",
+        "price": "$287.87"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,057.21 - $1,195.51"
+        "label": "925 Silver, 18 in",
+        "price": "$300.98"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,365.05 - $1,516.66"
+        "label": "9K Gold, 16 in",
+        "price": "$1,057.21"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,871.64 - $1,913.77"
+        "label": "9K Gold, 18 in",
+        "price": "$1,195.51"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,365.05"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,516.66"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,871.64"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,913.77"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-G/etsy-8753405825.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-G/etsy-8705588194.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-G/etsy-8753406103.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-G/etsy-8753406233.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-G/etsy-8705589838.jpg"
     ]
   },
   {
@@ -245,30 +406,53 @@
     "sku": "SOL-INI-H",
     "price": "From $264.78",
     "oldPrice": "$330.97",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter H diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter H set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-H/etsy-8745380077.jpg",
     "alt": "Diamond Initial Necklace, Letter H",
     "etsy": "https://www.etsy.com/listing/4564106023/certified-14k-gold-letter-h-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$264.78 - $275.87"
+        "label": "925 Silver, 16 in",
+        "price": "$264.78"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,028.74 - $1,160.82"
+        "label": "925 Silver, 18 in",
+        "price": "$275.87"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,357.76 - $1,516.32"
+        "label": "9K Gold, 16 in",
+        "price": "$1,028.74"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,756.27 - $1,849.66"
+        "label": "9K Gold, 18 in",
+        "price": "$1,160.82"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,357.76"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,516.32"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,756.27"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,849.66"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-H/etsy-8745380077.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-H/etsy-8745380125.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-H/etsy-8745380173.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-H/etsy-8697559714.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-H/etsy-8753366563.jpg"
     ]
   },
   {
@@ -279,30 +463,53 @@
     "sku": "SOL-INI-I",
     "price": "From $282.27",
     "oldPrice": "$332.08",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter I diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter I set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-I/etsy-8722711050.jpg",
     "alt": "Diamond Initial Necklace, Letter I",
     "etsy": "https://www.etsy.com/listing/4564130758/certified-14k-gold-letter-i-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$282.27 - $291.18"
+        "label": "925 Silver, 16 in",
+        "price": "$282.27"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,082.52 - $1,222.11"
+        "label": "925 Silver, 18 in",
+        "price": "$291.18"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,430.18 - $1,597.61"
+        "label": "9K Gold, 16 in",
+        "price": "$1,082.52"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,801.54 - $1,887.40"
+        "label": "9K Gold, 18 in",
+        "price": "$1,222.11"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,430.18"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,597.61"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,801.54"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,887.40"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-I/etsy-8722711050.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-I/etsy-8722711144.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-I/etsy-8722711208.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-I/etsy-8770538397.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-I/etsy-8722711996.jpg"
     ]
   },
   {
@@ -313,30 +520,53 @@
     "sku": "SOL-INI-J",
     "price": "From $275.21",
     "oldPrice": "$323.78",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter J diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter J set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-J/etsy-8765550149.jpg",
     "alt": "Diamond Initial Necklace, Letter J",
     "etsy": "https://www.etsy.com/listing/4564133366/certified-14k-gold-letter-j-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$275.21 - $301.89"
+        "label": "925 Silver, 16 in",
+        "price": "$275.21"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,164.64 - $1,230.10"
+        "label": "925 Silver, 18 in",
+        "price": "$301.89"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,438.78 - $1,606.93"
+        "label": "9K Gold, 16 in",
+        "price": "$1,164.64"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,807.89 - $1,893.69"
+        "label": "9K Gold, 18 in",
+        "price": "$1,230.10"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,438.78"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,606.93"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,807.89"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,893.69"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-J/etsy-8765550149.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-J/etsy-8717722522.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-J/etsy-8717722636.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-J/etsy-8765550697.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-J/etsy-8717723650.jpg"
     ]
   },
   {
@@ -347,30 +577,53 @@
     "sku": "SOL-INI-K",
     "price": "From $264.42",
     "oldPrice": "$330.53",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter K diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter K set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-K/etsy-8717713856.jpg",
     "alt": "Diamond Initial Necklace, Letter K",
     "etsy": "https://www.etsy.com/listing/4564172009/certified-14k-gold-letter-k-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$264.42 - $274.06"
+        "label": "925 Silver, 16 in",
+        "price": "$264.42"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,055.46 - $1,154.78"
+        "label": "925 Silver, 18 in",
+        "price": "$274.06"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,351.10 - $1,396.26"
+        "label": "9K Gold, 16 in",
+        "price": "$1,055.46"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,758.71 - $1,862.78"
+        "label": "9K Gold, 18 in",
+        "price": "$1,154.78"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,351.10"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,396.26"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,758.71"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,862.78"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-K/etsy-8717713856.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-K/etsy-8765541803.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-K/etsy-8717714094.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-K/etsy-8765542081.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-K/etsy-8717715650.jpg"
     ]
   },
   {
@@ -381,30 +634,53 @@
     "sku": "SOL-INI-L",
     "price": "From $285.79",
     "oldPrice": "$336.22",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter L diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter L set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-L/etsy-8722711592.jpg",
     "alt": "Diamond Initial Necklace, Letter L",
     "etsy": "https://www.etsy.com/listing/4564183287/certified-14k-gold-letter-l-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$285.79 - $304.19"
+        "label": "925 Silver, 16 in",
+        "price": "$285.79"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,161.60 - $1,227.07"
+        "label": "925 Silver, 18 in",
+        "price": "$304.19"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,436.13 - $1,604.07"
+        "label": "9K Gold, 16 in",
+        "price": "$1,161.60"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,770.54 - $1,874.96"
+        "label": "9K Gold, 18 in",
+        "price": "$1,227.07"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,436.13"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,604.07"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,770.54"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,874.96"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-L/etsy-8722711592.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-L/etsy-8770538795.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-L/etsy-8770538861.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-L/etsy-8770538991.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-L/etsy-8722712720.jpg"
     ]
   },
   {
@@ -415,30 +691,53 @@
     "sku": "SOL-INI-M",
     "price": "From $259.58",
     "oldPrice": "$324.48",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter M diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter M set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-M/etsy-8717687056.jpg",
     "alt": "Diamond Initial Necklace, Letter M",
     "etsy": "https://www.etsy.com/listing/4564210152/certified-14k-gold-letter-m-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$259.58 - $285.15"
+        "label": "925 Silver, 16 in",
+        "price": "$259.58"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,092.54 - $1,154.15"
+        "label": "925 Silver, 18 in",
+        "price": "$285.15"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,350.94 - $1,508.94"
+        "label": "9K Gold, 16 in",
+        "price": "$1,092.54"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,703.22 - $1,783.95"
+        "label": "9K Gold, 18 in",
+        "price": "$1,154.15"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,350.94"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,508.94"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,703.22"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,783.95"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-M/etsy-8717687056.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-M/etsy-8717687180.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-M/etsy-8765514601.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-M/etsy-8765514719.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-M/etsy-8717688634.jpg"
     ]
   },
   {
@@ -449,30 +748,53 @@
     "sku": "SOL-INI-N",
     "price": "From $276.20",
     "oldPrice": "$324.94",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter N diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter N set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-N/etsy-8753408775.jpg",
     "alt": "Diamond Initial Necklace, Letter N",
     "etsy": "https://www.etsy.com/listing/4564192847/certified-14k-gold-letter-n-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$276.20 - $293.37"
+        "label": "925 Silver, 16 in",
+        "price": "$276.20"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,152.63 - $1,218.10"
+        "label": "925 Silver, 18 in",
+        "price": "$293.37"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,469.62 - $1,592.84"
+        "label": "9K Gold, 16 in",
+        "price": "$1,152.63"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,797.81 - $1,883.72"
+        "label": "9K Gold, 18 in",
+        "price": "$1,218.10"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,469.62"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,592.84"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,797.81"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,883.72"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-N/etsy-8753408775.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-N/etsy-8753408919.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-N/etsy-8753409015.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-N/etsy-8705591378.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-N/etsy-8753410945.jpg"
     ]
   },
   {
@@ -483,30 +805,53 @@
     "sku": "SOL-INI-O",
     "price": "From $271.58",
     "oldPrice": "$319.51",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter O diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter O set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-O/etsy-8722709388.jpg",
     "alt": "Diamond Initial Necklace, Letter O",
     "etsy": "https://www.etsy.com/listing/4564219326/certified-14k-gold-letter-o-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$271.58 - $276.04"
+        "label": "925 Silver, 16 in",
+        "price": "$271.58"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,203.49 - $1,273.99"
+        "label": "925 Silver, 18 in",
+        "price": "$276.04"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,503.79 - $1,555.78"
+        "label": "9K Gold, 16 in",
+        "price": "$1,203.49"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,735.08 - $1,839.51"
+        "label": "9K Gold, 18 in",
+        "price": "$1,273.99"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,503.79"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,555.78"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,735.08"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,839.51"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-O/etsy-8722709388.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-O/etsy-8722709548.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-O/etsy-8722709690.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-O/etsy-8770536873.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-O/etsy-8722710950.jpg"
     ]
   },
   {
@@ -517,30 +862,53 @@
     "sku": "SOL-INI-P",
     "price": "From $310.94",
     "oldPrice": "$388.68",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter P diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter P set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-P/etsy-8770536213.jpg",
     "alt": "Diamond Initial Necklace, Letter P",
     "etsy": "https://www.etsy.com/listing/4564200341/certified-14k-gold-letter-p-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$310.94 - $320.34"
+        "label": "925 Silver, 16 in",
+        "price": "$310.94"
       },
       {
-        "label": "9K Gold",
-        "price": "$964.33 - $1,244.97"
+        "label": "925 Silver, 18 in",
+        "price": "$320.34"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,244.97 - $1,384.35"
+        "label": "9K Gold, 16 in",
+        "price": "$964.33"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,731.80 - $1,847.77"
+        "label": "9K Gold, 18 in",
+        "price": "$1,244.97"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,244.97"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,384.35"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,731.80"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,847.77"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-P/etsy-8770536213.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-P/etsy-8770536297.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-P/etsy-8722709284.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-P/etsy-8722709338.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-P/etsy-8770537179.jpg"
     ]
   },
   {
@@ -551,30 +919,53 @@
     "sku": "SOL-INI-Q",
     "price": "From $280.39",
     "oldPrice": "$329.87",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter Q diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter Q set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Q/etsy-8770538505.jpg",
     "alt": "Diamond Initial Necklace, Letter Q",
     "etsy": "https://www.etsy.com/listing/4564203209/certified-14k-gold-letter-q-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$280.39 - $307.52"
+        "label": "925 Silver, 16 in",
+        "price": "$280.39"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,162.37 - $1,227.84"
+        "label": "925 Silver, 18 in",
+        "price": "$307.52"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,436.89 - $1,604.89"
+        "label": "9K Gold, 16 in",
+        "price": "$1,162.37"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,809.85 - $1,895.62"
+        "label": "9K Gold, 18 in",
+        "price": "$1,227.84"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,436.89"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,604.89"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,809.85"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,895.62"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Q/etsy-8770538505.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Q/etsy-8770538617.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Q/etsy-8770538709.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Q/etsy-8770538791.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Q/etsy-8770539781.jpg"
     ]
   },
   {
@@ -585,30 +976,53 @@
     "sku": "SOL-INI-R",
     "price": "From $273.67",
     "oldPrice": "$321.96",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter R diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter R set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-R/etsy-8717723912.jpg",
     "alt": "Diamond Initial Necklace, Letter R",
     "etsy": "https://www.etsy.com/listing/4564229840/certified-14k-gold-letter-r-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$273.67 - $292.37"
+        "label": "925 Silver, 16 in",
+        "price": "$273.67"
       },
       {
-        "label": "9K Gold",
-        "price": "$962.07 - $1,116.87"
+        "label": "925 Silver, 18 in",
+        "price": "$292.37"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,267.49 - $1,410.97"
+        "label": "9K Gold, 16 in",
+        "price": "$962.07"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,897.74 - $2,221.76"
+        "label": "9K Gold, 18 in",
+        "price": "$1,116.87"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,267.49"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,410.97"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,897.74"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$2,221.76"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-R/etsy-8717723912.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-R/etsy-8717724008.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-R/etsy-8765552131.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-R/etsy-8765552291.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-R/etsy-8717727408.jpg"
     ]
   },
   {
@@ -619,30 +1033,53 @@
     "sku": "SOL-INI-S",
     "price": "From $277.62",
     "oldPrice": "$347.03",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter S diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter S set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-S/etsy-8717661760.jpg",
     "alt": "Diamond Initial Necklace, Letter S",
     "etsy": "https://www.etsy.com/listing/4564210835/certified-14k-gold-letter-s-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$277.62 - $297.08"
+        "label": "925 Silver, 16 in",
+        "price": "$277.62"
       },
       {
-        "label": "9K Gold",
-        "price": "$888.04 - $1,018.21"
+        "label": "925 Silver, 18 in",
+        "price": "$297.08"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,155.34 - $1,287.26"
+        "label": "9K Gold, 16 in",
+        "price": "$888.04"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,765.50 - $1,849.06"
+        "label": "9K Gold, 18 in",
+        "price": "$1,018.21"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,155.34"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,287.26"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,765.50"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,849.06"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-S/etsy-8717661760.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-S/etsy-8765489555.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-S/etsy-8717661936.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-S/etsy-8765489735.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-S/etsy-8717664968.jpg"
     ]
   },
   {
@@ -653,30 +1090,53 @@
     "sku": "SOL-INI-T",
     "price": "From $283.85",
     "oldPrice": "$333.94",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter T diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter T set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-T/etsy-8722709940.jpg",
     "alt": "Diamond Initial Necklace, Letter T",
     "etsy": "https://www.etsy.com/listing/4564237660/certified-14k-gold-letter-t-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$283.85 - $311.28"
+        "label": "925 Silver, 16 in",
+        "price": "$283.85"
       },
       {
-        "label": "9K Gold",
-        "price": "$936.04 - $1,037.54"
+        "label": "925 Silver, 18 in",
+        "price": "$311.28"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,219.47 - $1,358.95"
+        "label": "9K Gold, 16 in",
+        "price": "$936.04"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,869.87 - $1,983.87"
+        "label": "9K Gold, 18 in",
+        "price": "$1,037.54"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,219.47"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,358.95"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,869.87"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,983.87"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-T/etsy-8722709940.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-T/etsy-8770537055.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-T/etsy-8770537097.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-T/etsy-8770537167.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-T/etsy-8799386735.jpg"
     ]
   },
   {
@@ -687,30 +1147,53 @@
     "sku": "SOL-INI-U",
     "price": "From $285.62",
     "oldPrice": "$336.02",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter U diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter U set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-U/etsy-8745374057.jpg",
     "alt": "Diamond Initial Necklace, Letter U",
     "etsy": "https://www.etsy.com/listing/4564242550/certified-14k-gold-letter-u-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$285.62 - $305.14"
+        "label": "925 Silver, 16 in",
+        "price": "$285.62"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,036.29 - $1,174.59"
+        "label": "925 Silver, 18 in",
+        "price": "$305.14"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,336.74 - $1,486.00"
+        "label": "9K Gold, 16 in",
+        "price": "$1,036.29"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,867.31 - $1,939.82"
+        "label": "9K Gold, 18 in",
+        "price": "$1,174.59"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,336.74"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,486.00"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,867.31"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,939.82"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-U/etsy-8745374057.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-U/etsy-8697553572.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-U/etsy-8697553612.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-U/etsy-8697553656.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-U/etsy-8770806923.jpg"
     ]
   },
   {
@@ -721,30 +1204,53 @@
     "sku": "SOL-INI-V",
     "price": "From $297.21",
     "oldPrice": "$349.66",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter V diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter V set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-V/etsy-8753354749.jpg",
     "alt": "Diamond Initial Necklace, Letter V",
     "etsy": "https://www.etsy.com/listing/4564245476/certified-14k-gold-letter-v-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$297.21 - $315.14"
+        "label": "925 Silver, 16 in",
+        "price": "$297.21"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,052.87 - $1,191.17"
+        "label": "925 Silver, 18 in",
+        "price": "$315.14"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,355.77 - $1,565.25"
+        "label": "9K Gold, 16 in",
+        "price": "$1,052.87"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,846.18 - $1,964.40"
+        "label": "9K Gold, 18 in",
+        "price": "$1,191.17"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,355.77"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,565.25"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,846.18"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,964.40"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-V/etsy-8753354749.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-V/etsy-8705536844.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-V/etsy-8753354947.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-V/etsy-8753355033.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-V/etsy-8799372071.jpg"
     ]
   },
   {
@@ -755,30 +1261,53 @@
     "sku": "SOL-INI-W",
     "price": "From $281.03",
     "oldPrice": "$330.62",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter W diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter W set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-W/etsy-8705599490.jpg",
     "alt": "Diamond Initial Necklace, Letter W",
     "etsy": "https://www.etsy.com/listing/4564281295/certified-14k-gold-letter-w-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$281.03 - $301.37"
+        "label": "925 Silver, 16 in",
+        "price": "$281.03"
       },
       {
-        "label": "9K Gold",
-        "price": "$1,009.89 - $1,148.20"
+        "label": "925 Silver, 18 in",
+        "price": "$301.37"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,305.63 - $1,452.28"
+        "label": "9K Gold, 16 in",
+        "price": "$1,009.89"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,818.39 - $1,889.75"
+        "label": "9K Gold, 18 in",
+        "price": "$1,148.20"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,305.63"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,452.28"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,818.39"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,889.75"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-W/etsy-8705599490.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-W/etsy-8753417571.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-W/etsy-8705599838.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-W/etsy-8705599962.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-W/etsy-8753420011.jpg"
     ]
   },
   {
@@ -789,30 +1318,53 @@
     "sku": "SOL-INI-X",
     "price": "From $286.83",
     "oldPrice": "$337.45",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter X diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter X set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-X/etsy-8770680787.jpg",
     "alt": "Diamond Initial Necklace, Letter X",
     "etsy": "https://www.etsy.com/listing/4564306838/certified-14k-gold-letter-x-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$286.83 - $309.67"
+        "label": "925 Silver, 16 in",
+        "price": "$286.83"
       },
       {
-        "label": "9K Gold",
-        "price": "$997.47 - $1,135.76"
+        "label": "925 Silver, 18 in",
+        "price": "$309.67"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,372.81 - $1,563.06"
+        "label": "9K Gold, 16 in",
+        "price": "$997.47"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,867.74 - $1,936.67"
+        "label": "9K Gold, 18 in",
+        "price": "$1,135.76"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,372.81"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,563.06"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,867.74"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,936.67"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-X/etsy-8770680787.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-X/etsy-8722853356.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-X/etsy-8722853458.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-X/etsy-8722853550.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-X/etsy-8770683021.jpg"
     ]
   },
   {
@@ -823,30 +1375,53 @@
     "sku": "SOL-INI-Y",
     "price": "From $281.74",
     "oldPrice": "$352.17",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter Y diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter Y set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Y/etsy-8705617976.jpg",
     "alt": "Diamond Initial Necklace, Letter Y",
     "etsy": "https://www.etsy.com/listing/4564310094/certified-14k-gold-letter-y-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$281.74 - $301.62"
+        "label": "925 Silver, 16 in",
+        "price": "$281.74"
       },
       {
-        "label": "9K Gold",
-        "price": "$990.28 - $1,120.45"
+        "label": "925 Silver, 18 in",
+        "price": "$301.62"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,275.70 - $1,417.63"
+        "label": "9K Gold, 16 in",
+        "price": "$990.28"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,730.30 - $1,840.98"
+        "label": "9K Gold, 18 in",
+        "price": "$1,120.45"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,275.70"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,417.63"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,730.30"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,840.98"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Y/etsy-8705617976.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Y/etsy-8705618064.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Y/etsy-8753436027.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Y/etsy-8753436173.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Y/etsy-8753437723.jpg"
     ]
   },
   {
@@ -857,30 +1432,53 @@
     "sku": "SOL-INI-Z",
     "price": "From $283.53",
     "oldPrice": "$333.56",
-    "description": "A diamond initial pendant with a personalized letter charm, made to order in your choice of metal.",
+    "description": "A letter Z diamond initial necklace with a pavé pendant of lab grown diamonds. SGL certified and made to order in 925 silver or 9K, 14K or 18K gold, on a 16 or 18 inch chain. Dainty enough to wear every day and easy to layer, it is a personal gift for her.",
     "metal": "925 Silver, 9K, 14K or 18K gold",
-    "stone": "Diamond",
-    "details": "Available in 925 Silver, 9K, 14K and 18K gold\nChain length: 16 in (close fit) or 18 in (classic fit)\nPersonalized letter charm, made to order\nShips worldwide with tracking",
-    "image": "",
+    "stone": "Lab grown diamonds, micro-pavé, DEF color, eye-clean clarity (SGL certified)",
+    "details": "Pendant: letter Z set with lab grown diamonds in micro-pavé, approx. 10 mm x 6 mm (0.4 x 0.24 in), 1.5 mm deep. Size varies slightly with the letter\nStones: lab grown diamonds, DEF color, eye-clean clarity, SGL certified\nChain: 16 in (40 cm) close fit or 18 in (45 cm) classic fit, 0.8 mm, spring-ring clasp, jump rings soldered closed\nMetal: 925 silver, 9K, 14K or 18K gold (14K is the most popular)\nGold is yellow gold. White or rose gold on request: please message us before ordering\nComes with its own SGL certificate for your exact piece, in a gift box\nMade to order\nFree delivery worldwide",
+    "image": "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Z/etsy-9071251493.jpg",
     "alt": "Diamond Initial Necklace, Letter Z",
     "etsy": "https://www.etsy.com/listing/4564313394/certified-14k-gold-letter-z-pendant-iced",
     "variants": [
       {
-        "label": "925 Silver",
-        "price": "$283.53 - $303.69"
+        "label": "925 Silver, 16 in",
+        "price": "$283.53"
       },
       {
-        "label": "9K Gold",
-        "price": "$996.27 - $1,076.46"
+        "label": "925 Silver, 18 in",
+        "price": "$303.69"
       },
       {
-        "label": "14K Gold",
-        "price": "$1,251.05 - $1,338.38"
+        "label": "9K Gold, 16 in",
+        "price": "$996.27"
       },
       {
-        "label": "18K Gold",
-        "price": "$1,816.09 - $1,929.80"
+        "label": "9K Gold, 18 in",
+        "price": "$1,076.46"
+      },
+      {
+        "label": "14K Gold, 16 in",
+        "price": "$1,251.05"
+      },
+      {
+        "label": "14K Gold, 18 in",
+        "price": "$1,338.38"
+      },
+      {
+        "label": "18K Gold, 16 in",
+        "price": "$1,816.09"
+      },
+      {
+        "label": "18K Gold, 18 in",
+        "price": "$1,929.80"
       }
+    ],
+    "images": [
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Z/etsy-9071251493.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Z/etsy-8753409805.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Z/etsy-8705592178.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Z/etsy-8705592346.jpg",
+      "https://swxpigyeadtggjoocnfi.supabase.co/storage/v1/object/public/product-images/SOL-INI-Z/etsy-8705596500.jpg"
     ]
   },
   {
