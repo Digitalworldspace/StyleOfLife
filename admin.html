@@ -84,7 +84,50 @@
   .login{max-width:380px; margin:50px auto;}
   .hidden{display:none !important;}
   @media(max-width:640px){ .prow{grid-template-columns:56px 1fr;} .prow .acts{grid-column:1 / -1; justify-content:flex-start;} .thumb{width:56px;height:56px;} }
+
+  /* orders: bulk actions + shipping label design (13 Dec 2026) */
+  input[type=number]{width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:3px; font:inherit; font-size:0.93rem; background:#fff; color:var(--charcoal);}
+  .bulk{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding:10px 12px; border:1px solid var(--line); border-radius:6px; background:var(--ivory-2); margin:4px 0 14px; position:sticky; top:0; z-index:5;}
+  .bulk .check{margin:0;}
+  .bulk-acts{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+  .bulk-acts select{width:auto; padding:7px 10px; font-size:0.85rem;}
+  .bulk .btn:disabled{opacity:.45; cursor:default;}
+  .ord-pick{display:inline-flex; align-items:center; margin:0 8px 0 0; vertical-align:middle;}
+  .ord-pick input{width:20px; height:20px; accent-color:var(--gold); cursor:pointer;}
+  .ord.on{border-color:var(--gold); box-shadow:0 0 0 2px rgba(184,147,90,.25);}
+  .lbl-grid{display:grid; grid-template-columns:minmax(280px, 430px) 1fr; gap:22px; align-items:start;}
+  @media(max-width:860px){ .lbl-grid{grid-template-columns:1fr;} }
+  .lc-sec{border-top:1px solid var(--line); padding-top:8px; margin-top:12px;}
+  .lc-sec:first-child{border-top:0; margin-top:0; padding-top:0;}
+  .lc-sec h3{font-size:0.95rem; margin:4px 0 2px;}
+  .lc-b{border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin:8px 0; background:#fff;}
+  .lc-bh{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+  .lc-mv{white-space:nowrap;}
+  .lc-mv button{border:1px solid var(--line); background:#fff; border-radius:3px; width:32px; height:32px; margin-left:4px; cursor:pointer; font-size:0.95rem;}
+  .lc-mv button:disabled{opacity:.35; cursor:default;}
+  .lc-b.off .lc-bb{display:none;}
+  .chks{display:flex; flex-wrap:wrap; gap:0 16px;}
+  .chks .check{margin:8px 0 0;}
+  .lbl-pvwrap{position:sticky; top:12px;}
+  #lbl-pv{background:#efece5; border:1px solid var(--line); border-radius:6px; padding:10px; overflow:hidden;}
+  .lb-scale{transform-origin:0 0;}
+  .lb-l{background:#fff; color:#000; overflow:hidden; display:flex; flex-direction:column; gap:1.6mm; line-height:1.25; overflow-wrap:anywhere;}
+  .lb-b{min-width:0;}
+  .lb-t{font-size:.72em; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:.6mm;}
+  .lb-sub{font-size:.6em; font-weight:400; letter-spacing:.04em;}
+  .lb-hr{border-top:0.3mm solid #000; flex:none;}
+  .lb-l svg{display:block; width:100%;}
+  #print-area{display:none;}
+  @media print{
+    html, body{background:#fff !important; margin:0 !important; padding:0 !important;}
+    body > *:not(#print-area){display:none !important;}
+    #print-area{display:block !important;}
+    .lb-page{overflow:hidden; page-break-after:always; break-after:page;}
+    .lb-page:last-child{page-break-after:auto; break-after:auto;}
+    *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
 </style>
+<style id="print-page"></style>
 </head>
 <body>
 <header class="top"><div class="in">
@@ -211,6 +254,7 @@
           <input type="text" id="o-search" placeholder="Search name, email, product, SKU">
           <button class="btn btn-sm" id="o-add">+ Add Etsy / offline order</button>
           <button class="btn btn-line btn-sm" id="o-refresh">Refresh</button>
+          <button class="btn btn-line btn-sm" id="o-lbl">Label design</button>
         </div>
         <div id="oform" class="card" hidden style="margin:10px 0">
           <div class="row">
@@ -227,6 +271,32 @@
           </div>
           <label>Note</label><input type="text" id="of-note">
           <p><button class="btn btn-sm" id="of-save">Save order</button></p>
+        </div>
+        <div id="lbl" class="card" hidden style="margin:10px 0">
+          <div class="lc-bh"><h2 style="margin:0">Shipping label design</h2><button type="button" class="btn btn-line btn-sm" id="lbl-close">Close</button></div>
+          <div class="hint">Change anything on the label: size, paper, font, borders, and every part with its text, size and order. Press Save and the same design is used on all your devices. To print, tick orders and press <b>Print labels</b>, or press <b>Print label</b> on one order.</div>
+          <div class="lbl-grid">
+            <div id="lbl-ctl"></div>
+            <div class="lbl-pvwrap">
+              <div class="pmeta" id="lbl-who" style="margin-bottom:6px"></div>
+              <div id="lbl-pv"></div>
+              <div class="notice warn" id="lbl-warn" hidden style="margin:10px 0 0">Some text does not fit on the label. Make the text smaller, switch a part off, or choose a bigger label.</div>
+              <div class="btns"><button type="button" class="btn btn-dark" id="lbl-save">Save design</button><button type="button" class="btn btn-line" id="lbl-test">Print a test label</button><button type="button" class="btn btn-line" id="lbl-reset">Standard design</button></div>
+              <div class="pmeta" id="lbl-state" style="margin-top:8px"></div>
+            </div>
+          </div>
+        </div>
+        <div id="o-bulk" class="bulk" hidden>
+          <label class="check"><input type="checkbox" id="o-all"> Select all shown</label>
+          <span class="pmeta" id="o-bcount">0 selected</span>
+          <span class="bulk-acts">
+            <select id="o-bst" aria-label="New status for the selected orders"><option value="">Change status to...</option><option value="new">New</option><option value="confirmed">Confirmed</option><option value="paid">Paid</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select>
+            <button type="button" class="btn btn-sm" id="o-bapply" disabled>Apply</button>
+            <button type="button" class="btn btn-dark btn-sm" id="o-bprint" disabled>Print labels</button>
+            <button type="button" class="btn btn-line btn-sm" id="o-bcsv" disabled>Export CSV</button>
+            <button type="button" class="btn btn-line btn-sm" id="o-bcopy" disabled>Copy addresses</button>
+            <button type="button" class="btn btn-line btn-sm" id="o-bclear" disabled>Clear</button>
+          </span>
         </div>
         <div id="olist"></div>
       </div>
@@ -288,6 +358,7 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<div id="print-area" aria-hidden="true"></div>
 
 <script src="js/config.js?v=mxlbvuy3"></script>
 <script>
@@ -723,9 +794,11 @@
       var hay = g.rows.map(function(o){ return [o.customer_name, o.email, o.whatsapp, o.country, o.product_name, o.sku, o.note].join(' '); }).join(' ').toLowerCase();
       return q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
     });
+    shownKeys = groups.map(function(g){ return g.key; });
+    Object.keys(picked).forEach(function(k){ if(shownKeys.indexOf(k) === -1) delete picked[k]; });
     var n = orderGroups().filter(function(g){ return (g.first.status || 'new') === 'new'; }).length;
     $('tab-orders').textContent = 'Orders' + (n ? ' (' + n + ' new)' : '');
-    if(!groups.length){ $('olist').innerHTML = '<p class="pmeta">No orders to show.</p>'; return; }
+    if(!groups.length){ $('olist').innerHTML = '<p class="pmeta">No orders to show.</p>'; updBulk(); return; }
     $('olist').innerHTML = groups.map(function(g){
       var o = g.first, st = o.status || 'new';
       var wa = String(o.whatsapp || '').replace(/[^0-9]/g, '');
@@ -735,8 +808,8 @@
           '<span class="pmeta">Option: ' + esc(r.metal || '-') + ' \u00b7 Size: ' + esc(r.size || '-') + ' \u00b7 Quantity: ' + (qm ? qm[1] : '1') + '</span></li>';
       }).join('');
       var note = (o.note || '').replace(/^Cart C[A-Z0-9]+( \(\d+ items\))?\.?\s*/, '').replace(/^Quantity: \d+\.?\s*/, '');
-      return '<div class="ord" data-key="' + esc(g.key) + '">' +
-        '<div class="ord-head"><div><span class="ord-name">' + esc(o.customer_name) + '</span> <span class="st st-' + esc(st) + '">' + esc(ST[st] || st) + '</span></div>' +
+      return '<div class="ord' + (picked[g.key] ? ' on' : '') + '" data-key="' + esc(g.key) + '">' +
+        '<div class="ord-head"><div><label class="ord-pick"><input type="checkbox" data-a="pick" aria-label="Select this order"' + (picked[g.key] ? ' checked' : '') + '></label><span class="ord-name">' + esc(o.customer_name) + '</span> <span class="st st-' + esc(st) + '">' + esc(ST[st] || st) + '</span></div>' +
         '<div class="ord-ref">' + esc(fmtDate(o.created_at)) + (g.cart ? ' \u00b7 Bag ' + esc(g.key) + ' \u00b7 ' + g.rows.length + ' item' + (g.rows.length > 1 ? 's' : '') : '') + '</div></div>' +
         '<ul class="ord-items">' + items + '</ul>' +
         '<div class="ord-lab"><b>Email</b><span><a href="mailto:' + esc(o.email) + '">' + esc(o.email) + '</a></span>' +
@@ -747,8 +820,10 @@
         '<div class="ord-act"><label style="margin:0">Status</label><select data-a="status">' +
         Object.keys(ST).map(function(k){ return '<option value="' + k + '"' + (k === st ? ' selected' : '') + '>' + ST[k] + '</option>'; }).join('') + '</select>' +
         (wa ? '<a class="btn btn-green btn-sm" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(st === 'new' ? 'Hi ' + o.customer_name + ', thank you for your order request at Style Of Life. ' : 'Hi ' + o.customer_name + ', your payment is received and your order is confirmed. We will now make it for you and share the tracking details once it ships. Thank you! - Style Of Life') + '">' + (st === 'new' ? 'Message on WhatsApp' : 'Send confirmation (WhatsApp)') + '</a>' : '') + (/@/.test(o.email || '') && !/@offline$/.test(o.email) && st !== 'new' ? ' <a class="btn btn-line btn-sm" href="mailto:' + esc(o.email) + '?subject=' + encodeURIComponent('Your Style Of Life order is confirmed') + '&body=' + encodeURIComponent('Hi ' + o.customer_name + ',\n\nYour payment is received and your order is confirmed. We will now make it for you and share the tracking details once it ships.\n\nThank you!\nStyle Of Life') + '">Send confirmation (Email)</a>' : '') +
+        ' <button type="button" class="btn btn-line btn-sm" data-a="label">Print label</button>' +
         '</div></div>';
     }).join('');
+    updBulk();
   }
   $('olist').addEventListener('change', function(e){
     if(e.target.dataset.a !== 'status') return;
@@ -786,6 +861,339 @@
   $('o-filter').addEventListener('change', renderOrders);
   $('o-search').addEventListener('input', renderOrders);
   $('o-refresh').addEventListener('click', loadOrders);
+
+  // =====================================================
+  //  ORDERS: bulk actions + shipping labels (owner, 13 Dec 2026)
+  //  Tick orders, then change their status together, print their labels, export them or copy the addresses.
+  //  The label design is saved in site_settings (key label_template), so it is the same on every device.
+  // =====================================================
+  var picked = {}, shownKeys = [];
+  function pickedGroups(){ return orderGroups().filter(function(g){ return picked[g.key]; }); }
+  function qtyOf(r){ var m = /Quantity: (\d+)/.exec(r.note || ''); return m ? parseInt(m[1], 10) : 1; }
+  function cleanNote(n){ return String(n || '').replace(/^Cart C[A-Z0-9]+( \(\d+ items\))?\.?\s*/, '').replace(/^Quantity: \d+\.?\s*/, ''); }
+  function orderRef(g){ var o = g.first; return g.cart ? g.key : (o.external_id ? String(o.external_id) : String(o.id || '').slice(0, 8).toUpperCase()); }
+  function plural(n, w){ return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function updBulk(){
+    var n = Object.keys(picked).length;
+    $('o-bcount').textContent = n + ' selected';
+    ['o-bapply', 'o-bprint', 'o-bcsv', 'o-bcopy', 'o-bclear'].forEach(function(id){ $(id).disabled = !n; });
+    $('o-all').checked = !!shownKeys.length && shownKeys.every(function(k){ return picked[k]; });
+    $('o-bulk').hidden = !shownKeys.length;
+    if(lblOpen()) lblPreview();
+  }
+  $('olist').addEventListener('change', function(e){
+    if(e.target.dataset.a !== 'pick') return;
+    var card = e.target.closest('.ord'), k = card.dataset.key;
+    if(e.target.checked) picked[k] = true; else delete picked[k];
+    card.classList.toggle('on', e.target.checked);
+    updBulk();
+  });
+  $('olist').addEventListener('click', function(e){
+    var b = e.target.closest('[data-a="label"]'); if(!b) return;
+    var k = b.closest('.ord').dataset.key, g = orderGroups().filter(function(x){ return x.key === k; })[0];
+    if(g) printLabels([g]);
+  });
+  $('o-all').addEventListener('change', function(){
+    if(this.checked) shownKeys.forEach(function(k){ picked[k] = true; }); else picked = {};
+    renderOrders();
+  });
+  $('o-bclear').addEventListener('click', function(){ picked = {}; renderOrders(); });
+  $('o-bapply').addEventListener('click', function(){
+    var val = $('o-bst').value, gs = pickedGroups();
+    if(!gs.length) return;
+    if(!val){ toast('Choose the new status first', true); $('o-bst').focus(); return; }
+    if(!confirm('Change ' + plural(gs.length, 'order') + ' to "' + ST[val] + '"?')) return;
+    var rows = []; gs.forEach(function(g){ rows = rows.concat(g.rows); });
+    var btn = $('o-bapply'); btn.disabled = true;
+    Promise.all(rows.map(function(r){ return arpc('admin_set_order_status', { p_id: r.id, p_status: val }); }))
+      .then(function(){ toast(plural(gs.length, 'order') + ' now ' + ST[val]); $('o-bst').value = ''; loadOrders(); })
+      .catch(function(err){ fail(err); loadOrders(); });
+  });
+  $('o-bprint').addEventListener('click', function(){ printLabels(pickedGroups()); });
+  $('o-bcsv').addEventListener('click', function(){ exportCsv(pickedGroups()); });
+  $('o-bcopy').addEventListener('click', function(){ copyAddresses(pickedGroups()); });
+
+  function csvCell(v){ v = v == null ? '' : String(v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function exportCsv(gs){
+    if(!gs.length) return;
+    var lines = [['Order', 'Date', 'Status', 'Source', 'Etsy order', 'Customer', 'Email', 'WhatsApp', 'Country', 'Address', 'Product', 'SKU', 'Option', 'Size', 'Quantity', 'Amount', 'Note'].join(',')];
+    gs.forEach(function(g){
+      var ref = orderRef(g);
+      g.rows.forEach(function(r){
+        lines.push([ref, fmtDate(r.created_at), ST[r.status || 'new'] || r.status, SRC[r.source || 'website'] || r.source, r.external_id, r.customer_name, r.email, r.whatsapp, r.country, r.address,
+          r.product_name, r.sku, r.metal, r.size, qtyOf(r), r.amount, cleanNote(r.note)].map(csvCell).join(','));
+      });
+    });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'style-of-life-orders-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast(plural(gs.length, 'order') + ' exported');
+  }
+  function addrBlock(g){ var o = g.first; return [o.customer_name, o.address, o.country, o.whatsapp].filter(function(x){ return x && String(x).trim(); }).join('\n'); }
+  function fallbackCopy(t){ var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); }
+  function copyAddresses(gs){
+    if(!gs.length) return;
+    var txt = gs.map(addrBlock).join('\n\n'), done = function(){ toast((gs.length === 1 ? '1 address' : gs.length + ' addresses') + ' copied'); };
+    if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done).catch(function(){ fallbackCopy(txt); done(); });
+    else { fallbackCopy(txt); done(); }
+  }
+
+  // ---------- label design ----------
+  var LBL_KEY = 'label_template', LBL_LS = 'sol_label_tpl';
+  var LBL_SIZES = { '100x150': '4 x 6 in (100 x 150 mm), label printer', '100x100': '4 x 4 in (100 x 100 mm)', '76x51': '3 x 2 in (76 x 51 mm)', '105x148': 'A6 (105 x 148 mm)', '148x210': 'A5 (148 x 210 mm)', '210x297': 'Full A4 page (210 x 297 mm)', 'custom': 'Custom size' };
+  var LBL_NAMES = { brand: 'Brand name / logo', to: 'Ship to (customer)', from: 'From (your address)', order: 'Order details', items: 'What is inside', barcode: 'Barcode of the order number', text: 'Your own text' };
+  var FONTS = { sans: 'Arial, Helvetica, sans-serif', serif: "Georgia, 'Times New Roman', serif", mono: "'Courier New', Courier, monospace" };
+  function lblDefault(){
+    return { size: '100x150', w: 100, h: 150, landscape: false, sheet: 'label', gap: 4, cut: true, font: 'sans', base: 10, pad: 5, border: 1, radius: 0, dividers: true,
+      blocks: [
+        { type: 'brand', on: true, size: 16, bold: true, align: 'center', text: 'Style Of Life', sub: 'Fine jewelry, made to order', logo: '', logoH: 12 },
+        { type: 'to', on: true, size: 12, bold: false, align: 'left', title: 'Ship to', nameSize: 15, name: true, address: true, country: true, phone: true, email: false },
+        { type: 'from', on: true, size: 8, bold: false, align: 'left', title: 'From', text: 'Style Of Life\nShrushti House, Amroli\nSurat, Gujarat, India - 394107\n+91 63529 25472' },
+        { type: 'order', on: true, size: 8, bold: false, align: 'left', title: 'Order', ref: true, date: true, source: false, amount: false },
+        { type: 'items', on: true, size: 8, bold: false, align: 'left', title: 'Contents', qty: true, sku: true, option: true, isize: true },
+        { type: 'barcode', on: false, size: 8, bold: false, align: 'center', bh: 12, btext: true },
+        { type: 'text', on: true, size: 10, bold: true, align: 'center', text: 'Fragile: jewelry inside, please handle with care' }
+      ] };
+  }
+  function lblMerge(saved){
+    var d = lblDefault(); if(!saved || typeof saved !== 'object') return d;
+    Object.keys(d).forEach(function(k){ if(k !== 'blocks' && saved[k] != null) d[k] = saved[k]; });
+    if(Array.isArray(saved.blocks) && saved.blocks.length){
+      var defs = {}; lblDefault().blocks.forEach(function(b){ defs[b.type] = b; });
+      d.blocks = saved.blocks.filter(function(b){ return b && defs[b.type]; }).map(function(b){ var x = JSON.parse(JSON.stringify(defs[b.type])); Object.keys(b).forEach(function(k){ x[k] = b[k]; }); return x; });
+      Object.keys(defs).forEach(function(t){ if(t !== 'text' && !d.blocks.some(function(b){ return b.type === t; })){ var x = JSON.parse(JSON.stringify(defs[t])); x.on = false; d.blocks.push(x); } });
+    }
+    return d;
+  }
+  var tpl = lblDefault();
+  try{ tpl = lblMerge(JSON.parse(localStorage.getItem(LBL_LS) || 'null')); }catch(e){}
+  fetch(BASE + '/rest/v1/site_settings?select=value&key=eq.' + LBL_KEY, { headers: hdr() }).then(parse).then(function(rows){
+    if(rows && rows[0] && rows[0].value && !lblChanged){ tpl = lblMerge(rows[0].value); try{ localStorage.setItem(LBL_LS, JSON.stringify(tpl)); }catch(e){} if(lblOpen()){ lblControls(); lblPreview(); } }
+  }).catch(function(){});
+  var lblChanged = false;
+  function lblOpen(){ return !$('lbl').hidden; }
+  function lblDims(t){ var w = Math.max(20, +t.w || 100), h = Math.max(20, +t.h || 150); return t.landscape ? { w: h, h: w } : { w: w, h: h }; }
+  function fmtDay(s){ try{ return new Date(s).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); }catch(e){ return ''; } }
+  function nl(s){ return esc(s).replace(/\r?\n/g, '<br>'); }
+  function gInfo(g){
+    var o = g.first, amt = 0, has = false, count = 0;
+    g.rows.forEach(function(r){ if(r.amount != null && r.amount !== '' && !isNaN(+r.amount)){ amt += +r.amount; has = true; } count += qtyOf(r); });
+    return { ref: orderRef(g), date: fmtDay(o.created_at), name: o.customer_name || '', address: o.address || '', country: o.country || '', phone: o.whatsapp || '',
+      email: /@offline$/i.test(o.email || '') ? '' : (o.email || ''), source: (SRC[o.source || 'website'] || o.source || '') + (o.external_id ? ' #' + o.external_id : ''),
+      amount: has ? '$' + amt.toFixed(2) : '', count: count,
+      items: g.rows.map(function(r){ return { name: r.product_name || '', sku: r.sku || '', opt: r.metal || '', size: r.size || '', qty: qtyOf(r) }; }) };
+  }
+  function fill(s, d){ return String(s || '').replace(/\{(name|order|date|country|count|amount|phone)\}/g, function(m, k){ return k === 'order' ? d.ref : String(d[k] == null ? '' : d[k]); }); }
+  // Code 128 (set B) barcode as SVG; bar and space widths for values 0-105 and the stop symbol
+  var C128 = '212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112'.split(' ');
+  function c128(text, hmm){
+    text = String(text || '').replace(/[^\x20-\x7e]/g, '?'); if(!text) return '';
+    var v = [104], sum = 104, x = 10, r = '';
+    for(var i = 0; i < text.length; i++){ var c = text.charCodeAt(i) - 32; v.push(c); sum += c * (i + 1); }
+    v.push(sum % 103); v.push(106);
+    v.forEach(function(k){ var w = C128[k]; for(var j = 0; j < w.length; j++){ var n = +w[j]; if(j % 2 === 0) r += '<rect x="' + x + '" y="0" width="' + n + '" height="1"/>'; x += n; } });
+    return '<svg viewBox="0 0 ' + (x + 10) + ' 1" preserveAspectRatio="none" shape-rendering="crispEdges" style="height:' + hmm + 'mm" role="img" aria-label="Barcode ' + esc(text) + '"><g fill="#000">' + r + '</g></svg>';
+  }
+  function bTitle(b){ return b.title ? '<div class="lb-t">' + esc(b.title) + '</div>' : ''; }
+  function blockHtml(b, d){
+    var x = '', L = [];
+    if(b.type === 'brand'){
+      var m = b.align === 'left' ? '0 auto 0 0' : b.align === 'right' ? '0 0 0 auto' : '0 auto';
+      x = (b.logo ? '<img src="' + esc(b.logo) + '" alt="" style="display:block;height:' + (+b.logoH || 12) + 'mm;max-width:100%;object-fit:contain;margin:' + m + '">' : '') +
+        (b.text ? '<div>' + nl(b.text) + '</div>' : '') + (b.sub ? '<div class="lb-sub">' + nl(b.sub) + '</div>' : '');
+    } else if(b.type === 'to'){
+      if(b.name && d.name) L.push('<div style="font-size:' + (+b.nameSize || +b.size || 12) + 'pt;font-weight:700">' + esc(d.name) + '</div>');
+      if(b.address && d.address) L.push('<div>' + nl(d.address) + '</div>');
+      if(b.country && d.country) L.push('<div style="font-weight:700">' + esc(String(d.country).toUpperCase()) + '</div>');
+      if(b.phone && d.phone) L.push('<div>Phone: ' + esc(d.phone) + '</div>');
+      if(b.email && d.email) L.push('<div>' + esc(d.email) + '</div>');
+      x = L.length ? bTitle(b) + L.join('') : '';
+    } else if(b.type === 'from'){
+      x = b.text ? bTitle(b) + '<div>' + nl(b.text) + '</div>' : '';
+    } else if(b.type === 'order'){
+      if(b.ref) L.push('Order <b>' + esc(d.ref) + '</b>');
+      if(b.date && d.date) L.push(esc(d.date));
+      if(b.source && d.source) L.push(esc(d.source));
+      if(b.amount && d.amount) L.push('Value ' + esc(d.amount));
+      x = L.length ? bTitle(b) + '<div>' + L.join(' &middot; ') + '</div>' : '';
+    } else if(b.type === 'items'){
+      x = d.items.length ? bTitle(b) + d.items.map(function(it){
+        return '<div>' + (b.qty ? it.qty + ' x ' : '') + esc(it.name) + (b.sku && it.sku ? ' (' + esc(it.sku) + ')' : '') + (b.option && it.opt ? ' &middot; ' + esc(it.opt) : '') + (b.isize && it.size ? ' &middot; Size ' + esc(it.size) : '') + '</div>';
+      }).join('') : '';
+    } else if(b.type === 'barcode'){
+      x = c128(d.ref, +b.bh || 12) + (b.btext ? '<div style="letter-spacing:.12em">' + esc(d.ref) + '</div>' : '');
+    } else if(b.type === 'text'){
+      x = b.text ? '<div>' + nl(fill(b.text, d)) + '</div>' : '';
+    }
+    return x ? '<div class="lb-b" style="font-size:' + (+b.size || 9) + 'pt;text-align:' + (b.align || 'left') + ';font-weight:' + (b.bold ? 700 : 400) + '">' + x + '</div>' : '';
+  }
+  function oneLabel(d, t, cut){
+    var z = lblDims(t), bd = +t.border || 0;
+    var parts = t.blocks.filter(function(b){ return b.on; }).map(function(b){ return blockHtml(b, d); }).filter(Boolean);
+    var st = 'width:' + z.w + 'mm;height:' + z.h + 'mm;padding:' + (+t.pad || 0) + 'mm;font-family:' + (FONTS[t.font] || FONTS.sans) + ';font-size:' + (+t.base || 10) + 'pt;' +
+      (bd > 0 ? 'border:' + bd + 'px solid #000;' : '') + (+t.radius > 0 ? 'border-radius:' + (+t.radius) + 'mm;' : '') + (cut && bd <= 0 ? 'outline:0.2mm dashed #888;' : '');
+    return '<div class="lb-l" style="' + st + '">' + parts.join(t.dividers ? '<div class="lb-hr"></div>' : '') + '</div>';
+  }
+  function sampleGroup(){
+    var o = { id: '00000000-sample', created_at: new Date().toISOString(), customer_name: 'Jane Smith', email: 'jane@example.com', whatsapp: '+1 512 555 0100', country: 'United States',
+      address: '123 Main Street, Apt 4\nAustin, TX 78701', product_name: 'Moissanite Princess Cut Tennis Bracelet', sku: 'BRC18', metal: 'Moissanite, 14K Gold', size: '7 in', note: 'Quantity: 1', status: 'paid', source: 'website', external_id: null, amount: null };
+    return { key: 'SAMPLE', cart: false, rows: [o], first: o };
+  }
+  function previewGroup(){
+    var p = pickedGroups()[0]; if(p) return p;
+    var g = orderGroups().filter(function(x){ return shownKeys.indexOf(x.key) !== -1; })[0];
+    return g || sampleGroup();
+  }
+  function lblPreview(){
+    var g = previewGroup(), d = gInfo(g), box = $('lbl-pv');
+    box.innerHTML = '<div class="lb-scale">' + oneLabel(d, tpl, false) + '</div>';
+    var sc = box.querySelector('.lb-scale'), l = sc.firstChild, w = l.offsetWidth, h = l.offsetHeight, avail = Math.max(120, box.clientWidth - 20), k = Math.min(1, avail / w);
+    sc.style.transform = 'scale(' + k + ')'; sc.style.width = w + 'px'; box.style.height = Math.ceil(h * k + 22) + 'px';
+    var over = l.scrollHeight > l.clientHeight + 2;
+    $('lbl-warn').hidden = !over;
+    if($('lbl-a4')){ var fit = a4Fit(tpl); $('lbl-a4').textContent = fit.n ? fit.n + ' label' + (fit.n > 1 ? 's' : '') + ' on each A4 sheet' + (fit.pw > fit.ph ? ' (sheet used sideways)' : '') : 'This label is bigger than an A4 sheet. Choose a smaller size or the label printer.'; }
+    $('lbl-who').textContent = g.key === 'SAMPLE' ? 'Preview with a sample order' : 'Preview with order ' + d.ref + (d.name ? ' (' + d.name + ')' : '');
+  }
+  function lblControls(){
+    var t = tpl, dis = t.size !== 'custom' ? ' disabled' : '';
+    function opt(v, cur, txt){ return '<option value="' + v + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + txt + '</option>'; }
+    var h = '<div class="lc-sec"><h3>Size and paper</h3><label>Label size</label><select data-k="size">' + Object.keys(LBL_SIZES).map(function(k){ return opt(k, t.size, LBL_SIZES[k]); }).join('') + '</select>' +
+      '<div class="row"><div><label>Width (mm)</label><input type="number" data-k="w" min="20" max="300" value="' + esc(t.w) + '"' + dis + '></div><div><label>Height (mm)</label><input type="number" data-k="h" min="20" max="400" value="' + esc(t.h) + '"' + dis + '></div></div>' +
+      '<label class="check"><input type="checkbox" data-k="landscape"' + (t.landscape ? ' checked' : '') + '> Landscape (turn the label sideways)</label>' +
+      '<label>Print on</label><select data-k="sheet">' + opt('label', t.sheet, 'Label printer: one label per page') + opt('a4', t.sheet, 'A4 paper: as many labels as fit on each sheet') + '</select>' +
+      (t.sheet === 'a4' ? '<div class="pmeta" id="lbl-a4" style="margin-top:6px"></div><div class="row"><div><label>Space between labels (mm)</label><input type="number" data-k="gap" min="0" max="30" value="' + esc(t.gap) + '"></div></div><label class="check"><input type="checkbox" data-k="cut"' + (t.cut ? ' checked' : '') + '> Dashed cutting lines (when there is no border)</label>' : '') + '</div>';
+    h += '<div class="lc-sec"><h3>Look</h3><div class="row"><div><label>Font</label><select data-k="font">' + opt('sans', t.font, 'Clean (Arial)') + opt('serif', t.font, 'Classic (Georgia)') + opt('mono', t.font, 'Typewriter (Courier)') + '</select></div>' +
+      '<div><label>Normal text size (pt)</label><input type="number" data-k="base" min="5" max="30" step="0.5" value="' + esc(t.base) + '"></div></div>' +
+      '<div class="row"><div><label>Inner margin (mm)</label><input type="number" data-k="pad" min="0" max="20" step="0.5" value="' + esc(t.pad) + '"></div><div><label>Border (0 = none)</label><input type="number" data-k="border" min="0" max="6" value="' + esc(t.border) + '"></div><div><label>Round corners (mm)</label><input type="number" data-k="radius" min="0" max="15" value="' + esc(t.radius) + '"></div></div>' +
+      '<label class="check"><input type="checkbox" data-k="dividers"' + (t.dividers ? ' checked' : '') + '> Lines between the parts</label></div>';
+    h += '<div class="lc-sec"><h3>What is on the label</h3><div class="hint">Switch each part on or off, move it up or down, and change its text and size.</div>' + t.blocks.map(blockCtl).join('') +
+      '<button type="button" class="btn btn-line btn-sm" data-act="addtext">+ Add your own text</button></div>';
+    $('lbl-ctl').innerHTML = h;
+  }
+  function blockCtl(b, i){
+    var p = ' data-b="' + i + '"';
+    function txt(f, lab, area){ return '<label>' + lab + '</label>' + (area ? '<textarea rows="3"' + p + ' data-f="' + f + '">' + esc(b[f] || '') + '</textarea>' : '<input type="text"' + p + ' data-f="' + f + '" value="' + esc(b[f] || '') + '">'); }
+    function chk(f, lab){ return '<label class="check"><input type="checkbox"' + p + ' data-f="' + f + '"' + (b[f] ? ' checked' : '') + '> ' + lab + '</label>'; }
+    function num(f, lab, mn, mx){ return '<label>' + lab + '</label><input type="number" min="' + mn + '" max="' + mx + '" step="0.5"' + p + ' data-f="' + f + '" value="' + esc(b[f] == null ? '' : b[f]) + '">'; }
+    var head = '<div class="lc-bh"><label class="check" style="margin:0"><input type="checkbox"' + p + ' data-f="on"' + (b.on ? ' checked' : '') + '> <b>' + esc(LBL_NAMES[b.type] || b.type) + '</b></label>' +
+      '<span class="lc-mv"><button type="button"' + p + ' data-act="up" aria-label="Move up"' + (i ? '' : ' disabled') + '>&uarr;</button><button type="button"' + p + ' data-act="down" aria-label="Move down"' + (i < tpl.blocks.length - 1 ? '' : ' disabled') + '>&darr;</button>' +
+      (b.type === 'text' ? '<button type="button"' + p + ' data-act="del" aria-label="Remove this text">&times;</button>' : '') + '</span></div>';
+    var common = '<div class="row"><div>' + num('size', 'Text size (pt)', 5, 40) + '</div><div><label>Align</label><select' + p + ' data-f="align">' +
+      ['left', 'center', 'right'].map(function(a){ return '<option value="' + a + '"' + (b.align === a ? ' selected' : '') + '>' + a.charAt(0).toUpperCase() + a.slice(1) + '</option>'; }).join('') + '</select></div></div>' + chk('bold', 'Bold');
+    var extra = '';
+    if(b.type === 'brand') extra = txt('text', 'Brand name') + txt('sub', 'Line under the name') + txt('logo', 'Logo picture link (optional)') +
+      '<div class="btns" style="margin-top:8px"><label class="btn btn-line btn-sm" style="margin:0;cursor:pointer">Upload logo<input type="file" accept="image/*" hidden data-up="logo"' + p + '></label>' + (b.logo ? '<button type="button" class="btn btn-line btn-sm"' + p + ' data-act="nologo">Remove logo</button>' : '') + '</div>' +
+      num('logoH', 'Logo height (mm)', 4, 60);
+    else if(b.type === 'to') extra = txt('title', 'Heading') + num('nameSize', 'Customer name size (pt)', 6, 40) + '<div class="chks">' + chk('name', 'Name') + chk('address', 'Address') + chk('country', 'Country') + chk('phone', 'Phone') + chk('email', 'Email') + '</div>';
+    else if(b.type === 'from') extra = txt('title', 'Heading') + txt('text', 'Your address, as it should print', true);
+    else if(b.type === 'order') extra = txt('title', 'Heading') + '<div class="chks">' + chk('ref', 'Order number') + chk('date', 'Date') + chk('source', 'Website / Etsy') + chk('amount', 'Order value') + '</div>';
+    else if(b.type === 'items') extra = txt('title', 'Heading') + '<div class="chks">' + chk('qty', 'Quantity') + chk('sku', 'SKU') + chk('option', 'Stone and metal') + chk('isize', 'Size') + '</div>';
+    else if(b.type === 'barcode') extra = num('bh', 'Barcode height (mm)', 6, 40) + chk('btext', 'Order number under the barcode');
+    else if(b.type === 'text') extra = txt('text', 'Text. These words fill in by themselves: {name} {order} {date} {country} {count} {amount} {phone}', true);
+    return '<div class="lc-b' + (b.on ? '' : ' off') + '">' + head + '<div class="lc-bb">' + (b.type === 'barcode' ? extra : common + extra) + '</div></div>';
+  }
+  function lblDirty(){ lblChanged = true; $('lbl-state').textContent = 'Changes not saved yet'; }
+  function lblInput(e){
+    var el = e.target, k = el.getAttribute('data-k'), f = el.getAttribute('data-f'), bi = el.getAttribute('data-b');
+    if(!k && !f) return;
+    var val = el.type === 'checkbox' ? el.checked : el.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value;
+    if(k){
+      if(tpl[k] === val) return;
+      tpl[k] = val;
+      if(k === 'size' && val !== 'custom'){ var m = /^(\d+)x(\d+)$/.exec(val); if(m){ tpl.w = +m[1]; tpl.h = +m[2]; } }
+      if(k === 'size' || k === 'sheet') lblControls();
+    } else {
+      var b = tpl.blocks[+bi]; if(!b || b[f] === val) return;
+      b[f] = val;
+      if(f === 'on') el.closest('.lc-b').classList.toggle('off', !val);
+    }
+    lblDirty(); lblPreview();
+  }
+  $('lbl-ctl').addEventListener('input', lblInput);
+  $('lbl-ctl').addEventListener('change', lblInput);
+  $('lbl-ctl').addEventListener('click', function(e){
+    var b = e.target.closest('[data-act]'); if(!b) return;
+    var act = b.getAttribute('data-act'), i = +b.getAttribute('data-b'), L = tpl.blocks, s;
+    if(act === 'up' && i > 0){ s = L[i - 1]; L[i - 1] = L[i]; L[i] = s; }
+    else if(act === 'down' && i < L.length - 1){ s = L[i + 1]; L[i + 1] = L[i]; L[i] = s; }
+    else if(act === 'del'){ L.splice(i, 1); }
+    else if(act === 'addtext'){ L.push({ type: 'text', on: true, size: 9, bold: false, align: 'center', text: '' }); }
+    else if(act === 'nologo' && L[i]){ L[i].logo = ''; }
+    else return;
+    lblControls(); lblDirty(); lblPreview();
+  });
+  function logoBlob(file){
+    return new Promise(function(res, rej){
+      var fr = new FileReader(); fr.onerror = function(){ rej(new Error('Could not read that image')); };
+      fr.onload = function(){
+        var img = new Image(); img.onerror = function(){ rej(new Error('That file is not a usable image')); };
+        img.onload = function(){
+          var max = 900, w = img.width, h = img.height; if(w > max){ h = Math.round(h * max / w); w = max; }
+          var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d');
+          x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+          c.toBlob(function(bl){ bl ? res(bl) : rej(new Error('Could not process the image')); }, 'image/jpeg', 0.9);
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  $('lbl-ctl').addEventListener('change', function(e){
+    var el = e.target; if(!el.hasAttribute('data-up') || !el.files || !el.files[0]) return;
+    var b = tpl.blocks[+el.getAttribute('data-b')]; if(!b) return;
+    toast('Uploading the logo...');
+    logoBlob(el.files[0]).then(function(blob){ return uploadPhoto(blob, 'label', 'label-logo'); })
+      .then(function(url){ b.logo = url; lblControls(); lblDirty(); lblPreview(); toast('Logo added. Press Save design to keep it.'); }).catch(fail);
+  });
+  $('o-lbl').addEventListener('click', function(){
+    var c = $('lbl'); c.hidden = !c.hidden;
+    if(!c.hidden){ lblControls(); lblPreview(); c.scrollIntoView({ block: 'start' }); }
+  });
+  $('lbl-close').addEventListener('click', function(){ $('lbl').hidden = true; });
+  $('lbl-save').addEventListener('click', function(){
+    var btn = this; btn.disabled = true;
+    try{ localStorage.setItem(LBL_LS, JSON.stringify(tpl)); }catch(e){}
+    arpc('admin_save_setting', { p_key: LBL_KEY, p_value: tpl }).then(function(){ btn.disabled = false; lblChanged = false; $('lbl-state').textContent = 'Saved for all your devices'; toast('Label design saved'); })
+      .catch(function(err){ btn.disabled = false; fail(err); });
+  });
+  $('lbl-reset').addEventListener('click', function(){
+    if(!confirm('Go back to the standard label design? It replaces your design when you press Save.')) return;
+    tpl = lblDefault(); lblControls(); lblDirty(); lblPreview();
+  });
+  $('lbl-test').addEventListener('click', function(){ printLabels([previewGroup()]); });
+  window.addEventListener('resize', function(){ if(lblOpen()) lblPreview(); });
+
+  // how many labels fit on A4; the sheet is turned sideways when more labels fit that way
+  function a4Fit(t){
+    var z = lblDims(t), M = 6, gap = Math.max(0, +t.gap || 0);
+    function f(pw, ph){ var c = Math.floor((pw - 2 * M + gap) / (z.w + gap)), r = Math.floor((ph - 2 * M + gap) / (z.h + gap)); return { pw: pw, ph: ph, m: M, gap: gap, cols: Math.max(1, c), rows: Math.max(1, r), n: Math.max(0, c) * Math.max(0, r) }; }
+    var a = f(210, 297), b = f(297, 210);
+    return b.n > a.n ? b : a;
+  }
+  function printLabels(gs){
+    if(!gs || !gs.length){ toast('Tick at least one order first', true); return; }
+    var t = tpl, z = lblDims(t), ds = gs.map(gInfo), pages = [], css;
+    if(t.sheet === 'a4'){
+      var fit = a4Fit(t), per = fit.cols * fit.rows;
+      for(var i = 0; i < ds.length; i += per){
+        pages.push('<div class="lb-page" style="width:' + fit.pw + 'mm;height:' + fit.ph + 'mm;padding:' + fit.m + 'mm;display:grid;grid-template-columns:repeat(' + fit.cols + ',' + z.w + 'mm);grid-auto-rows:' + z.h + 'mm;gap:' + fit.gap + 'mm;align-content:start">' +
+          ds.slice(i, i + per).map(function(d){ return oneLabel(d, t, !!t.cut); }).join('') + '</div>');
+      }
+      css = '@page{size:' + fit.pw + 'mm ' + fit.ph + 'mm;margin:0}';
+    } else {
+      pages = ds.map(function(d){ return '<div class="lb-page" style="width:' + z.w + 'mm;height:' + z.h + 'mm">' + oneLabel(d, t, false) + '</div>'; });
+      css = '@page{size:' + z.w + 'mm ' + z.h + 'mm;margin:0}';
+    }
+    $('print-page').textContent = css;
+    $('print-area').innerHTML = pages.join('');
+    var imgs = [].slice.call($('print-area').querySelectorAll('img')), left = imgs.length, done = false;
+    function go(){ if(done) return; done = true; window.print(); }
+    if(!left) { setTimeout(go, 60); return; }
+    imgs.forEach(function(im){ if(im.complete){ if(--left <= 0) setTimeout(go, 60); } else { im.onload = im.onerror = function(){ if(--left <= 0) setTimeout(go, 60); }; } });
+    setTimeout(go, 2500);
+  }
 
   function loadReviews(){
     return arpc('admin_list_reviews').then(function(rows){ reviews = rows || []; renderReviews(); }).catch(fail);
