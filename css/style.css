@@ -1304,3 +1304,11 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .after-order li{display:flex; gap:10px; align-items:flex-start; font-size:.9rem; line-height:1.45;}
 .after-order li b{flex:0 0 22px; height:22px; border-radius:50%; background:#14281E; color:#F4EBD6; font-size:.78rem; display:flex; align-items:center; justify-content:center;}
 .xmas-after{display:inline;}
+
+/* RND-20261213-1 Valentine's gift guide */
+.val-updated{text-align:center; margin:-4px 0 14px; font-size:.85rem; color:var(--charcoal-soft);}
+.val-toc ul{list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:14px 0 6px; padding:0;} .val-toc a{display:block; padding:8px 16px; border:1px solid var(--gold-deep); border-radius:999px; text-decoration:none; font-size:.92rem;}
+.val-h2{max-width:760px; margin:26px auto 14px; font-size:1.35rem; text-align:center;}
+.val-label{margin:0 0 6px; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-deep);}
+.val-pick .scard{height:auto;}
+.prod-info>.ship-note{order:8;margin:0 0 10px;font-size:.9em}

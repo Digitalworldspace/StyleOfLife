@@ -259,7 +259,8 @@ function card(p) {
 function productFaq(p, lo, hi) {
   const faq = [];
   const made = [p.metal ? 'Metal: ' + p.metal + '.' : '', p.stone ? 'Stone: ' + p.stone + '.' : ''].filter(Boolean).join(' ');
-  if (made) faq.push([`What is the ${p.name} made of?`, made + ' Each option is described by its actual metal.']);
+  const sqf = SQUARE_CUT[String(p.sku || '').toUpperCase()] && /square cut/i.test(p.stone || '') ? ' The stones are princess cut, also called square cut.' : '';
+  if (made) faq.push([`What is the ${p.name} made of?`, made + ' Each option is described by its actual metal.' + sqf]);
   const vs = (p.variants || []).filter((v) => v.label && v.price).map((v) => `${v.label}: ${v.price}`).join('; ');
   if (!lo) faq.push([`How much does the ${p.name} cost?`, 'The price depends on the stone size and quantity you need. Message Style Of Life on WhatsApp at +91 63529 25472 for the current price. Prices are in US dollars.']);
   else faq.push([`How much does the ${p.name} cost?`, `It starts from ${money(lo)}${hi > lo ? ` and goes up to ${money(hi)} depending on the ${p.category === 'loose-diamonds' ? 'carat range' : 'metal'} you choose` : ''}.${vs ? ' Price by ' + (p.category === 'loose-diamonds' ? 'carat range' : 'metal') + ': ' + vs + '.' : ''} Prices are in US dollars.`]);
@@ -373,12 +374,67 @@ for (const GIFT_MAX of GIFT_TIERS) {
   urls.push([gUrl, 0.8, 'weekly']);
 }
 const giftsOk = giftPages.some((g) => g.max === 500);
-const giftTilesHtml = giftPages.length ? '<ul class="gift-tiles">' + giftPages.map((g) => `<li><a href="${g.url}">${esc(g.label)}</a></li>`).join('') + '</ul>' : '';
+// RND-20261213-1: Valentine's gift guide page. Picks, photos, names, From prices and links all come from the product data (never typed by hand). No discount, no arrival date promise, no certificate wording.
+const VAL_URL = '/valentines-day-jewelry-gifts.html';
+let valPage = null;
+{
+  const ok = (p) => p.name && lowPrice(p) && !/^RNG33$/i.test(String(p.sku || ''));
+  const pickFrom = (cat, not) => { const l = items.filter((p) => p.category === cat && ok(p) && !not.includes(p)); return l.find((p) => p.image) || l[0]; };
+  const brc = items.find((p) => String(p.sku || '').toUpperCase() === 'BRC18' && ok(p));
+  const picks = [];
+  if (brc) picks.push(['Tennis bracelet', brc]);
+  const b2 = pickFrom('bracelets', [brc]); if (b2) picks.push(['Another bracelet', b2]);
+  const n1 = pickFrom('initial-necklaces', []); if (n1) picks.push(['Initial necklace', n1]);
+  const e1 = pickFrom('earrings', []); if (e1) picks.push(['Earrings', e1]);
+  const r1 = pickFrom('rings', []); if (r1) picks.push(['Ring', r1]);
+  if (picks.length >= 4) {
+    const gl = (max) => giftPages.find((g) => g.max === max);
+    const budget = [gl(100), gl(500)].filter(Boolean).map((g) => `<a href="${g.url}">${esc(g.label)}</a>`).join(' · ');
+    const vfaq = [
+      ['How do I choose the right size?', 'For a bracelet, wrap a soft tape around her wrist just below the wrist bone and message us the number in inches. For a ring, send us her ring size. If you are not sure, message us on WhatsApp and we help you work it out before you order.'],
+      ['Which metals can I choose?', 'Most pieces are made in 925 silver, 9K gold, 14K gold or 18K gold, and each product page lists the price for every metal it comes in.'],
+      ['Is every piece made to order?', 'Yes. Every piece is made to order in Surat, India, and is usually ready to ship in about 5–8 business days. We send a printable gift card with a photo of your piece the same day you order.'],
+      ['How is it delivered?', 'Every parcel ships worldwide with tracking and a gift box is included. Delivery is free on most pieces; any shipping fee is shown before you order.']
+    ];
+    const toc = [['picks', 'Gift picks'], ['choose', 'How to choose'], ['faq', 'Quick answers']];
+    const body = `<section class="section cat-page guide-page val-guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>Valentine&rsquo;s Day gifts</span></nav>
+  <div class="section-head"><h1>Valentine&rsquo;s Day Jewelry Gifts</h1></div>
+  <p class="val-updated">Updated: ${TODAY}</p>
+  <div class="guide-body"><p class="guide-answer"><b>Valentine&rsquo;s Day is Sunday, February 14, 2027. Every piece below is made to order in Surat, India, in about 5 to 8 business days, with tracked delivery worldwide and a gift box included.</b></p>
+  <nav class="val-toc" aria-label="On this page"><ul>${toc.map((t) => `<li><a href="#${t[0]}">${t[1]}</a></li>`).join('')}</ul></nav></div>
+  <h2 id="picks" class="val-h2">Gift picks</h2>
+  <div class="sgrid">${picks.map(([lab, p]) => `<div class="val-pick"><p class="val-label">${esc(lab)}</p>${card(p)}</div>`).join('\n')}</div>
+  <div class="guide-body">
+    <h2 id="choose">How to choose</h2>
+    <p><b>By budget:</b> ${budget || '<a href="/jewelry.html">see all jewelry</a>'}. Each piece lists its starting price and the price for every metal.</p>
+    <p><b>By size:</b> for a bracelet, measure her wrist as shown in our <a href="/guides/tennis-bracelet-gift-for-her.html">tennis bracelet gift guide</a>. For a ring, see <a href="/guides/how-to-measure-ring-size-at-home.html">how to measure ring size at home</a>. For a necklace, an <a href="/guides/how-to-choose-an-initial-necklace-gift.html">initial necklace</a> is a personal choice.</p>
+    <p><b>By metal:</b> <a href="/guides/925-silver-vs-9k-14k-18k-gold.html">925 silver or 9K, 14K and 18K gold</a> explained in plain words.</p>
+    <p><b>By style:</b> <a href="/diamond-bracelets.html">bracelets</a>, <a href="/diamond-initial-necklaces.html">initial necklaces</a>, <a href="/diamond-earrings.html">earrings</a> and <a href="/diamond-necklaces.html">necklaces</a>. Questions? <a href="${WA}?text=${encodeURIComponent('Hi Style Of Life, I need help choosing a Valentine\'s Day gift.')}" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
+  </div>
+  <div class="cat-faq" id="faq"><h2>Quick answers</h2>${vfaq.map(faqItem).join('')}</div>
+  <div class="cat-more">${catNav('')}</div>
+</section>`;
+    const vdesc = 'Valentine\'s Day jewelry gifts from Style Of Life: bracelets, initial necklaces, earrings and rings, made to order in Surat, India, with tracked delivery worldwide.';
+    const vtitle = 'Valentine\'s Day Jewelry Gifts | Style Of Life';
+    const vschema = [breadcrumbLd([['Home', '/'], ['Jewelry', '/jewelry.html'], ['Valentine\'s Day gifts', VAL_URL]]),
+      { '@context': 'https://schema.org', '@type': 'Article', headline: 'Valentine\'s Day Jewelry Gifts', description: vdesc, datePublished: '2026-12-13', dateModified: TODAY, mainEntityOfPage: DOMAIN + VAL_URL, author: { '@type': 'Organization', name: 'Style Of Life', url: DOMAIN + '/' }, publisher: { '@type': 'Organization', name: 'Style Of Life', url: DOMAIN + '/' } },
+      { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Valentine\'s Day jewelry gift picks', itemListElement: picks.map(([, p], i) => ({ '@type': 'ListItem', position: i + 1, url: DOMAIN + '/products/' + p.slug + '.html', name: p.name })) },
+      faqLd(vfaq)];
+    write(VAL_URL.slice(1), page({ title: vtitle, desc: vdesc, urlPath: VAL_URL, image: (picks[0][1] || {}).image || siteOg, schema: vschema, body, ch }));
+    urls.push([VAL_URL, 0.7, 'weekly']);
+    valPage = { url: VAL_URL, label: 'Valentine\'s Day gifts' };
+  }
+}
+const giftTilesHtml = (giftPages.length || valPage) ? '<ul class="gift-tiles">' + [...(valPage ? [valPage] : []), ...giftPages].map((g) => `<li><a href="${g.url}">${esc(g.label)}</a></li>`).join('') + '</ul>' : '';
 function catNav(current) {
   return '<h2>Shop other categories</h2><ul>' + Object.entries(CATS).filter(([k]) => k !== current && items.some((p) => p.category === k)).map(([k, c]) => `<li><a href="/${c.slug}.html">${esc(c.label)}</a></li>`).join('') + '<li><a href="/jewelry.html">All jewelry</a></li></ul>';
 }
 
 // product pages
+// RND-20261213-3: BRC18 uses the phrase buyers search for (square cut); the stones are princess cut, also called square cut (stated in the product data)
+const SQUARE_CUT = { BRC18: { title: 'Square Cut Moissanite Tennis Bracelet, Princess Cut | Style Of Life', lead: 'Square cut moissanite tennis bracelet (princess cut)' } };
+{ const b = items.find((x) => String(x.sku || '').toUpperCase() === 'BRC18'); if (b && typeof b.description === 'string' && /^Moissanite Princess Cut Tennis Bracelet\b/i.test(b.description) && /square cut/i.test(`${b.stone || ''}`)) b.description = b.description.replace(/^Moissanite Princess Cut Tennis Bracelet/i, SQUARE_CUT.BRC18.lead); }
 for (const p of items) {
   const cat = CATS[p.category];
   const catLabel = cat ? cat.short : (CAT_LABEL[p.category] || 'Jewelry');
@@ -387,6 +443,17 @@ for (const p of items) {
   const bl = bullets(p.details);
   const gal = [p.image, ...(p.images || [])].filter((u, i, a) => u && a.indexOf(u) === i);
   const ready = !!READY_TO_SHIP[p.sku], freeShip = !hasShipFee(p);
+  // RND-20261213-2: one plain line when only some options carry a shipping fee (labels and fee read from the data; no price changed)
+  const shipNote = (() => {
+    if (freeShip) return '';
+    const vs = (p.variants || []).filter((v) => v.label);
+    const fee = vs.filter((v) => shipFee(v) > 0), free = vs.filter((v) => !(shipFee(v) > 0));
+    if (!fee.length || !free.length) return '';
+    const list = (a) => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0];
+    const fees = [...new Set(fee.map((v) => money(shipFee(v))))];
+    const feeSentence = fee.length === 1 ? `The ${esc(fee[0].label)} option ships for ${fees[0]}, added at checkout.` : `The ${esc(list(fee.map((v) => v.label)))} options carry a shipping fee (${esc(list(fees))}), added at checkout.`;
+    return `<p class="ship-note">Free tracked shipping on the ${esc(list(free.map((v) => v.label)))} ${free.length > 1 ? 'options' : 'option'}. ${feeSentence}</p>`;
+  })();
   const descTail = lo ? `${hi && hi > from ? 'From ' : ''}${money(from)}. ${ready ? 'Ready to ship' : 'Made to order'}, ${freeShip ? 'free ' : ''}tracked worldwide delivery.` : 'Enquire on WhatsApp for today\'s price. Free delivery on most pieces.';
   const descBase = (p.description || '').replace(/\s+/g, ' ').replace(/\.+$/, '').replace(/[,.]?\s*Made to order in (your choice of )?(925|metal).*$/i, '').trim();
   let desc = descBase ? trim(descBase, 158 - descTail.length - 2).replace(/…$/, '') + '. ' + descTail : trim(descTail, 158);
@@ -404,9 +471,13 @@ for (const p of items) {
   const oldTitle = trim(`${p.name} | Style Of Life`, 62);
   const shortMetal = /^925 silver or/.test(metalPhrase) ? '925 silver and gold' : metalPhrase;
   const titleTry = [metalPhrase, shortMetal].filter(Boolean).map((m) => `${p.name} in ${m} | Style Of Life`).find((t) => t.length <= 72);
-  const title = titleTry || oldTitle;
+  let title = titleTry || oldTitle;
   const metalDesc = metalPhrase && lo ? `${p.name} in ${metalPhrase}. ${descTail}` : '';
   if (metalDesc && metalDesc.length <= 160) desc = metalDesc;
+  const sqc = SQUARE_CUT[String(p.sku || '').toUpperCase()];
+  const sqOk = !!(sqc && /square cut/i.test(`${p.stone || ''}`));
+  if (sqOk) title = sqc.title;
+  if (sqOk && lo) { const d = `${sqc.lead}${metalPhrase ? ' in ' + metalPhrase : ''}. ${descTail}`; if (d.length <= 160) desc = d; }
   let related = items.filter((q) => q.category === p.category && q !== p);
   if (p.category === 'bracelets') {
     // RND-20261129-3: nearest alternatives first: same stone family (lab grown diamond vs moissanite/colorstone), then closest starting price. Prices come from the data.
@@ -466,9 +537,9 @@ for (const p of items) {
       ${lo ? (ready ? `<p class="prod-gift">Ready to ship: this piece is already made and ships in 1 to 2 business days. ${freeShip ? 'Free tracked' : 'Tracked'} delivery worldwide. Gift box included.</p>` : `<p class="prod-gift">Made to order, ready to ship in about 5–8 business days. ${freeShip ? 'Free tracked' : 'Tracked'} delivery worldwide. Gift box included.${XMAS_ON ? ' <span class="xmas-until">Order by Dec 10 for Christmas.</span>' : ''}</p>${XMAS_ON ? XMAS_JS : ''}`) : ''}
       ${lo ? `<p class="prod-giftcard"><b>Order a gift now:</b> we send you a printable gift card with a photo of your piece the same day. ${ready ? 'Ready to ship in 1 to 2 business days' : 'Made to order (5 to 8 business days)'}, tracked delivery.</p>` : ''}
       ${lo ? `${(p.variants || []).filter((v) => v.label).length ? `<input type="hidden" id="v-sel-fallback">` : ''}<div class="pers-box"><label for="pers">Add personalisation <span>(optional)</span></label><textarea id="pers" rows="2" maxlength="200" placeholder="Engraving, initials, ring size or any note"></textarea></div><div class="buy-row"><div class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">&minus;</button><input id="qty" type="number" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity"><button type="button" data-q="1" aria-label="Increase quantity">+</button></div><button type="button" class="btn-cart bag-btn" id="add-cart" data-sku="${esc(p.sku || '')}" data-name="${esc(p.name)}" data-img="${esc(gal[0] || '')}" data-url="/products/${esc(p.slug)}.html" data-price="${esc(lo ? money(lo) : '')}"><span class="bt">Add to bag</span><span class="bk" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div><p class="v-note pay-note">Secure checkout with PayPal or a credit or debit card.</p>
-      ${ready ? `<p class="ship-est" id="ship-est"><span id="se-fb">Ready to ship: ships in 1 to 2 business days${freeShip ? ', with free tracked delivery worldwide' : ''}.</span></p>` : `<p class="ship-est" id="ship-est"><span id="se-fb">Made to order, ready to ship in about 5 to 8 business days.<span class="xmas-until"> Order by Dec 10 for Christmas.</span></span><span id="se-live" hidden>Estimated ship date between <b id="se-a"></b> and <b id="se-b"></b>. ${freeShip ? 'Free tracked' : 'Tracked'} delivery worldwide.</span></p>`}<p class="ship-line" id="ship-line"${freeShip ? ' data-free="1"' : ''}>${(() => { const v0 = (p.variants || []).filter((v) => v.label)[0]; if (freeShip || !v0) return ''; return shipFee(v0) > 0 ? `Shipping: <b>${esc(money(shipFee(v0)))}</b> tracked worldwide, added at checkout.` : 'Free tracked shipping worldwide.'; })()}</p><p class="ask-q"><a href="${WA}?text=${askText}" target="_blank" rel="noopener">${ready ? 'Ask on WhatsApp for more photos or a video of this piece' : 'Ask a question on WhatsApp'}</a></p><ol class="ship-steps" aria-label="How your order arrives">${ready ? '' : '<li class="xmas-until">Order by Dec 10 for Christmas</li>'}<li>${ready ? 'Already made in Surat, ships in 1 to 2 business days' : 'Made to order in Surat, ready to ship in about 5 to 8 business days'}</li><li>Tracked delivery worldwide, gift box included. <a href="${WA}?text=${askText}" target="_blank" rel="noopener">Ask us on WhatsApp for your delivery date.</a></li></ol>${XMAS_JS}
+      ${ready ? `<p class="ship-est" id="ship-est"><span id="se-fb">Ready to ship: ships in 1 to 2 business days${freeShip ? ', with free tracked delivery worldwide' : ''}.</span></p>` : `<p class="ship-est" id="ship-est"><span id="se-fb">Made to order, ready to ship in about 5 to 8 business days.<span class="xmas-until"> Order by Dec 10 for Christmas.</span></span><span id="se-live" hidden>Estimated ship date between <b id="se-a"></b> and <b id="se-b"></b>. ${freeShip ? 'Free tracked' : 'Tracked'} delivery worldwide.</span></p>`}<p class="ship-line" id="ship-line"${freeShip ? ' data-free="1"' : ''}>${(() => { const v0 = (p.variants || []).filter((v) => v.label)[0]; if (freeShip || !v0) return ''; return shipFee(v0) > 0 ? `Shipping: <b>${esc(money(shipFee(v0)))}</b> tracked worldwide, added at checkout.` : 'Free tracked shipping on this option.'; })()}</p>${shipNote}<p class="ask-q"><a href="${WA}?text=${askText}" target="_blank" rel="noopener">${ready ? 'Ask on WhatsApp for more photos or a video of this piece' : 'Ask a question on WhatsApp'}</a></p><ol class="ship-steps" aria-label="How your order arrives">${ready ? '' : '<li class="xmas-until">Order by Dec 10 for Christmas</li>'}<li>${ready ? 'Already made in Surat, ships in 1 to 2 business days' : 'Made to order in Surat, ready to ship in about 5 to 8 business days'}</li><li>Tracked delivery worldwide, gift box included. <a href="${WA}?text=${askText}" target="_blank" rel="noopener">Ask us on WhatsApp for your delivery date.</a></li></ol>${XMAS_JS}
       ${lo ? `<div class="after-order" aria-label="What happens after you order"><p class="ao-title">What happens after you order</p><ol><li><b>1</b><span>Order and get your gift card the same day.</span></li><li><b>2</b><span>${ready ? 'Ready to ship in 1 to 2 business days from Surat, India.' : 'Made to order in Surat, 5 to 8 business days.'}</span></li><li><b>3</b><span>Tracked delivery, shipping shown before you pay.</span></li></ol></div>` : ''}
-      <script src="/js/cart.js"></script><script>(function(){var q=document.getElementById('qty'),add=document.getElementById('add-cart'),chips=[].slice.call(document.querySelectorAll('.v-chip')),cur=chips[0]||null;chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-checked','false');});c.classList.add('on');c.setAttribute('aria-checked','true');cur=c;sl();up();});});function up(){var pe=document.querySelector('.prod-price');if(!pe||!cur||!cur.getAttribute('data-price'))return;pe.innerHTML=cur.getAttribute('data-price')+'<span class="sel-line">'+cur.getAttribute('data-label')+' \u00b7 Selected</span>';}up();function sl(){var e=document.getElementById('ship-line');if(!e)return;var h=cur?cur.getAttribute('data-ship'):'';e.innerHTML=h?'Shipping: <b>'+h+'</b> tracked worldwide, added at checkout.':(e.getAttribute('data-free')?'':'Free tracked shipping worldwide.');}sl();[].forEach.call(document.querySelectorAll('.qty button'),function(x){x.addEventListener('click',function(){var v=parseInt(q.value,10)||1;v+=parseInt(x.getAttribute('data-q'),10);q.value=Math.max(1,Math.min(10,v));});});if(window.SOLCart){SOLCart.ship('se-a','se-b');var sa=document.getElementById('se-a'),sf=document.getElementById('se-fb'),sl=document.getElementById('se-live');if(sa&&sf&&sl&&sa.textContent){sf.hidden=true;sl.hidden=false;}}if(add)add.addEventListener('click',function(){if(!window.SOLCart)return;SOLCart.add({sku:add.dataset.sku,name:add.dataset.name,img:add.dataset.img,url:add.dataset.url,variant:(cur?cur.getAttribute('data-label'):'')+((document.getElementById('pers')||{}).value?' | Note: '+document.getElementById('pers').value.trim():''),price:cur?cur.getAttribute('data-price'):add.dataset.price,ship:cur?cur.getAttribute('data-ship'):'',qty:parseInt(q.value,10)||1});if(SOLCart.pop)SOLCart.pop(add);setTimeout(function(){location.href='/cart.html';},1100);});})();</script>` : ''}
+      <script src="/js/cart.js"></script><script>(function(){var q=document.getElementById('qty'),add=document.getElementById('add-cart'),chips=[].slice.call(document.querySelectorAll('.v-chip')),cur=chips[0]||null;chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-checked','false');});c.classList.add('on');c.setAttribute('aria-checked','true');cur=c;sl();up();});});function up(){var pe=document.querySelector('.prod-price');if(!pe||!cur||!cur.getAttribute('data-price'))return;pe.innerHTML=cur.getAttribute('data-price')+'<span class="sel-line">'+cur.getAttribute('data-label')+' \u00b7 Selected</span>';}up();function sl(){var e=document.getElementById('ship-line');if(!e)return;var h=cur?cur.getAttribute('data-ship'):'';e.innerHTML=h?'Shipping: <b>'+h+'</b> tracked worldwide, added at checkout.':(e.getAttribute('data-free')?'':'Free tracked shipping on this option.');}sl();[].forEach.call(document.querySelectorAll('.qty button'),function(x){x.addEventListener('click',function(){var v=parseInt(q.value,10)||1;v+=parseInt(x.getAttribute('data-q'),10);q.value=Math.max(1,Math.min(10,v));});});if(window.SOLCart){SOLCart.ship('se-a','se-b');var sa=document.getElementById('se-a'),sf=document.getElementById('se-fb'),sl=document.getElementById('se-live');if(sa&&sf&&sl&&sa.textContent){sf.hidden=true;sl.hidden=false;}}if(add)add.addEventListener('click',function(){if(!window.SOLCart)return;SOLCart.add({sku:add.dataset.sku,name:add.dataset.name,img:add.dataset.img,url:add.dataset.url,variant:(cur?cur.getAttribute('data-label'):'')+((document.getElementById('pers')||{}).value?' | Note: '+document.getElementById('pers').value.trim():''),price:cur?cur.getAttribute('data-price'):add.dataset.price,ship:cur?cur.getAttribute('data-ship'):'',qty:parseInt(q.value,10)||1});if(SOLCart.pop)SOLCart.pop(add);setTimeout(function(){location.href='/cart.html';},1100);});})();</script>` : ''}
       <div class="prod-cta"${lo ? ' hidden' : ''}>
         ${lo ? '' : '<a class="btn btn-primary" href="#order-online">Order online</a>'}
         <a class="btn btn-whatsapp" href="${WA}?text=${waText}" target="_blank" rel="noopener">${lo ? 'Order on WhatsApp' : 'Enquire on WhatsApp'}</a>
@@ -540,7 +611,7 @@ const TILE_ORDER = ['bracelets', 'initial-necklaces', 'necklaces', 'earrings', '
 const catTilesHtml = catPages.length ? '<ul class="cat-tiles">' + [...catPages].filter((c) => c.key !== 'rings').sort((a, b) => (TILE_ORDER.indexOf(a.key) + 1 || 99) - (TILE_ORDER.indexOf(b.key) + 1 || 99)).map((c) => {
   const im = (c.list.find((p) => p.image) || {}).image;
   return `<li><a href="/${c.cfg.slug}.html">${im ? `<img src="${esc(im)}" alt="${esc(c.cfg.label)}" width="300" height="300" loading="lazy" decoding="async">` : ''}<span>${esc(c.cfg.label)}</span></a></li>`;
-}).join('') + '</ul>' + (giftPages.length ? '<p class="gifts-link">Shopping for a gift?</p>' + giftTilesHtml : '') : '';
+}).join('') + '</ul>' + ((giftPages.length || valPage) ? '<p class="gifts-link">Shopping for a gift?</p>' + giftTilesHtml : '') : '';
 // RND-20261128-3: bracelet starting price card, price read from the product data (never typed by hand)
 const braceletPriceHtml = (() => {
   const lows = items.filter((p) => p.category === 'bracelets').map(fromPrice).filter(Boolean);
@@ -754,7 +825,7 @@ ${TODAY_IST <= '2026-12-10' ? `- Christmas 2026: order by Dec 10, 2026 for Chris
 - [Privacy](${DOMAIN}/privacy.html): which analytics tools the site uses and how to opt out
 - [Contact](${DOMAIN}/contact.html): business name, owner, address, phone, WhatsApp and email
 - [Terms](${DOMAIN}/terms.html): how ordering, payment and delivery work
-${giftPages.map((g) => `- [${g.label}](${DOMAIN}${g.url}): made-to-order gifts with starting prices of $${g.max} or less\n`).join('')}- [Buyer guides](${DOMAIN}/guides/): plain-language answers about lab grown diamond, moissanite and jewelry metals
+${giftPages.map((g) => `- [${g.label}](${DOMAIN}${g.url}): made-to-order gifts with starting prices of $${g.max} or less\n`).join('')}${valPage ? `- [Valentine's Day jewelry gifts](${DOMAIN}${valPage.url}): gift picks, how to choose and quick answers for Valentine's Day (Sunday, February 14, 2027)\n` : ''}- [Buyer guides](${DOMAIN}/guides/): plain-language answers about lab grown diamond, moissanite and jewelry metals
 ${GUIDES.map((g) => `- [${g.short}](${DOMAIN}/guides/${g.slug}.html): ${g.teaser}`).join('\n')}
 ${catPages.map(catLine).join('\n')}
 
