@@ -9,7 +9,7 @@
   // Christmas scratch: shown only until the end of Christmas Day
   function xmasSeason(){ return new Date() < new Date(2026,11,26); }
   function perks(){
-    var li=['Tracked delivery worldwide','Gift box included','Made to order, ships in about 5–8 business days'];
+    var li=['Tracked delivery worldwide','Gift box included','Made to order: 3 to 8 days manufacturing, then 7 to 10 days delivery'];
     if(xmasOpen()) li.push('Order by Dec 10 for Christmas');
     return '<ul>'+li.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
   }

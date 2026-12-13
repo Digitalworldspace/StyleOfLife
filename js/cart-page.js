@@ -5,8 +5,19 @@
   var sub = document.getElementById('cart-sub'), form = document.getElementById('cart-form'), msg = form.querySelector('.of-msg'), done = document.getElementById('cart-done');
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(n) { return '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  // 13 Dec 2026 (owner): delivery time by option (American Diamond 7 to 10 working days; ready piece TOIMOI-S925 7 to 10 working days; others 3 to 8 days manufacturing, then 7 to 10 days delivery)
+  function delNote(a) {
+    var e = document.getElementById('del-est'); if (!e) return;
+    var m = 0, d = 0, r = 0, t = [];
+    a.forEach(function (it) { if (it.sku === 'TOIMOI-S925') r = 1; else if (/american diamond|^AD\b/i.test(it.variant || '')) d = 1; else m = 1; });
+    if (m) t.push('Made to order: 3 to 8 days manufacturing time, then 7 to 10 days delivery time.');
+    if (d) t.push('American Diamond option: delivery time 7 to 10 working days.');
+    if (r) t.push('Ready in stock: delivery time 7 to 10 working days.');
+    e.innerHTML = t.join('<br>') + (t.length ? '<br>' : '') + 'Tracked delivery worldwide.';
+  }
   function draw() {
     var a = C.get();
+    delNote(a);
     wrap.hidden = !a.length; empty.hidden = !!a.length;
     list.innerHTML = a.map(function (it, i) {
       var line = C.num(it.price) * (it.qty || 1);
@@ -147,5 +158,5 @@
     };
     document.head.appendChild(s);
   }
-  C.ship('se-a', 'se-b'); draw(); initPayPal();
+  draw(); initPayPal();
 })();
