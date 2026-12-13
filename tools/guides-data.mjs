@@ -207,6 +207,33 @@ export const GUIDES = [
       ['How can a jeweler tell moissanite from diamond?', 'With an electrical conductivity test or under magnification, where moissanite often shows doubled back facet edges because it is doubly refractive.'],
       ['Does Style Of Life sell moissanite as diamond?', 'No. Every product page names the stone. Moissanite is labeled as moissanite, and lab grown diamond pieces come with an SGL certificate for the diamond.']
     ]
+  },
+  {
+    slug: 'is-a-lab-grown-diamond-a-real-diamond',
+    title: 'Is a Lab Grown Diamond a Real Diamond? | Style Of Life',
+    desc: 'Is a lab grown diamond a real diamond? Yes: the same material and hardness as a mined diamond, grown in a lab. Plain answers on looks, labeling and certificates.',
+    h1: 'Is a Lab Grown Diamond a Real Diamond?',
+    short: 'Is a lab grown diamond a real diamond?',
+    teaser: 'Yes, it is a diamond grown in a lab. What that means for looks, hardness, labeling and certificates.',
+    published: '2026-12-13',
+    answer: 'Yes. A lab grown diamond is a real diamond: pure carbon with the same crystal structure and hardness as a mined diamond. The difference is where it came from, because it was grown in a laboratory instead of formed underground.',
+    sections: [
+      ['What makes a diamond a diamond?', '<p>A diamond is a crystal of pure carbon, with the carbon atoms arranged in the same repeating pattern. That structure is what gives a diamond its hardness, its brilliance and its ability to carry heat. A lab grown diamond has the same chemical makeup and the same crystal structure, so it is a diamond in the material sense, not an imitation of one.</p>'],
+      ['What is different about a lab grown diamond?', '<p>Only the origin. A mined diamond formed deep in the earth over a very long time. A lab grown diamond is grown by people in a controlled setting that recreates the conditions diamond needs to form. Because the origin differs, honest sellers say so clearly and call the stone a <b>lab grown diamond</b>.</p>'],
+      ['Does it look different?', '<p>Not to the eye. Color, clarity and cut are judged on the same scales for both kinds of diamond, and the sparkle comes from the same material. A jeweler needs special equipment to tell the two apart, which is one more reason a clear label and a laboratory report matter.</p>'],
+      ['Is it as hard and durable as a mined diamond?', '<p>Yes. Diamond is the hardest known gem material, rated 10 on the Mohs scale, and a lab grown diamond shares that rating. Hardness resists scratches, but a very hard stone can still chip if it is struck at the wrong angle, so any fine jewelry is worth wearing with ordinary care.</p>'],
+      ['How should a lab grown diamond be labeled?', '<p>In the United States, the Federal Trade Commission updated its Jewelry Guides in 2018 so that a lab grown diamond can be called a diamond, as long as the seller discloses that it is lab grown (with words such as "lab grown", "laboratory grown" or "laboratory created"). A seller should not describe it as mined, and should not blur the origin. On every Style Of Life product page the stone is named exactly as it is, and lab grown diamond pieces are described as lab grown diamond.</p>'],
+      ['What about a certificate?', '<p>A laboratory report describes a specific diamond, so it is a useful way to confirm what you are buying. Our lab grown diamond pieces come with an SGL certificate, and our guide <a href="/guides/sgl-certificate-lab-grown-diamond.html">what an SGL certificate is and how to verify it</a> shows how to check one online. A certificate applies to lab grown diamonds only. Moissanite is a different stone and is sold as moissanite, without a diamond report.</p>'],
+      ['Is a lab grown diamond the same as moissanite?', '<p>No. Moissanite is silicon carbide, a different material that is a little softer than diamond and shows more colored flashes of light. Our comparison <a href="/guides/moissanite-vs-lab-grown-diamond.html">moissanite vs lab grown diamond</a> explains the differences side by side.</p>'],
+      ['Where can I see lab grown diamond jewelry?', '<p>Browse our <a href="/lab-grown-diamond-rings.html">lab grown diamond rings</a>, <a href="/diamond-initial-necklaces.html">diamond initial necklaces</a>, <a href="/diamond-necklaces.html">necklaces and pendants</a> and <a href="/diamond-earrings.html">diamond earrings</a>. Every piece is made to order in Surat, India, in 925 sterling silver or 9K, 14K or 18K gold, and the stone, metal and price are shown on each product page. Delivery details are on the <a href="/shipping-returns.html">Shipping &amp; Returns</a> page, and you can message us on WhatsApp at +91 63529 25472 with any question before you order.</p>']
+    ],
+    faq: [
+      ['Is a lab grown diamond a real diamond?', 'Yes. It is pure carbon with the same crystal structure and hardness as a mined diamond. It was grown in a laboratory instead of formed underground.'],
+      ['Is a lab grown diamond the same as a fake diamond?', 'No. A fake diamond, or simulant, is a different material made to look like a diamond. A lab grown diamond is a diamond.'],
+      ['Can you tell a lab grown diamond from a mined diamond by looking?', 'Not with the eye. They look the same, and telling them apart takes special equipment, so a clear label and a laboratory report are the reliable way to know.'],
+      ['Is a lab grown diamond as hard as a mined diamond?', 'Yes. Both rate 10 on the Mohs scale of hardness.'],
+      ['Do Style Of Life lab grown diamond pieces have a certificate?', 'Yes. Our lab grown diamond pieces come with an SGL certificate. Moissanite pieces are sold as moissanite and do not have one.']
+    ]
   }
 
 ];
