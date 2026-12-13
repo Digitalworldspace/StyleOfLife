@@ -264,9 +264,7 @@ function productFaq(p, lo, hi) {
   const made = [p.metal ? 'Metal: ' + p.metal + '.' : '', p.stone ? 'Stone: ' + p.stone + '.' : ''].filter(Boolean).join(' ');
   const sqf = SQUARE_CUT[String(p.sku || '').toUpperCase()] && /square cut/i.test(p.stone || '') ? ' The stones are princess cut, also called square cut.' : '';
   if (made) faq.push([`What is the ${p.name} made of?`, made + ' Each option is described by its actual metal.' + sqf]);
-  const vs = (p.variants || []).filter((v) => v.label && v.price).map((v) => `${v.label}: ${v.price}`).join('; ');
-  if (!lo) faq.push([`How much does the ${p.name} cost?`, 'The price depends on the stone size and quantity you need. Message Style Of Life on WhatsApp at +91 63529 25472 for the current price. Prices are in US dollars.']);
-  else faq.push([`How much does the ${p.name} cost?`, `It starts from ${money(lo)}${hi > lo ? ` and goes up to ${money(hi)} depending on the ${optWord(p)} you choose` : ''}.${vs ? ' Price by ' + optWord(p) + ': ' + vs + '.' : ''} Prices are in US dollars.`]);
+  // 13 Dec 2026 (owner): no cost / price question in the FAQ of any product page (price stays shown on the page itself).
   // RND-20261202-1: certification answer follows the options of this piece. SGL only for lab grown diamond; American Diamond is a simulant without a certificate; no question at all for moissanite pieces.
   if (!/moissanite/i.test([p.name, p.stone].join(' '))) {
     const hasSgl = /SGL/i.test([p.stone, p.details, p.description].join(' '));
