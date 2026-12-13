@@ -40,7 +40,7 @@
       id: p.id, category: p.category, type: p.type || 'photo', name: p.name, sku: p.sku,
       price: p.price, oldPrice: '', description: p.description,
       details: p.details, metal: p.metal, stone: p.stone,
-      image: p.image_url || p.image, etsy: p.etsy_url || p.etsy, variants: Array.isArray(p.variants) ? p.variants : [], alt: p.alt || p.name, video: p.video_id || p.video, images: Array.isArray(p.images) ? p.images : []
+      image: p.image_url || p.image, etsy: p.etsy_url || p.etsy, variants: Array.isArray(p.variants) ? p.variants : [], alt: p.alt || p.name, video: p.video_id || p.video, images: Array.isArray(p.images) ? p.images : [], created: p.created_at || ''
     };
   }
 
@@ -90,9 +90,9 @@
     else { amt.textContent = b.getAttribute('data-price'); from.textContent = 'Price'; if(old) old.style.display = 'none'; }
     fit();
   });
-  function cartBtn(p, cls){
+  function cartBtn(p, cls, vv){
     if(!p || p.type === 'video' || !window.SOLCart) return '';
-    var v = (p.variants || []).filter(function(x){ return x && x.label; })[0];
+    var v = vv || (p.variants || []).filter(function(x){ return x && x.label; })[0];
     var pr = v ? money(v.price) : money(p.price);
     if(!/\d/.test(String(pr || ''))) return '';
     pr = String(pr).replace(/^\s*(from|starting at|starts at)\s*/i, '');
@@ -106,15 +106,16 @@
     try{ SOLCart.badge(); }catch(err){}
     SOLCart.pop(b);
   });
-  function ctasHtml(p, hasMore){
+  function ctasHtml(p, hasMore, vv){
     var ref = p.name + (p.sku ? ' (' + p.sku + ')' : '') + (p.type==='video' && p.video ? ' - https://youtube.com/shorts/'+p.video : '');
     if(p.type === 'video'){
       var chat = "Hi Style Of Life, I just saw the " + ref + " on your website. I love it! Could you please share the price, sizing and options?";
       return '<div class="card-ctas"><a class="btn btn-whatsapp btn-sm" href="'+waLink(chat)+'" target="_blank" rel="noopener">Chat with us on WhatsApp</a></div>';
     }
     var enquire = "Hi Style Of Life, I'd like to enquire about the " + ref + ".";
-    return '<div class="card-ctas">'+ cartBtn(p) +
-      (cartBtn(p) ? '' : '<a class="btn btn-whatsapp btn-sm" href="'+waLink(enquire)+'" target="_blank" rel="noopener">Enquire on WhatsApp</a>')+
+    var cb = cartBtn(p, '', vv);
+    return '<div class="card-ctas">'+ cb +
+      (cb ? '' : '<a class="btn btn-whatsapp btn-sm" href="'+waLink(enquire)+'" target="_blank" rel="noopener">Enquire on WhatsApp</a>')+
       (hasMore ? '<div class="card-links">'+pageLink(p)+'<a class="card-link" href="'+esc(p.etsy || ETSY_URL)+'" target="_blank" rel="noopener">View on Etsy \u2192</a></div>' : '<a class="card-link" href="'+esc(p.etsy || ETSY_URL)+'" target="_blank" rel="noopener">View on Etsy \u2192</a>')+
       '</div>';
   }
@@ -171,16 +172,15 @@
     var container = document.getElementById('product-catalog');
     if(!container) return;
     if(!products || !products.length){
-      container.innerHTML = '<p class="catalog-loading reveal is-visible">New pieces are on their way — message us on WhatsApp for the latest collection.</p>';
+      container.innerHTML = '<p class="catalog-loading">New pieces are on their way — message us on WhatsApp for the latest collection.</p>';
       return;
     }
-    ALL = products; ACTIVE = 'all'; QUERY = '';
+    ALL = products;
     seoItemList(products);
-    buildTools();
-    drawCatalog();
+    shopInit();
   }
 
-  var ALL = [], ACTIVE = 'all', QUERY = '';
+  var ALL = [];
 
   // Search engines read this list of products (built from the live catalog, so it is always current)
   function seoItemList(products){
@@ -215,66 +215,267 @@
     return order.map(function(c){ return {key:c, n:byCat[c]}; });
   }
 
-  function buildTools(){
-    var box = document.getElementById('catalog-tools');
-    if(!box) return;
-    var chips = '<button type="button" class="chip is-on" data-cat="all">All <span>'+ALL.length+'</span></button>';
-    catList().forEach(function(c){ chips += '<button type="button" class="chip" data-cat="'+esc(c.key)+'">'+esc(labelFor(c.key))+' <span>'+c.n+'</span></button>'; });
-    box.innerHTML =
-      '<label class="search-box"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'+
-      '<input type="search" id="catalog-search" placeholder="Search bracelet, necklace, ring\u2026" autocomplete="off" aria-label="Search jewelry"></label>'+
-      '<div class="chips" role="tablist" aria-label="Jewelry categories">'+chips+'</div>';
-    var inp = box.querySelector('#catalog-search');
-    inp.addEventListener('input', function(){ QUERY = inp.value.trim().toLowerCase(); drawCatalog(); });
-    box.querySelector('.chips').addEventListener('click', function(e){
+  // =====================================================================
+  //  Shop filters (owner, 13 Dec 2026): Amazon-style filters at the side on a computer,
+  //  a full-screen filter panel on a phone. Stone, metal, price and delivery are checked
+  //  option by option, so "Moissanite + 14K Gold" only shows pieces that have that exact option.
+  // =====================================================================
+  var STONES = [['lab-grown-diamond', 'Lab Grown Diamond'], ['moissanite', 'Moissanite'], ['american-diamond', 'American Diamond (simulant)'], ['colorstone', 'Colorstone'], ['plain-metal', 'Plain metal, no stone']];
+  var METALS = [['925-silver', '925 Sterling Silver'], ['9k-gold', '9K Gold'], ['14k-gold', '14K Gold'], ['18k-gold', '18K Gold'], ['alloy', 'Alloy']];
+  var PRICES = [['0-100', 'Under $100', 0, 100], ['100-500', '$100 to $500', 100, 500], ['500-1000', '$500 to $1,000', 500, 1000], ['1000-2500', '$1,000 to $2,500', 1000, 2500], ['2500-', '$2,500 and above', 2500, Infinity]];
+  var SORTS = [['featured', 'Featured'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['new', 'Newest arrivals']];
+  var F = { cat: [], stone: [], metal: [], price: [], min: '', max: '', free: false, sort: 'featured', q: '' };
+  var ORDER_IX = null, sfOpen = false, sfPushed = false;
+
+  function numOf(s){ var m = String(s == null ? '' : s).replace(/,/g, '').match(/[0-9]+(\.[0-9]+)?/); return m ? parseFloat(m[0]) : null; }
+  function stonesIn(t){
+    t = String(t || ''); var o = [];
+    if(/american diamond|^\s*AD\b/i.test(t)) o.push('american-diamond');
+    if(/lab[\s-]*grown/i.test(t)) o.push('lab-grown-diamond');
+    if(/moissanite/i.test(t)) o.push('moissanite');
+    if(/colou?rstone|gemstone|sapphire|ruby|emerald|topaz|amethyst/i.test(t)) o.push('colorstone');
+    return o;
+  }
+  function metalsIn(t){
+    t = String(t || ''); var o = [];
+    if(/925|sterling|\bsilver\b/i.test(t)) o.push('925-silver');
+    if(/\b9\s?k\b/i.test(t)) o.push('9k-gold');
+    if(/\b14\s?k\b/i.test(t)) o.push('14k-gold');
+    if(/\b18\s?k\b/i.test(t)) o.push('18k-gold');
+    if(/\balloy\b/i.test(t)) o.push('alloy');
+    return o;
+  }
+  // every way a piece can be bought: its options, or the piece itself when it has none
+  function offersOf(p){
+    if(p._offers) return p._offers;
+    var plain = /^\s*none\b|plain metal|polished metal/i.test(p.stone || '');
+    var base = plain ? ['plain-metal'] : stonesIn(p.stone).filter(function(s){ return s !== 'american-diamond'; });
+    var vs = (p.variants || []).filter(function(v){ return v && v.label; });
+    p._offers = vs.length ? vs.map(function(v){
+      var st = stonesIn(v.label), mt = metalsIn(v.label);
+      return { v: v, price: numOf(v.price), stones: st.length ? st : base, metals: mt.length ? mt : metalsIn(p.metal), free: !(numOf(v.ship) > 0) };
+    }) : [{ v: null, price: numOf(p.price), stones: base, metals: metalsIn(p.metal), free: true }];
+    return p._offers;
+  }
+  function anyIn(a, b){ for(var i = 0; i < a.length; i++){ if(b.indexOf(a[i]) !== -1) return true; } return false; }
+  function offerOk(o, f){
+    if(f.stone.length && !anyIn(o.stones, f.stone)) return false;
+    if(f.metal.length && !anyIn(o.metals, f.metal)) return false;
+    if(f.price.length || f.min !== '' || f.max !== ''){
+      if(o.price == null) return false;
+      if(f.price.length && !PRICES.some(function(r){ return f.price.indexOf(r[0]) !== -1 && o.price >= r[2] && o.price < r[3]; })) return false;
+      if(f.min !== '' && o.price < +f.min) return false;
+      if(f.max !== '' && o.price > +f.max) return false;
+    }
+    if(f.free && !o.free) return false;
+    return true;
+  }
+  function textOk(p, q){
+    if(!q) return true;
+    var hay = [p.name, p.sku, p.metal, p.stone, p.description, p.details, labelFor(p.category), (p.variants || []).map(function(v){ return v && v.label; }).join(' ')].join(' ').toLowerCase();
+    return q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
+  }
+  function matchOffers(p, f){
+    if(f.cat.length && f.cat.indexOf(p.category) === -1) return null;
+    if(!textOk(p, f.q)) return null;
+    var m = offersOf(p).filter(function(o){ return offerOk(o, f); });
+    return m.length ? m : null;
+  }
+  function optFilters(f){ return !!(f.stone.length || f.metal.length || f.price.length || f.min !== '' || f.max !== '' || f.free); }
+  function countWith(g, val){
+    var f = { cat: F.cat, stone: F.stone, metal: F.metal, price: F.price, min: F.min, max: F.max, free: F.free, q: F.q };
+    if(g === 'free') f.free = true; else f[g] = [val];
+    if(g === 'price'){ f.min = ''; f.max = ''; }
+    var n = 0; ALL.forEach(function(p){ if(matchOffers(p, f)) n++; }); return n;
+  }
+  function activeCount(){ return F.cat.length + F.stone.length + F.metal.length + F.price.length + (F.min !== '' || F.max !== '' ? 1 : 0) + (F.free ? 1 : 0); }
+
+  // ---- URL: filters stay in the address, so a filtered page can be shared and old #category links still work ----
+  function readUrl(){
+    var q = new URLSearchParams(location.search), list = function(k){ return (q.get(k) || '').split(',').filter(Boolean); };
+    var cats = catList().map(function(c){ return c.key; });
+    F.cat = list('cat').filter(function(c){ return cats.indexOf(c) !== -1; });
+    F.stone = list('stone').filter(function(s){ return STONES.some(function(x){ return x[0] === s; }); });
+    F.metal = list('metal').filter(function(s){ return METALS.some(function(x){ return x[0] === s; }); });
+    F.price = list('price').filter(function(s){ return PRICES.some(function(x){ return x[0] === s; }); });
+    F.min = /^\d+$/.test(q.get('min') || '') ? q.get('min') : '';
+    F.max = /^\d+$/.test(q.get('max') || '') ? q.get('max') : '';
+    F.free = q.get('free') === '1';
+    F.sort = SORTS.some(function(s){ return s[0] === q.get('sort'); }) ? q.get('sort') : 'featured';
+    F.q = (q.get('q') || '').trim().toLowerCase().slice(0, 80);
+    var h = decodeURIComponent((location.hash || '').slice(1));
+    if(h && cats.indexOf(h) !== -1 && !F.cat.length) F.cat = [h];
+  }
+  function writeUrl(){
+    var q = new URLSearchParams();
+    ['cat', 'stone', 'metal', 'price'].forEach(function(k){ if(F[k].length) q.set(k, F[k].join(',')); });
+    if(F.min !== '') q.set('min', F.min); if(F.max !== '') q.set('max', F.max);
+    if(F.free) q.set('free', '1'); if(F.sort !== 'featured') q.set('sort', F.sort); if(F.q) q.set('q', F.q);
+    var s = q.toString();
+    try{ history.replaceState(history.state, '', location.pathname + (s ? '?' + s : '')); }catch(e){}
+  }
+
+  function sortList(rows){
+    if(!ORDER_IX){
+      // featured: the main jewelry mixed once per visit, initial necklaces and nose pins after it (same as before)
+      var mix = ALL.filter(function(p){ return LAST_CATS.indexOf(p.category) === -1; });
+      for(var i = mix.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = mix[i]; mix[i] = mix[j]; mix[j] = t; }
+      var rest = []; LAST_CATS.forEach(function(c){ ALL.forEach(function(p){ if(p.category === c) rest.push(p); }); });
+      ORDER_IX = new Map(); mix.concat(rest).forEach(function(p, k){ ORDER_IX.set(p, k); });
+    }
+    var low = function(r){ var ps = r.offers.map(function(o){ return o.price; }).filter(function(x){ return x != null; }); return ps.length ? Math.min.apply(null, ps) : null; };
+    rows.forEach(function(r){ r.low = low(r); });
+    return rows.sort(function(a, b){
+      if(F.sort === 'price-asc' || F.sort === 'price-desc'){
+        if(a.low == null && b.low == null) return ORDER_IX.get(a.p) - ORDER_IX.get(b.p);
+        if(a.low == null) return 1; if(b.low == null) return -1;
+        return F.sort === 'price-asc' ? a.low - b.low : b.low - a.low;
+      }
+      if(F.sort === 'new') return String(b.p.created || '').localeCompare(String(a.p.created || ''));
+      return ORDER_IX.get(a.p) - ORDER_IX.get(b.p);
+    });
+  }
+  function shopCard(p, v){
+    var slug = resolveSlug(p), href = SLUGS && SLUGS.indexOf(slug) > -1 ? '/products/' + slug + '.html' : '';
+    var art = href ? '<a class="card-art card-art-photo" href="' + href + '" aria-label="' + esc(p.name) + '">' + slotHtml(p) + '</a>' : '<div class="card-art card-art-photo">' + slotHtml(p) + '</div>';
+    return '<div class="card">' + art + '<div class="card-body"><h3>' + (href ? '<a href="' + href + '">' + esc(p.name) + '</a>' : esc(p.name)) + '</h3>' +
+      (p.sku ? '<div class="sku-line">SKU: ' + esc(p.sku) + '</div>' : '') + (v && v.label ? '<div class="opt-line">' + esc(v.label) + '</div>' : '') +
+      priceHtml(p) + ctasHtml(p, true, v) + '</div></div>';
+  }
+  function optRow(g, val, text, on, n){
+    return '<label class="sf-o"><input type="checkbox" data-g="' + g + '" value="' + esc(val) + '"' + (on ? ' checked' : '') + '><span class="sf-l">' + esc(text) + '</span><span class="sf-n">' + n + '</span></label>';
+  }
+  function sideHtml(nRes){
+    var h = '<div class="sf-head"><b>Filters</b><button type="button" class="sf-x" data-sf="close" aria-label="Close filters">&times;</button></div><div class="sf-body">';
+    h += '<div class="sf-g"><h3>Category</h3>' + catList().map(function(c){ var n = countWith('cat', c.key), on = F.cat.indexOf(c.key) !== -1; return (n || on) ? optRow('cat', c.key, labelFor(c.key), on, n) : ''; }).join('') + '</div>';
+    h += '<div class="sf-g"><h3>Stone</h3>' + STONES.map(function(s){ var n = countWith('stone', s[0]), on = F.stone.indexOf(s[0]) !== -1; return (n || on) ? optRow('stone', s[0], s[1], on, n) : ''; }).join('') + '</div>';
+    h += '<div class="sf-g"><h3>Metal</h3>' + METALS.map(function(s){ var n = countWith('metal', s[0]), on = F.metal.indexOf(s[0]) !== -1; return (n || on) ? optRow('metal', s[0], s[1], on, n) : ''; }).join('') + '</div>';
+    h += '<div class="sf-g"><h3>Price</h3>' + PRICES.map(function(s){ var n = countWith('price', s[0]), on = F.price.indexOf(s[0]) !== -1; return (n || on) ? optRow('price', s[0], s[1], on, n) : ''; }).join('') +
+      '<div class="sf-range"><label><span>$</span><input type="number" inputmode="numeric" min="0" step="1" placeholder="Min" data-r="min" value="' + esc(F.min) + '" aria-label="Lowest price in dollars"></label><span>to</span>' +
+      '<label><span>$</span><input type="number" inputmode="numeric" min="0" step="1" placeholder="Max" data-r="max" value="' + esc(F.max) + '" aria-label="Highest price in dollars"></label><button type="button" class="sf-go" data-sf="go">Go</button></div></div>';
+    var nf = countWith('free');
+    if(nf || F.free) h += '<div class="sf-g"><h3>Delivery</h3>' + optRow('free', '1', 'Free tracked delivery', F.free, nf) + '</div>';
+    h += '</div><div class="sf-foot"><button type="button" class="sf-clear" data-sf="clear">Clear all</button><button type="button" class="sf-show" data-sf="close">Show ' + nRes + ' result' + (nRes === 1 ? '' : 's') + '</button></div>';
+    return h;
+  }
+  function chipsHtml(){
+    var c = [];
+    F.cat.forEach(function(k){ c.push(['cat', k, labelFor(k)]); });
+    F.stone.forEach(function(k){ c.push(['stone', k, (STONES.filter(function(s){ return s[0] === k; })[0] || [k, k])[1]]); });
+    F.metal.forEach(function(k){ c.push(['metal', k, (METALS.filter(function(s){ return s[0] === k; })[0] || [k, k])[1]]); });
+    F.price.forEach(function(k){ c.push(['price', k, (PRICES.filter(function(s){ return s[0] === k; })[0] || [k, k])[1]]); });
+    if(F.min !== '' || F.max !== '') c.push(['range', '', (F.min !== '' ? '$' + F.min : '$0') + ' to ' + (F.max !== '' ? '$' + F.max : 'any')]);
+    if(F.free) c.push(['free', '1', 'Free tracked delivery']);
+    if(F.q) c.push(['q', '', '"' + F.q + '"']);
+    if(!c.length) return '';
+    return c.map(function(x){ return '<button type="button" class="af" data-af="' + x[0] + '" data-v="' + esc(x[1]) + '">' + esc(x[2]) + ' <span aria-hidden="true">&times;</span><span class="vh"> remove</span></button>'; }).join('') +
+      (c.length > 1 ? '<button type="button" class="af af-all" data-sf="clear">Clear all</button>' : '');
+  }
+  function shopInit(){
+    readUrl();
+    var tools = document.getElementById('catalog-tools');
+    tools.innerHTML =
+      '<div class="sh-top"><label class="search-box"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+      '<input type="search" id="catalog-search" placeholder="Search bracelet, necklace, ring…" autocomplete="off" aria-label="Search jewelry"></label></div>' +
+      '<div class="sh-bar"><button type="button" class="sh-filter" data-sf="open" aria-controls="shop-filters"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<span class="sh-n" id="sh-n"></span></button>' +
+      '<span class="sh-count" id="sh-count" aria-live="polite"></span>' +
+      '<label class="sh-sort"><span>Sort by</span><select id="sh-sort" aria-label="Sort by">' + SORTS.map(function(s){ return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join('') + '</select></label></div>' +
+      '<div class="chips sh-cats" id="sh-cats" aria-label="Categories"></div>' +
+      '<div class="sh-active" id="sh-active"></div>';
+    var inp = document.getElementById('catalog-search'), t = null;
+    inp.value = F.q;
+    inp.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(function(){ F.q = inp.value.trim().toLowerCase().slice(0, 80); shopRender(); }, 150); });
+    document.getElementById('sh-sort').value = F.sort;
+    document.getElementById('sh-sort').addEventListener('change', function(){ F.sort = this.value; shopRender(); track('sort', F.sort); });
+    document.getElementById('sh-cats').addEventListener('click', function(e){
       var b = e.target.closest('.chip'); if(!b) return;
-      ACTIVE = b.getAttribute('data-cat');
-      Array.prototype.forEach.call(box.querySelectorAll('.chip'), function(x){ x.classList.toggle('is-on', x === b); });
-      drawCatalog();
+      var k = b.getAttribute('data-cat'); F.cat = k === 'all' ? [] : [k]; shopRender(); track('cat', k);
     });
+    document.getElementById('sh-active').addEventListener('click', onActive);
+    tools.addEventListener('click', function(e){ var b = e.target.closest('[data-sf]'); if(b) onSf(b.getAttribute('data-sf')); });
+    var side = document.getElementById('shop-filters');
+    if(side){
+      side.addEventListener('change', function(e){
+        var el = e.target, g = el.getAttribute('data-g'); if(!g) return;
+        if(g === 'free') F.free = el.checked;
+        else { var arr = F[g], i = arr.indexOf(el.value); if(el.checked && i === -1) arr.push(el.value); if(!el.checked && i !== -1) arr.splice(i, 1); }
+        shopRender(); track(g, el.value);
+      });
+      side.addEventListener('click', function(e){ var b = e.target.closest('[data-sf]'); if(b) onSf(b.getAttribute('data-sf')); });
+      side.addEventListener('keydown', function(e){ if(e.key === 'Enter' && e.target.getAttribute('data-r')){ e.preventDefault(); onSf('go'); } if(e.key === 'Escape' && sfOpen) onSf('close'); });
+    }
+    window.addEventListener('popstate', function(){ if(sfOpen){ panel(false, true); writeUrl(); } });
+    shopRender();
   }
-
-  function matches(p){
-    if(!QUERY) return true;
-    var hay = [p.name, p.sku, p.metal, p.stone, p.description, p.details, labelFor(p.category)].join(' ').toLowerCase();
-    return QUERY.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
+  function onActive(e){
+    var b = e.target.closest('[data-af],[data-sf]'); if(!b) return;
+    if(b.getAttribute('data-sf')) return onSf(b.getAttribute('data-sf'));
+    var g = b.getAttribute('data-af'), v = b.getAttribute('data-v');
+    if(g === 'range'){ F.min = ''; F.max = ''; }
+    else if(g === 'free') F.free = false;
+    else if(g === 'q'){ F.q = ''; document.getElementById('catalog-search').value = ''; }
+    else { var i = F[g].indexOf(v); if(i !== -1) F[g].splice(i, 1); }
+    shopRender();
   }
-
-  function drawCatalog(){
+  function onSf(a){
+    if(a === 'open') panel(true);
+    else if(a === 'close') panel(false);
+    else if(a === 'clear'){ F.cat = []; F.stone = []; F.metal = []; F.price = []; F.min = ''; F.max = ''; F.free = false; F.q = ''; var s = document.getElementById('catalog-search'); if(s) s.value = ''; shopRender(); }
+    else if(a === 'go'){
+      var side = document.getElementById('shop-filters'), mn = side.querySelector('[data-r="min"]'), mx = side.querySelector('[data-r="max"]');
+      var a1 = String(Math.max(0, Math.round(+mn.value || 0))), b1 = String(Math.max(0, Math.round(+mx.value || 0)));
+      F.min = mn.value === '' ? '' : a1; F.max = mx.value === '' ? '' : b1;
+      if(F.min !== '' && F.max !== '' && +F.min > +F.max){ var t = F.min; F.min = F.max; F.max = t; }
+      shopRender(); track('price_range', (F.min || '0') + '-' + (F.max || ''));
+    }
+  }
+  // phone: the filters open as a full-screen panel; the phone's back button closes it
+  function panel(open, fromHistory){
+    var side = document.getElementById('shop-filters'); if(!side || open === sfOpen) return;
+    sfOpen = open;
+    side.classList.toggle('open', open);
+    document.documentElement.classList.toggle('sf-lock', open);
+    if(open){ try{ history.pushState({ sf: 1 }, '', location.href); sfPushed = true; }catch(e){} var x = side.querySelector('.sf-x'); if(x) try{ x.focus({ preventScroll: true }); }catch(e){} }
+    else {
+      if(sfPushed && !fromHistory){ sfPushed = false; try{ history.back(); }catch(e){} }
+      sfPushed = false;
+      var r = document.getElementById('shop'); if(r && r.getBoundingClientRect().top < 0) r.scrollIntoView();
+    }
+  }
+  function track(g, v){ try{ if(typeof gtag === 'function') gtag('event', 'shop_filter', { filter_group: g, filter_value: String(v).slice(0, 60) }); }catch(e){} }
+  function shopRender(){
+    var rows = [];
+    ALL.forEach(function(p){ var m = matchOffers(p, F); if(m) rows.push({ p: p, offers: m }); });
+    sortList(rows);
+    var opt = optFilters(F), html = '';
+    rows.forEach(function(r){
+      var best = null;
+      if(opt){ r.offers.forEach(function(o){ if(o.v && (!best || (o.price != null && (best.price == null || o.price < best.price)))) best = o; }); }
+      html += shopCard(r.p, best && best.v) + '\n';
+    });
     var container = document.getElementById('product-catalog');
-    var byCat = {};
-    ALL.forEach(function(p){
-      if(ACTIVE !== 'all' && p.category !== ACTIVE) return;
-      if(!matches(p)) return;
-      (byCat[p.category] = byCat[p.category] || []).push(p);
-    });
-    var order = catList().map(function(c){ return c.key; }).filter(function(c){ return byCat[c]; });
-    var html = '';
-    if(ACTIVE === 'all' && !QUERY){
-      if(!MIX){
-        MIX = ALL.filter(function(p){ return LAST_CATS.indexOf(p.category) === -1 && p.type !== 'video'; });
-        for(var i = MIX.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var tmp = MIX[i]; MIX[i] = MIX[j]; MIX[j] = tmp; }
-      }
-      if(MIX.length){
-        html += '<div class="cat-head reveal" id="all-jewelry">Jewelry</div>\n<div class="grid4 reveal-stagger" style="margin-bottom:56px;">\n';
-        MIX.forEach(function(p){ html += photoCard(p) + '\n'; });
-        html += '</div>\n';
-      }
-      order = order.filter(function(c){ return LAST_CATS.indexOf(c) !== -1; });
-    }
-    order.forEach(function(cat){
-      var items = byCat[cat];
-      var hasVideo = items.some(function(p){ return p.type === 'video'; });
-      html += '<div class="cat-head reveal" id="'+esc(cat)+'">'+esc(labelFor(cat))+'</div>\n';
-      html += '<div class="'+(hasVideo ? 'grid-4v' : 'grid4')+' reveal-stagger" style="margin-bottom:56px;">\n';
-      items.forEach(function(p){ html += (p.type === 'video' ? videoCard(p) : photoCard(p)) + '\n'; });
-      html += '</div>\n';
-    });
-    if(!order.length){
-      html = '<p class="catalog-loading reveal is-visible">No pieces match your search. Message us on <a href="'+waLink('Hi Style Of Life, I am looking for: '+(QUERY||'a custom piece'))+'" target="_blank" rel="noopener">WhatsApp</a> and we will make it for you.</p>';
-    }
     container.removeAttribute('data-loading');
-    container.innerHTML = html;
+    container.innerHTML = rows.length ? '<div class="grid4 shop-grid">' + html + '</div>' :
+      '<div class="shop-empty"><p>No pieces match these filters.</p><p><button type="button" class="btn btn-outline" data-sf="clear">Clear all filters</button></p><p>Looking for something special? Message us on <a href="' + waLink('Hi Style Of Life, I am looking for: ' + (F.q || 'a custom piece')) + '" target="_blank" rel="noopener">WhatsApp</a> and we will make it for you.</p></div>';
+    var emp = container.querySelector('.shop-empty [data-sf]'); if(emp) emp.addEventListener('click', function(){ onSf('clear'); });
+    var side = document.getElementById('shop-filters');
+    if(side){
+      // keep the panel where the customer was, and keep keyboard focus on the same box
+      var body0 = side.querySelector('.sf-body'), top0 = side.scrollTop, btop0 = body0 ? body0.scrollTop : 0, ae = document.activeElement;
+      var fg = ae && side.contains(ae) ? ae.getAttribute('data-g') : null, fv = fg ? ae.value : null;
+      side.innerHTML = sideHtml(rows.length);
+      side.scrollTop = top0; var body1 = side.querySelector('.sf-body'); if(body1) body1.scrollTop = btop0;
+      if(fg){ var again = side.querySelector('input[data-g="' + fg + '"][value="' + String(fv).replace(/"/g, '') + '"]'); if(again) try{ again.focus({ preventScroll: true }); }catch(e){} }
+    }
+    var n = activeCount();
+    document.getElementById('sh-n').textContent = n ? ' (' + n + ')' : '';
+    document.getElementById('sh-count').textContent = rows.length + ' result' + (rows.length === 1 ? '' : 's') + (F.q ? ' for "' + F.q + '"' : '');
+    document.getElementById('sh-sort').value = F.sort;
+    var cats = catList();
+    document.getElementById('sh-cats').innerHTML = '<button type="button" class="chip' + (F.cat.length ? '' : ' is-on') + '" data-cat="all">All</button>' +
+      cats.map(function(c){ return '<button type="button" class="chip' + (F.cat.length === 1 && F.cat[0] === c.key ? ' is-on' : '') + '" data-cat="' + esc(c.key) + '">' + esc(labelFor(c.key)) + '</button>'; }).join('');
+    document.getElementById('sh-active').innerHTML = chipsHtml();
+    writeUrl();
     if(window.SOL_initReveal) window.SOL_initReveal();
     if(window.SOL_initVideoAutoplay) window.SOL_initVideoAutoplay();
   }
