@@ -5,7 +5,10 @@
   // A page that opens hidden (in-app browser, background tab) gets no entrance animation, so nothing waits on an observer that may not fire.
   if(reduce || !('IntersectionObserver' in window) || document.visibilityState === 'hidden') return;
   var root = document.documentElement;
-  root.classList.add('js-anim');
+  // 13 Dec 2026 (owner): no entrance fades. Content is always shown at once, so the page never looks faded or blurred
+  // when a customer taps a link like Contact or scrolls fast. The engine below stays off: js-anim is not added.
+  var ENTRANCE = false;
+  if(ENTRANCE) root.classList.add('js-anim');
 
   // ---- entrance animation engine ----
   var io = new IntersectionObserver(function(es){
@@ -76,8 +79,8 @@
     // about page photo
     document.querySelectorAll('.split-art-photo').forEach(function(p){ setA(p, 'zoom', 0); });
   }
-  window.SOL_initReveal = scan;          // render.js calls this after it adds products / reviews
-  scan();
+  window.SOL_initReveal = ENTRANCE ? scan : function(){};   // render.js calls this after it adds products / reviews
+  if(ENTRANCE) scan();
   // Safety net: if the observer has not shown what is already on screen after 2.5 s, show it anyway.
   setTimeout(function(){
     document.querySelectorAll('[data-a]:not(.a-in)').forEach(function(el){
@@ -116,7 +119,7 @@
     if(hero && y < window.innerHeight * 1.2){
       var k = Math.min(1, y / 600);
       if(heroArt) heroArt.style.transform = 'translate3d(0,' + (y * 0.12).toFixed(1) + 'px,0) scale(' + (1 - k * 0.06).toFixed(3) + ')';
-      if(heroTxt){ heroTxt.style.transform = 'translate3d(0,' + (y * -0.06).toFixed(1) + 'px,0)'; heroTxt.style.opacity = (1 - k * 0.7).toFixed(3); }
+      if(heroTxt){ heroTxt.style.transform = 'translate3d(0,' + (y * -0.06).toFixed(1) + 'px,0)'; }
     }
     document.querySelectorAll('[data-par]').forEach(function(el){
       var r = el.getBoundingClientRect(); if(r.bottom < 0 || r.top > window.innerHeight) return;

@@ -1326,3 +1326,34 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .rev-video-who{font-size:.92rem; color:var(--charcoal-soft); margin:0 0 8px;}
 .rev-video-note{font-size:.9rem; line-height:1.6; color:var(--charcoal-soft); margin:0 0 18px;}
 @media(max-width:760px){.rev-video{grid-template-columns:1fr; gap:22px; padding:18px;} .rev-video-media{width:100%; max-width:320px; margin:0 auto;} .rev-video-quote{font-size:1.3rem;}}
+
+/* ===== 13 Dec 2026 (owner): no entrance fades anywhere. Content is always shown at once, so the page never looks
+   faded, blank or blurred when a customer taps a link like Contact or scrolls fast. Gallery and hero-video
+   cross-fades, button feedback and the cart animation are kept. ===== */
+.hero-eyebrow,.hero-title,.hero-copy,.hero-ctas-anim,.hero-art,
+.reveal,.reveal.is-visible,.reveal-stagger>*,.reveal-stagger.is-visible>*,
+.dsplit-copy>*,.dsplit.in .dsplit-copy>*,.dsplit-copy .kicker,
+.js-anim [data-a],.js-anim [data-a].a-in,.js-anim [data-a] .wi,
+.rv,.rv.rv-in,.rev-stars,.kicker,.slot img{opacity:1 !important; transform:none !important; filter:none !important; animation:none !important; transition:none !important;}
+.feature.reveal .feature-img img,.dsplit-img .slot,.dsplit.flip .dsplit-img .slot{clip-path:none !important; transition:none !important;}
+.buy-row,.ship-est,.prod-cta,.order-box.open,.ci,.occasion-card{animation:none !important;}
+
+/* ===== photo viewer on product pages (js/lightbox.js, 13 Dec 2026): tap a photo to see it big, swipe, pinch or double-tap to zoom ===== */
+.lb-open{position:absolute; top:10px; left:10px; z-index:3; width:38px; height:38px; border:0; border-radius:50%; background:rgba(20,18,15,.62); color:#fff; display:flex; align-items:center; justify-content:center; cursor:zoom-in; box-shadow:0 1px 4px rgba(0,0,0,.25);}
+.lb-open:focus-visible{outline:2px solid #fff; outline-offset:2px;}
+.lb{position:fixed; inset:0; z-index:1000; display:none; background:#0d0c0b; touch-action:none; -webkit-user-select:none; user-select:none; overscroll-behavior:contain;}
+.lb.on{display:block;}
+.lb-stage{position:absolute; inset:0; overflow:hidden; touch-action:none;}
+.lb-track{display:flex; height:100%; will-change:transform;}
+.lb-slide{flex:0 0 100%; width:100%; height:100%; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+.lb-slide img{display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; transform-origin:center center; will-change:transform; -webkit-user-drag:none; user-select:none;}
+.lb-top{position:absolute; top:0; left:0; right:0; z-index:2; display:flex; justify-content:space-between; align-items:center; padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px 16px; pointer-events:none;}
+.lb-count{color:#fff; font:600 14px/1 var(--font-body,system-ui,sans-serif); background:rgba(255,255,255,.14); padding:7px 11px; border-radius:999px;}
+.lb-count:empty{visibility:hidden;}
+.lb-x{pointer-events:auto; width:44px; height:44px; border:0; border-radius:50%; background:rgba(255,255,255,.16); color:#fff; font-size:30px; line-height:44px; text-align:center; cursor:pointer; padding:0;}
+.lb-arr{position:absolute; top:50%; z-index:2; width:48px; height:48px; margin-top:-24px; border:0; border-radius:50%; background:rgba(255,255,255,.16); color:#fff; font-size:32px; line-height:44px; text-align:center; cursor:pointer; padding:0;}
+.lb-arr:disabled{opacity:.25; cursor:default;}
+.lb-prev{left:12px;} .lb-next{right:12px;}
+.lb-tip{position:absolute; left:0; right:0; bottom:calc(16px + env(safe-area-inset-bottom,0px)); margin:0; text-align:center; color:rgba(255,255,255,.72); font:500 12px/1.4 var(--font-body,system-ui,sans-serif); pointer-events:none;}
+@media (hover:none){ .lb-arr{display:none;} }
+html.lb-lock,html.lb-lock body{overflow:hidden !important;}
