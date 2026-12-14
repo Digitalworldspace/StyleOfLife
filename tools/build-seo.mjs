@@ -207,7 +207,7 @@ function page({ title, desc, urlPath, image, ogType, schema, body, ch, extraMeta
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
 ${extraMeta || ''}
-${image ? `<meta property="og:image" content="${esc(image)}">\n<meta name="twitter:image" content="${esc(image)}">` : ''}
+${image ? `<meta property="og:image" content="${esc(image)}">${IMGDIM.has(image) ? `\n<meta property="og:image:width" content="${IMGDIM.get(image).w}">\n<meta property="og:image:height" content="${IMGDIM.get(image).h}">` : ''}\n<meta name="twitter:image" content="${esc(image)}">` : ''}
 <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
@@ -306,7 +306,51 @@ const SHIPPING_LD = { '@type': 'OfferShippingDetails', shippingRate: { '@type': 
   deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 8, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 7, maxValue: 10, unitCode: 'DAY' } } };
 
 // ---------- 5. main ----------
+
+// RND-20261214-1: read image width and height from the first bytes of each product photo (JPEG, PNG, WebP; no packages). Only reports; never fails the build and never changes an image.
+const IMGDIM = new Map();
+function dimFromBytes(b) {
+  try {
+    if (b.length > 24 && b[0] === 0x89 && b[1] === 0x50) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+    if (b.length > 30 && b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+      const t = b.toString('ascii', 12, 16);
+      if (t === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+      if (t === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+      if (t === 'VP8L') { const v = b.readUInt32LE(21); return { w: (v & 0x3fff) + 1, h: ((v >> 14) & 0x3fff) + 1 }; }
+    }
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      let i = 2;
+      while (i + 9 < b.length) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1];
+        if (m === 0xd8 || m === 0x01 || (m >= 0xd0 && m <= 0xd7) || m === 0xff) { i += m === 0xff ? 1 : 2; continue; }
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+    }
+  } catch (e) { /* ignore */ }
+  return null;
+}
+async function probeImages(list) {
+  const urls = [...new Set(list.flatMap((p) => [p.image, ...(p.images || [])]).filter((u) => typeof u === 'string' && /^https:\/\//.test(u)))];
+  const t0 = Date.now();
+  let fail = 0;
+  for (let i = 0; i < urls.length && Date.now() - t0 < 120000 && fail < 12; i += 12) {
+    await Promise.all(urls.slice(i, i + 12).map(async (u) => {
+      try {
+        const r = await fetch(u, { headers: { Range: 'bytes=0-65535' }, signal: AbortSignal.timeout(8000) });
+        if (!r.ok) { fail++; return; }
+        const d = dimFromBytes(Buffer.from(await r.arrayBuffer()));
+        if (d && d.w > 0 && d.h > 0) IMGDIM.set(u, d);
+      } catch (e) { fail++; }
+    }));
+  }
+  const small = [...IMGDIM].filter(([, d]) => Math.min(d.w, d.h) < 800);
+  console.log(`Image size check: ${IMGDIM.size} of ${urls.length} photos measured${fail >= 12 ? ' (stopped early, network)' : ''}; ${small.length} with a short side under 800 px`);
+  small.slice(0, 40).forEach(([u, d]) => console.log(`  small image ${d.w}x${d.h}: ${u}`));
+}
 const { products: all, images: siteImages } = await loadData();
+await probeImages(all);
 const ch = chrome();
 const LOOSE_SIZES = [['up to 0.80', '0.002'], ['0.80 – 0.90', '0.003'], ['0.90 – 1.00', '0.004'], ['1.00 – 1.10', '0.005'], ['1.10 – 1.15', '0.006'], ['1.15 – 1.20', '0.007'], ['1.20 – 1.25', '0.008'], ['1.25 – 1.30', '0.009'], ['1.30 – 1.35', '0.010'], ['1.35 – 1.40', '0.011'], ['1.40 – 1.45', '0.012'], ['1.45 – 1.50', '0.013'], ['1.50 – 1.55', '0.014'], ['1.55 – 1.60', '0.016'], ['1.60 – 1.70', '0.018'], ['1.70 – 1.80', '0.021'], ['1.80 – 1.90', '0.025'], ['1.90 – 2.00', '0.029'], ['2.00 – 2.10', '0.035'], ['2.10 – 2.20', '0.039'], ['2.20 – 2.30', '0.044'], ['2.30 – 2.40', '0.052'], ['2.40 – 2.50', '0.058'], ['2.50 – 2.60', '0.069'], ['2.60 – 2.70', '0.074'], ['2.70 – 2.80', '0.078'], ['2.80 – 2.90', '0.086'], ['2.90 – 3.00', '0.095'], ['3.00 – 3.10', '0.108'], ['3.10 – 3.20', '0.116'], ['3.20 – 3.30', '0.125'], ['3.30 – 3.40', '0.135'], ['3.40 – 3.50', '0.146'], ['3.50 – 3.60', '0.159'], ['3.60 – 3.70', '0.175'], ['3.80', '0.200'], ['4.10', '0.250'], ['4.50', '0.330'], ['4.80', '0.400'], ['5.20', '0.500'], ['5.80', '0.750'], ['6.50', '1.000']];  // [size mm, approx carat per stone] from the owner's sieve chart (2026-11-22)
 const isEnquiry = (p) => !lowPrice(p) && p.category === 'loose-diamonds';  // loose stones: no fixed price, enquire on WhatsApp
@@ -524,7 +568,7 @@ for (const p of items) {
   })();
   // RND-20261201-1: plain text link to Pinterest's save page (no script, no widget, no tracking). Text comes from the product data; no certificate words.
   const pinDesc = trim(`${p.name}, made to order jewelry gift from Style Of Life.${p.metal ? ' Metals: ' + p.metal + '.' : ''}`.replace(/\b(SGL|certified|certificate)\b/gi, '').replace(/\s{2,}/g, ' '), 480);
-  const pinLink = gal.length ? `<p class="pin-save"><a href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(DOMAIN + '/products/' + p.slug + '.html')}&amp;media=${encodeURIComponent(gal[0])}&amp;description=${encodeURIComponent(desc)}" target="_blank" rel="noopener">Save to Pinterest</a></p>` : '';
+  const pinLink = gal.length ? `<p class="pin-save"><a href="https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(DOMAIN + '/products/' + p.slug + '.html')}&amp;media=${encodeURIComponent(gal.find((u) => { const d = IMGDIM.get(u); return d && d.h >= 1.3 * d.w; }) || gal[0])}&amp;description=${encodeURIComponent(desc)}" target="_blank" rel="noopener">Save to Pinterest</a></p>` : '';
   // RND-20261201-2: product tags that Pinterest rich pins read; price is the same From price shown on the page
   // RND-20261209-1: meta price = price of the option shown selected on landing (first option, same as the page script); falls back to the From price. Prices come only from the data.
   const defVar = (p.variants || []).filter((v) => v.label)[0];
@@ -659,7 +703,6 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
 {
   const faq = [
     ['How long does it take to receive my order?', 'Every piece is made to order in Surat, India: 3 to 8 days manufacturing time, then 7 to 10 days delivery time. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.'],
-    ...(TODAY_IST <= '2026-12-10' ? [['Can I get my order in time for Christmas?', 'Yes. Order by Dec 10, 2026 for Christmas. Every piece is made to order in Surat, India: 3 to 8 days manufacturing time, then 7 to 10 days delivery time. Delivery is tracked worldwide and free on most pieces (any shipping fee is shown before you order), and a gift box is included. If you are close to the date, message us on WhatsApp before you order.']] : []),
     ['Do you accept returns or exchanges?', 'Because each piece is made to order just for you, we do not accept returns or exchanges on rings, necklaces, earrings or bracelets. Every detail is shown on the product page, and you are always welcome to message us before ordering with any question or change request.'],
     ['Can a ring be resized?', 'Rings are made to order in your size and cannot be resized later, so please send us your ring size before you order. Custom sizes are welcome.'],
     ['Can I cancel my order?', 'Yes. Cancellation is free within 5 hours of placing your order.'],

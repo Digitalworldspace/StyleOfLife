@@ -5,12 +5,10 @@
   'use strict';
   var WA='https://wa.me/916352925472';
   function ev(n,p){ try{ if(typeof gtag==='function'){ p=p||{}; p.transport_type='beacon'; gtag('event',n,p); } }catch(e){} }
-  function xmasOpen(){ return new Date() < new Date(2026,11,11); }
   // Christmas scratch: shown only until the end of Christmas Day
   function xmasSeason(){ return new Date() < new Date(2026,11,26); }
   function perks(){
     var li=['Tracked delivery worldwide','Gift box included','Made to order: 3 to 8 days manufacturing, then 7 to 10 days delivery'];
-    if(xmasOpen()) li.push('Order by Dec 10 for Christmas');
     return '<ul>'+li.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
   }
   function money(n){ return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
