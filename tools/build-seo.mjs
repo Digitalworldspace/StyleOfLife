@@ -261,12 +261,12 @@ function fitFacts(p) {
   const bits = [len ? len + ' in' : '', /lobster clasp/i.test(line) ? 'lobster clasp' : ''].filter(Boolean);
   return bits.length ? bits.join(', ').replace(/^./, (c) => c.toUpperCase()) : '';
 }
-function card(p) {
+function card(p, priceHtml) {
   const lo = fromPrice(p);
   return `<article class="scard">
   <a class="scard-img" href="/products/${p.slug}.html">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.alt || p.name)}" loading="lazy" decoding="async" width="600" height="600">` : '<span class="scard-ph" aria-hidden="true"></span>'}</a>
   <div class="scard-body"><h2><a href="/products/${p.slug}.html">${esc(p.name)}</a></h2>
-  ${lo ? `<p class="scard-price">From ${money(lo)}</p>` : '<p class="scard-price">Enquire on WhatsApp</p>'}
+  ${priceHtml || (lo ? `<p class="scard-price">From ${money(lo)}</p>` : '<p class="scard-price">Enquire on WhatsApp</p>')}
   ${p.metal ? `<p class="scard-meta">${esc(p.metal)}</p>` : ''}
   ${fitFacts(p) ? `<p class="scard-meta scard-fit">${esc(fitFacts(p))}</p>` : ''}
   ${XMAS_ON && p.category === 'bracelets' && lo ? '<p class="scard-xmas xmas-until">Order by Dec 10, 2026 for Christmas</p>' : ''}
@@ -461,6 +461,20 @@ let valPage = null;
       ['Is every piece made to order?', 'Yes. Every piece is made to order in Surat, India: 3 to 8 days manufacturing time, then 7 to 10 days delivery time. We send a printable gift card with a photo of your piece the same day you order.'],
       ['How is it delivered?', 'Every parcel ships worldwide with tracking and a gift box is included. Delivery is free on most pieces; any shipping fee is shown before you order.']
     ];
+    // RND-20261215-1: one true gift sentence per style and a clear price label per stone family. Every number is read from the product data; nothing is typed by hand.
+    const GIFT_WHY = { bracelets: 'A bracelet she can wear every day. Made to order, gift box included.', 'initial-necklaces': 'Carries her letter, so it feels personal. Made to order, gift box included.', earrings: 'A pair she can wear with anything. Made to order, gift box included.', rings: 'Made in her size: message us her ring size before you order. Gift box included.' };
+    const valPrice = (p) => {
+      const lo = fromPrice(p);
+      if (!lo) return '';
+      if (adMix(p)) {
+        const vs = (p.variants || []).filter((v) => v && v.label && num(v.price).length);
+        const minOf = (l) => (l.length ? Math.min(...[].concat(...l.map((v) => num(v.price)))) : null);
+        const ad = minOf(vs.filter(isAdVar)), other = minOf(vs.filter((v) => !isAdVar(v)));
+        const kind = (optParts(p.stone) || {}).kind;
+        if (ad && other && kind && /^(moissanite|lab grown diamond)$/i.test(kind)) return `<p class="scard-price val-price">${esc(kind)} from ${money(other)}</p><p class="scard-meta val-price-ad">American Diamond option (diamond simulant) from ${money(ad)}</p>`;
+      }
+      return '';
+    };
     const toc = [['picks', 'Gift picks'], ['choose', 'How to choose'], ['faq', 'Quick answers']];
     const body = `<section class="section cat-page guide-page val-guide">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>Valentine&rsquo;s Day gifts</span></nav>
@@ -469,7 +483,7 @@ let valPage = null;
   <div class="guide-body"><p class="guide-answer"><b>Valentine&rsquo;s Day is Sunday, February 14, 2027. Every piece below is made to order in Surat, India, with 3 to 8 days manufacturing time and 7 to 10 days delivery time, with tracked delivery worldwide and a gift box included.</b></p>
   <nav class="val-toc" aria-label="On this page"><ul>${toc.map((t) => `<li><a href="#${t[0]}">${t[1]}</a></li>`).join('')}</ul></nav></div>
   <h2 id="picks" class="val-h2">Gift picks</h2>
-  <div class="sgrid">${picks.map(([lab, p]) => `<div class="val-pick"><p class="val-label">${esc(lab)}</p>${card(p)}</div>`).join('\n')}</div>
+  <div class="sgrid">${picks.map(([lab, p]) => `<div class="val-pick"><p class="val-label">${esc(lab)}</p>${card(p, valPrice(p))}${GIFT_WHY[p.category] ? `<p class="val-why"><b>Why it makes a gift:</b> ${esc(GIFT_WHY[p.category])}</p>` : ''}</div>`).join('\n')}</div>
   <div class="guide-body">
     <h2 id="choose">How to choose</h2>
     <p><b>By budget:</b> ${budget || '<a href="/jewelry.html">see all jewelry</a>'}. Each piece lists its starting price and the price for every metal.</p>
@@ -644,6 +658,7 @@ for (const p of items) {
     </div>
   </div>
   <div class="cat-faq prod-faq"><h2>Questions about this piece, answered</h2>${pfaq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div>
+  ${['bracelets', 'necklaces', 'initial-necklaces', 'earrings'].includes(p.category) ? '<p class="prod-care"><b>Care:</b> keep it in the gift box when not worn, wipe with a soft dry cloth, and take it off before swimming or bathing.</p>' : ''}
   ${p.category === 'bracelets' ? giftGuideLine : ''}
   <p class="prod-explore">Explore more: <a href="/lab-grown-diamond-rings.html">lab grown diamond rings</a> · <a href="/diamond-initial-necklaces.html">diamond initial necklaces</a> · <a href="/diamond-necklaces.html">diamond necklaces</a> · <a href="/diamond-earrings.html">diamond earrings</a> · <a href="/guides/">gift guides</a></p>
   ${related.length ? `<div class="prod-related"><h2>More ${esc(catLabel.toLowerCase())}</h2><div class="sgrid">${related.map(card).join('\n')}</div></div>` : ''}
