@@ -51,6 +51,18 @@
     if (e.target.dataset.f === 'qty') { it.qty = Math.max(1, Math.min(10, parseInt(e.target.value, 10) || 1)); C.set(a); draw(); }
   });
   function val(n) { var e = form.elements[n]; return e ? String(e.value || '').trim() : ''; }
+  // 15 Dec 2026 (owner: optimise ads): Meta and GA4 events for checkout, order request and PayPal purchase (no personal data)
+  function ids(a) { return a.map(function (it) { return String(it.sku || ''); }); }
+  function nItems(a) { return a.reduce(function (n, it) { return n + (it.qty || 1); }, 0); }
+  function track(fbName, gaName, a, value, extra, evId) {
+    try {
+      var v = Math.round(value * 100) / 100;
+      if (typeof fbq === 'function') { var p = { content_ids: ids(a), content_type: 'product', num_items: nItems(a), value: v, currency: 'USD' }; if (evId) fbq('track', fbName, p, { eventID: evId }); else fbq('track', fbName, p); }
+      if (typeof gtag === 'function') { var g = { currency: 'USD', value: v }; for (var k in (extra || {})) g[k] = extra[k]; gtag('event', gaName, g); }
+    } catch (e) {}
+  }
+  var icSent = false;
+  form.addEventListener('focusin', function () { if (icSent) return; var a = C.get(); if (!a.length) return; icSent = true; track('InitiateCheckout', 'begin_checkout', a, totals().tot / 100); });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (val('website')) return;
@@ -71,6 +83,7 @@
       if (!r.ok) throw new Error('bad');
       var lines = a.map(function (it) { return it.name + ' (' + it.sku + ')' + (it.variant ? ', ' + it.variant : '') + (it.size ? ', size ' + it.size : '') + ', qty ' + (it.qty || 1); });
       var t = a.reduce(function (s, it) { return s + C.num(it.price) * (it.qty || 1); }, 0);
+      track('Lead', 'generate_lead', a, t, null, ref);
       C.set([]);
       wrap.hidden = true; done.hidden = false;
       document.getElementById('cart-ref').textContent = ref;
@@ -139,6 +152,7 @@
               return row;
             });
             var lines = a.map(function (it) { return it.name + ' (' + it.sku + ')' + (it.variant ? ', ' + it.variant : '') + (it.size ? ', size ' + it.size : '') + ', qty ' + (it.qty || 1); });
+            track('Purchase', 'purchase', a, t.tot / 100, { transaction_id: String(capId) }, String(capId));
             function finish(saved) {
               C.set([]); wrap.hidden = true; done.hidden = false;
               document.getElementById('cart-ref').textContent = ref;

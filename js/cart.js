@@ -9,6 +9,12 @@
     var a = get(), f = a.filter(function (x) { return x.sku === it.sku && x.variant === it.variant; })[0];
     if (f) f.qty = Math.min(10, (f.qty || 1) + (it.qty || 1)); else a.push({ sku: it.sku, name: it.name, img: it.img, url: it.url, variant: it.variant || '', price: it.price || '', ship: it.ship || '', qty: it.qty || 1, size: '' });
     set(a);
+    // 15 Dec 2026 (owner: optimise ads): tell Meta and GA4 that a piece went into the bag (no personal data)
+    try {
+      var v = Math.round(num(it.price) * (it.qty || 1) * 100) / 100, id = String(it.sku || '');
+      if (typeof fbq === 'function') fbq('track', 'AddToCart', { content_ids: [id], content_name: String(it.name || ''), content_type: 'product', value: v, currency: 'USD' });
+      if (typeof gtag === 'function') gtag('event', 'add_to_cart', { currency: 'USD', value: v, items: [{ item_id: id, item_name: String(it.name || ''), item_variant: String(it.variant || ''), price: num(it.price), quantity: it.qty || 1 }] });
+    } catch (e) {}
   }
   function badge() {
     var nav = document.querySelector('.nav-right'); if (!nav) return;
