@@ -24,11 +24,11 @@
     var n = count();
     a.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>' + (n ? '<span class="cart-n">' + n + '</span>' : '');
   }
-  // ship window: 5 to 8 working days from today (Saturday and Sunday are skipped)
+  // ship window (16 Dec 2026, owner): made to order 7 to 8 days, counted here as working days from today (Saturday and Sunday are skipped)
   function wd(n) { var d = new Date(), i = 0; while (i < n) { d.setDate(d.getDate() + 1); var w = d.getDay(); if (w !== 0 && w !== 6) i++; } return d; }
   var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function fmt(d) { return d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear(); }
-  function ship(a, b) { var x = document.getElementById(a), y = document.getElementById(b); if (x) x.textContent = fmt(wd(5)); if (y) y.textContent = fmt(wd(8)); }
+  function ship(a, b) { var x = document.getElementById(a), y = document.getElementById(b); if (x) x.textContent = fmt(wd(7)); if (y) y.textContent = fmt(wd(8)); }
   function pop(btn) {
     if (!btn || btn.classList.contains('went')) return;
     btn.classList.add('went');

@@ -8,7 +8,7 @@
   // Christmas scratch: shown only until the end of Christmas Day
   function xmasSeason(){ return new Date() < new Date(2026,11,26); }
   function perks(){
-    var li=['Tracked delivery worldwide','Gift box included','Made to order: 3 to 8 days manufacturing, then 7 to 10 days delivery'];
+    var li=['Tracked delivery worldwide','Gift box included','Made to order: 7 to 8 days manufacturing, then 7 to 10 working days delivery'];
     return '<ul>'+li.map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';
   }
   function money(n){ return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,','); }

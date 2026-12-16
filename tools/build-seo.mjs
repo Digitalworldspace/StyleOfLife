@@ -74,7 +74,7 @@ function norm(p) {
 }
 
 // ---------- 2. category copy (only true facts from the listings) ----------
-const COMMON_FAQ_SHIP = ['How long does it take and how is it shipped?', 'Every piece is made to order : 3 to 8 days manufacturing time, then 7 to 10 days delivery time. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.'];
+const COMMON_FAQ_SHIP = ['How long does it take and how is it shipped?', 'Every piece is made to order : 7 to 8 days manufacturing time, then 7 to 10 working days delivery time. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.'];
 const CATS = {
   rings: {
     slug: 'lab-grown-diamond-rings', label: 'Lab Grown Diamond Rings', short: 'Rings',
@@ -88,7 +88,7 @@ const CATS = {
     faq: [
       ['Are your diamond rings certified?', 'Our lab grown diamond rings come with an individual SGL certificate for the diamond in your order. You can verify SGL reports at sgl-labs.com.'],
       ['Which metals can I choose?', '925 sterling silver, 9K gold, 14K gold and 18K gold, each in yellow, white or rose tone. Every option is described by its actual metal; tone finishes are never presented as solid gold.'],
-      ['Do you have lab grown diamond engagement and proposal rings?', 'Yes. Our four prong solitaires, halo rings and slim pavé band rings are popular as engagement and proposal rings. Each is made to order in Surat in your choice of 925 silver, 9K, 14K or 18K gold, with an SGL certified lab grown diamond. Order early for a proposal date: made to order takes 3 to 8 days plus 7 to 10 days of tracked delivery, and rings cannot be returned or resized.'],
+      ['Do you have lab grown diamond engagement and proposal rings?', 'Yes. Our four prong solitaires, halo rings and slim pavé band rings are popular as engagement and proposal rings. Each is made to order in Surat in your choice of 925 silver, 9K, 14K or 18K gold, with an SGL certified lab grown diamond. Order early for a proposal date: made to order takes 7 to 8 days plus 7 to 10 working days of tracked delivery, and rings cannot be returned or resized.'],
       ['Can I get a custom ring size?', 'Yes. Message us your size or measurements on WhatsApp or add a custom size request when you order. Because rings are made to order, they cannot be returned, exchanged or resized.'],
       COMMON_FAQ_SHIP
     ]
@@ -105,7 +105,7 @@ const CATS = {
       'Christmas gift: order by December 10 so your made-to-order letter necklace can reach you before Christmas.'
     ],
     faq: [
-      ['Can I get an initial necklace before Christmas?', 'Order by December 10. Every piece is made to order (3 to 8 days manufacturing time) and ships with tracked delivery (7 to 10 days) (free on most pieces).'],
+      ['Can I get an initial necklace before Christmas?', 'Order by December 10. Every piece is made to order (7 to 8 days manufacturing time) and ships with tracked delivery (7 to 10 working days) (free on most pieces).'],
       ['What chain lengths are available?', 'A 16 inch close fit or an 18 inch classic fit chain.'],
       ['Do you have every letter, like a letter M necklace or a K initial pendant?', 'Yes. Every letter from A to Z is available as a lab diamond initial pendant, made to order in 925 sterling silver, 9K, 14K or 18K gold. Open your letter to see its price for each metal.'],
       ['Which metals can I choose?', '925 sterling silver, 9K gold, 14K gold and 18K gold.'],
@@ -233,8 +233,8 @@ const isAdVar = (v) => AD_RE.test((v && v.label) || '');
 const adMix = (p) => { const vs = (p.variants || []).filter((v) => v && v.label); return vs.some(isAdVar) && vs.some((v) => !isAdVar(v)); };
 // "American Diamond option: X. Moissanite option: Y" -> { ad: 'X', kind: 'Moissanite', main: 'Y' }
 const optParts = (t) => { const m = String(t || '').match(/^\s*American Diamond option:\s*([\s\S]+?)\.\s+([A-Z][A-Za-z ]*?) option:\s*([\s\S]+?)\.?\s*$/); return m ? { ad: m[1].trim(), kind: m[2].trim(), main: m[3].trim() } : null; };
-// 13 Dec 2026 (owner): delivery time by option. American Diamond option: 7 to 10 working days. Every other option: 3 to 8 days manufacturing, then 7 to 10 days delivery. The ready piece (TOIMOI-S925) is in stock: 7 to 10 working days.
-const DEL_MADE = 'Made to order: 3 to 8 days manufacturing time, then 7 to 10 days delivery time.';
+// 16 Dec 2026 (owner): delivery time by option (silver and gold made to order 7 to 8 days). American Diamond option: 7 to 10 working days. Every other option: 7 to 8 days manufacturing, then 7 to 10 working days delivery. The ready piece (TOIMOI-S925) is in stock: 7 to 10 working days.
+const DEL_MADE = 'Made to order: 7 to 8 days manufacturing time, then 7 to 10 working days delivery time.';
 const DEL_AD = 'American Diamond option: delivery time 7 to 10 working days.';
 const DEL_READY = 'Ready in stock: delivery time 7 to 10 working days.';
 const delSpan = (p, v) => { if (READY_TO_SHIP[p.sku]) return DEL_READY; if (!adMix(p)) return DEL_MADE; return `<span class="js-del" data-made="${esc(DEL_MADE)}" data-ad="${esc(DEL_AD)}">${isAdVar(v) ? DEL_AD : DEL_MADE}</span>`; };
@@ -295,7 +295,7 @@ function productFaq(p, lo, hi) {
   }
   if (!lo) faq.push(['How is it delivered?', 'Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order. Message us on WhatsApp for the current price and availability.']);
   else if (READY_TO_SHIP[p.sku]) faq.push(['How fast will it ship?', `This piece is ready in stock in Surat, India, and its delivery time is 7 to 10 working days. ${hasShipFee(p) ? 'Delivery is worldwide with tracking; shipping is shown before you order.' : 'Delivery is free and tracked worldwide.'}`]);
-  else faq.push(['How long does it take to make and deliver?', `${adMix(p) ? 'The American Diamond option has a delivery time of 7 to 10 working days. Every other option is made to order in Surat, India: 3 to 8 days manufacturing time, then 7 to 10 days delivery time.' : 'It is made to order in Surat, India: 3 to 8 days manufacturing time, then 7 to 10 days delivery time.'} ${hasShipFee(p) ? 'Delivery is worldwide with tracking. Shipping is shown on the product page and added at checkout.' : 'Delivery is free and tracked worldwide.'}`]);
+  else faq.push(['How long does it take to make and deliver?', `${adMix(p) ? 'The American Diamond option has a delivery time of 7 to 10 working days. Every other option is made to order in Surat, India: 7 to 8 days manufacturing time, then 7 to 10 working days delivery time.' : 'It is made to order in Surat, India: 7 to 8 days manufacturing time, then 7 to 10 working days delivery time.'} ${hasShipFee(p) ? 'Delivery is worldwide with tracking. Shipping is shown on the product page and added at checkout.' : 'Delivery is free and tracked worldwide.'}`]);
   if (p.category === 'rings') faq.push(['Can I return, exchange or resize this ring?', 'No. Rings are made to order in your size, so there are no returns, exchanges or resizing. Please message us your ring size before ordering; custom sizes are welcome.']);
   if (['necklaces', 'initial-necklaces', 'earrings', 'bracelets'].includes(p.category)) faq.push([`Can I return or exchange the ${p.name}?`, 'Because each piece is made to order just for you, we do not accept returns or exchanges on necklaces, earrings or bracelets. Every detail is shown on this page, and you are always welcome to message us before ordering with any question or change request.']);
   if (p.category === 'bracelets') faq.push([`How do I find the right wrist size for the ${p.name}?`, 'Wrap a soft tape or a strip of paper around your wrist just below the wrist bone, mark where it meets and measure in inches. Add about half an inch for comfort, then message us your wrist size on WhatsApp before ordering and we will confirm the fit.']);
@@ -303,7 +303,7 @@ function productFaq(p, lo, hi) {
   return faq;
 }
 const SHIPPING_LD = { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'USD' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
-  deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 8, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 7, maxValue: 10, unitCode: 'DAY' } } };
+  deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 7, maxValue: 8, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 7, maxValue: 10, unitCode: 'DAY' } } };
 
 // ---------- 5. main ----------
 
@@ -419,13 +419,13 @@ for (const GIFT_MAX of GIFT_TIERS) {
   giftPages.push({ max: GIFT_MAX, url: gUrl, label: `Gifts under $${GIFT_MAX}` });
   const bf = (CATS.bracelets && CATS.bracelets.faq) || [];
   const pick = (q) => bf.find((x) => x[0] === q);
-  const gfaq = [pick('How do I choose the right size?'), ['How long does it take to receive my order?', 'Every piece is made to order in Surat, India: 3 to 8 days manufacturing time, then 7 to 10 days delivery time. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.'], pick('Which metals can I choose?')].filter(Boolean);
+  const gfaq = [pick('How do I choose the right size?'), ['How long does it take to receive my order?', 'Every piece is made to order in Surat, India: 7 to 8 days manufacturing time, then 7 to 10 working days delivery time. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.'], pick('Which metals can I choose?')].filter(Boolean);
   const gdesc = `Jewelry gifts with starting prices under $${GIFT_MAX} from Style Of Life: made to order in Surat, India. Tracked delivery worldwide, free on most pieces.`;
   const gname = `Jewelry gifts with starting prices under $${GIFT_MAX}`;
   const body = `<section class="section cat-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>Gifts under $${GIFT_MAX}</span></nav>
   <div class="section-head"><h1>Jewelry Gifts With Starting Prices Under $${GIFT_MAX}</h1></div>
-  ${xmasLine()}<p class="xmas-line valentine-line">Valentine&rsquo;s Day is Sunday, February 14, 2027. Order a gift now: we send a printable gift card with a photo of your piece the same day. Made to order (3 to 8 days manufacturing time, then 7 to 10 days delivery time), tracked delivery.</p>${sizeHelpLine}
+  ${xmasLine()}<p class="xmas-line valentine-line">Valentine&rsquo;s Day is Sunday, February 14, 2027. Order a gift now: we send a printable gift card with a photo of your piece the same day. Made to order (7 to 8 days manufacturing time, then 7 to 10 working days delivery time), tracked delivery.</p>${sizeHelpLine}
   <div class="cat-intro"><p>Every piece here has a starting price of $${GIFT_MAX} or less, with bracelets first. The final price depends on the metal you choose. Pieces with an AD (American Diamond) option use a diamond simulant, sold without a certificate.</p><p>Each piece is made to order in Surat, India, with tracked delivery worldwide (free on most pieces; any shipping fee is shown before you order) and a gift box included. <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a></p></div>
   <div class="sgrid">${gItems.map(card).join('\n')}</div>
   <div class="cat-more">${catNav('')}</div>
@@ -458,7 +458,7 @@ let valPage = null;
     const vfaq = [
       ['How do I choose the right size?', 'For a bracelet, wrap a soft tape around her wrist just below the wrist bone and message us the number in inches. For a ring, send us her ring size. If you are not sure, message us on WhatsApp and we help you work it out before you order.'],
       ['Which metals can I choose?', 'Most pieces are made in 925 silver, 9K gold, 14K gold or 18K gold, and each product page lists the price for every metal it comes in.'],
-      ['Is every piece made to order?', 'Yes. Every piece is made to order in Surat, India: 3 to 8 days manufacturing time, then 7 to 10 days delivery time. We send a printable gift card with a photo of your piece the same day you order.'],
+      ['Is every piece made to order?', 'Yes. Every piece is made to order in Surat, India: 7 to 8 days manufacturing time, then 7 to 10 working days delivery time. We send a printable gift card with a photo of your piece the same day you order.'],
       ['How is it delivered?', 'Every parcel ships worldwide with tracking and a gift box is included. Delivery is free on most pieces; any shipping fee is shown before you order.']
     ];
     // RND-20261215-1: one true gift sentence per style and a clear price label per stone family. Every number is read from the product data; nothing is typed by hand.
@@ -480,7 +480,7 @@ let valPage = null;
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>Valentine&rsquo;s Day gifts</span></nav>
   <div class="section-head"><h1>Valentine&rsquo;s Day Jewelry Gifts</h1></div>
   <p class="val-updated">Updated: ${TODAY}</p>
-  <div class="guide-body"><p class="guide-answer"><b>Valentine&rsquo;s Day is Sunday, February 14, 2027. Every piece below is made to order in Surat, India, with 3 to 8 days manufacturing time and 7 to 10 days delivery time, with tracked delivery worldwide and a gift box included.</b></p>
+  <div class="guide-body"><p class="guide-answer"><b>Valentine&rsquo;s Day is Sunday, February 14, 2027. Every piece below is made to order in Surat, India, with 7 to 8 days manufacturing time and 7 to 10 working days delivery time, with tracked delivery worldwide and a gift box included.</b></p>
   <nav class="val-toc" aria-label="On this page"><ul>${toc.map((t) => `<li><a href="#${t[0]}">${t[1]}</a></li>`).join('')}</ul></nav></div>
   <h2 id="picks" class="val-h2">Gift picks</h2>
   <div class="sgrid">${picks.map(([lab, p]) => `<div class="val-pick"><p class="val-label">${esc(lab)}</p>${card(p, valPrice(p))}${GIFT_WHY[p.category] ? `<p class="val-why"><b>Why it makes a gift:</b> ${esc(GIFT_WHY[p.category])}</p>` : ''}</div>`).join('\n')}</div>
@@ -720,7 +720,7 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
 // ---------- 6b. Shipping & returns page (needed for Google Merchant Center; facts confirmed by the owner) ----------
 {
   const faq = [
-    ['How long does it take to receive my order?', 'Every piece is made to order in Surat, India: 3 to 8 days manufacturing time, then 7 to 10 days delivery time. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.'],
+    ['How long does it take to receive my order?', 'Every piece is made to order in Surat, India: 7 to 8 days manufacturing time, then 7 to 10 working days delivery time. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order.'],
     ['Do you accept returns or exchanges?', 'Because each piece is made to order just for you, we do not accept returns or exchanges on rings, necklaces, earrings or bracelets. Every detail is shown on the product page, and you are always welcome to message us before ordering with any question or change request.'],
     ['Can a ring be resized?', 'Rings are made to order in your size and cannot be resized later, so please send us your ring size before you order. Custom sizes are welcome.'],
     ['Can I cancel my order?', 'Yes. Cancellation is free within 5 hours of placing your order.'],
@@ -731,15 +731,15 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
   <div class="section-head"><h1>Shipping &amp; Returns</h1></div>
   <div class="cat-intro">
     <p>Every Style Of Life piece is made to order in Surat, India. That is why we take a little time to make it right, and why we ask you to check the details before you order.</p>
-    <p><b>Shipping.</b> Your order has 3 to 8 days manufacturing time, then 7 to 10 days delivery time. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order. Pieces with an American Diamond option, and pieces we keep ready in stock, have a delivery time of 7 to 10 working days.</p>
-${XMAS_ON ? `<p class="xmas-until"><b>Christmas 2026.</b> Order by Dec 10, 2026 for Christmas. Three steps: order by Dec 10; your piece is made to order in Surat : 3 to 8 days manufacturing time, then 7 to 10 days delivery time; it ships with tracking.</p>` : ''}
+    <p><b>Shipping.</b> Your order has 7 to 8 days manufacturing time, then 7 to 10 working days delivery time. Every parcel ships worldwide with tracking. Delivery is free on most pieces; any shipping fee is shown before you order. Pieces with an American Diamond option, and pieces we keep ready in stock, have a delivery time of 7 to 10 working days.</p>
+${XMAS_ON ? `<p class="xmas-until"><b>Christmas 2026.</b> Order by Dec 10, 2026 for Christmas. Three steps: order by Dec 10; your piece is made to order in Surat : 7 to 8 days manufacturing time, then 7 to 10 working days delivery time; it ships with tracking.</p>` : ''}
     <p><b>Returns and exchanges.</b> Because each piece is made to order for you, we do not accept returns or exchanges on rings, necklaces, earrings or bracelets. All details are shown on each product page, and you can message us before ordering with any question or change request.</p>
     <p><b>Ring sizes.</b> Rings are made in your size and cannot be resized, so please send us your ring size before you order.</p>
     <p><b>Cancellations.</b> You can cancel free within 5 hours of placing your order.</p>
   </div>
   <div class="cat-faq"><h2>Shipping and returns questions, answered</h2>${faq.map(faqItem).join('')}</div>${XMAS_JS}
 </section>`;
-  const desc = 'Made to order in Surat, India. 3 to 8 days manufacturing time, then 7 to 10 days delivery time, tracked and free on most pieces. No returns or exchanges on made-to-order pieces.';
+  const desc = 'Made to order in Surat, India. 7 to 8 days manufacturing time, then 7 to 10 working days delivery time, tracked and free on most pieces. No returns or exchanges on made-to-order pieces.';
   write('shipping-returns.html', page({ title: 'Shipping & Returns | Style Of Life', desc, urlPath: '/shipping-returns.html', image: siteOg, schema: [breadcrumbLd([['Home', '/'], ['Shipping & Returns', '/shipping-returns.html']]), faqLd(faq)], body, ch }));
   urls.push(['/shipping-returns.html', 0.5, 'monthly']);
 }
@@ -892,9 +892,9 @@ write('llms.txt', `# Style Of Life
 - What it sells: engagement rings, wedding bands, initial necklaces (letters A to Z), necklaces and pendants, earrings, tennis and colorstone bracelets, and a custom CAD design service.
 - Stones: lab grown diamonds, moissanite and colorstones. The stone used in each piece is stated on its product page. Lab grown diamond pieces are SGL certified.
 - Metals: 925 sterling silver, 9K gold, 14K gold and 18K gold. Many designs are offered in yellow, white or rose tone.
-- Production: every piece is made to order in Surat, India: 3 to 8 days manufacturing time, then 7 to 10 days delivery time.
+- Production: every piece is made to order in Surat, India: 7 to 8 days manufacturing time, then 7 to 10 working days delivery time.
 - Shipping: tracked worldwide delivery, free on most pieces; any shipping fee is shown before you order.
-${TODAY_IST <= '2026-12-10' ? `- Christmas 2026: order by Dec 10, 2026 for Christmas. Every piece is made to order in Surat : 3 to 8 days manufacturing time, then 7 to 10 days delivery time, with tracked delivery worldwide. Free on most pieces; any shipping fee is shown before you order.\n` : ''}- Rings: made to order in the buyer's size, so there are no returns, exchanges or resizing. Buyers should send their ring size before ordering.
+${TODAY_IST <= '2026-12-10' ? `- Christmas 2026: order by Dec 10, 2026 for Christmas. Every piece is made to order in Surat : 7 to 8 days manufacturing time, then 7 to 10 working days delivery time, with tracked delivery worldwide. Free on most pieces; any shipping fee is shown before you order.\n` : ''}- Rings: made to order in the buyer's size, so there are no returns, exchanges or resizing. Buyers should send their ring size before ordering.
 - Returns: because every piece is made to order, returns and exchanges are not accepted on rings, necklaces, earrings or bracelets. All details are shown on each product page, and buyers can message the shop before ordering with any question or change request. Cancellation is free within 5 hours of ordering.
 - Founded: the shop started in 2025.
 - How to order: add pieces to the bag on this website and pay securely with PayPal or a credit or debit card, or message WhatsApp (+91 63529 25472). The Etsy shop (${ETSY_SHOP}) is also open.
