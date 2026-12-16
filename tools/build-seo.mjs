@@ -711,6 +711,8 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
   if (catTilesHtml) s = s.replace(/<!--CATTILES-->[\s\S]*?<!--\/CATTILES-->/g, () => catTilesHtml);
   s = s.replace(/<!--BRCPRICE-->/g, () => braceletPriceHtml);
   s = s.replace(/<!--GIFTCARD-->/g, giftCardHtml);
+  // RND-20261216-1: gift row under the H1 of the jewelry page (links read from the generated gift pages)
+  if (f === 'jewelry.html') s = s.replace(/<!--GIFTROW-->[\s\S]*?<!--\/GIFTROW-->/g, () => '<!--GIFTROW-->' + ((giftPages.length || valPage) ? '<div class="gift-row"><p class="gifts-link">Shopping for a gift?</p>' + giftTilesHtml + '</div>' : '') + '<!--/GIFTROW-->');
   if (siteOg && !/property="og:image"/.test(s)) s = s.replace('</head>', `<meta property="og:image" content="${esc(siteOg)}">\n<meta name="twitter:image" content="${esc(siteOg)}">\n</head>`);
   write(f, s);
 }

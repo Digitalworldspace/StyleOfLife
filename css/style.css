@@ -1429,3 +1429,6 @@ html.lb-lock,html.lb-lock body{overflow:hidden !important;}
 .val-why{margin:8px 0 0; font-size:.88rem; line-height:1.45; color:var(--ink-soft, inherit);}
 .val-price-ad{margin:2px 0 0;}
 .prod-care{margin:14px 0 0; font-size:.9rem; line-height:1.5;}
+
+/* RND-20261216-1/2: gift row under H1, Gifts menu link */
+.gift-row{margin:0 auto 18px; padding:0 16px;} .gift-row .gifts-link{margin-top:0;}
