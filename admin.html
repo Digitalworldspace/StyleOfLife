@@ -40,7 +40,7 @@
   .tab{background:none; border:none; padding:11px 16px; font:inherit; font-weight:500; color:var(--soft); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap;}
   .tab.on{color:var(--charcoal); border-bottom-color:var(--gold);}
   .panel{display:none;} .panel.on{display:block;}
-  .ord{border:1px solid var(--line); border-radius:6px; padding:14px 16px; margin-bottom:14px; background:#fff;}
+  div.ord{border:1px solid var(--line); border-radius:6px; padding:14px 16px; margin-bottom:14px; background:#fff;}
   .ord-head{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:8px;}
   .ord-name{font-weight:600; font-size:1rem;}
   .ord-ref{font-size:0.78rem; color:var(--soft);}
@@ -53,6 +53,42 @@
   .ord-lab b{color:var(--soft); font-weight:500;}
   .ord-act{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;}
   .ord-act select{width:auto;}
+  /* orders: Excel-style table, one order per row (owner, 19 Dec 2026) */
+  .oview{display:inline-flex; border:1px solid var(--charcoal); border-radius:3px; overflow:hidden; flex:none;}
+  .oview button{border:0; background:#fff; color:var(--charcoal); padding:6px 12px; font:inherit; font-size:0.78rem; font-weight:500; cursor:pointer;}
+  .oview button+button{border-left:1px solid var(--charcoal);}
+  .oview button.on{background:var(--charcoal); color:#fff;}
+  .otsum{margin:0 0 8px;}
+  .wrap:has(#p-orders.on .otwrap), body:has(#p-orders.on .otwrap) header.top .in{max-width:1600px;}
+  .otwrap{overflow:auto; max-height:calc(100vh - 200px); max-height:calc(100dvh - 200px); border:1px solid #D8D1C1; border-radius:4px; background:#fff; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;}
+  table.otable{--pw:52px; border-collapse:separate; border-spacing:0; width:max-content; min-width:100%; font-size:0.82rem; line-height:1.35;}
+  .otable th, .otable td{border-right:1px solid #E6E1D5; border-bottom:1px solid #E6E1D5; padding:6px 9px; text-align:left; vertical-align:top; white-space:nowrap; background:#fff;}
+  .otable thead th{position:sticky; top:0; z-index:3; background:#EFEAE0; color:var(--charcoal); font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; border-bottom:1px solid #D8D1C1;}
+  .otable thead th[data-sort]{cursor:pointer; user-select:none;}
+  .otable thead th[data-sort]:hover{background:#E5DECF;}
+  .otable .sa{color:var(--gold-deep); font-size:0.7rem; margin-left:3px;}
+  .otable .c-pick{position:sticky; left:0; z-index:2; width:var(--pw); min-width:var(--pw); max-width:var(--pw); text-align:center; color:var(--soft);}
+  .otable .c-name{position:sticky; left:var(--pw); z-index:2; min-width:120px; max-width:170px; white-space:normal; font-weight:600; box-shadow:2px 0 0 #E6E1D5;}
+  .otable thead .c-pick, .otable thead .c-name{z-index:4;}
+  .otable .c-pick input{width:18px; height:18px; accent-color:var(--gold); cursor:pointer; vertical-align:middle; margin:0;}
+  .otable .rn{display:block; font-size:0.68rem; margin-top:2px;}
+  .otable td.wr{white-space:normal; min-width:160px; max-width:260px;}
+  .otable .num{text-align:right; font-variant-numeric:tabular-nums;}
+  .otable tbody.ord:nth-of-type(even) td{background:#FBFAF6;}
+  .otable tbody.ord:hover td{background:#F5F0E4;}
+  .otable tbody.ord.on td{background:#FBF0D9;}
+  .otable select.ost{width:auto; padding:3px 8px; font-size:0.76rem; font-weight:600; border-radius:999px; border:1px solid rgba(0,0,0,.08); cursor:pointer;}
+  .otable .oacts{display:flex; gap:6px; align-items:center;}
+  .otable .oacts .btn{padding:4px 9px; font-size:0.74rem; white-space:nowrap;}
+  .otable td a{color:var(--gold-deep);}
+  .otable .oacts a.btn-green{color:#fff;}
+  @media(max-width:640px){
+    #p-orders .bulk{position:static;}
+    .otwrap{max-height:calc(100vh - 90px); max-height:calc(100dvh - 90px);}
+    table.otable{--pw:40px; font-size:0.78rem;}
+    .otable th, .otable td{padding:5px 7px;}
+    .otable .c-name{min-width:92px; max-width:118px;}
+  }
 
   .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; align-items:center;}
   .toolbar input,.toolbar select{width:auto; flex:1; min-width:150px;}
@@ -94,7 +130,7 @@
   .bulk .btn:disabled{opacity:.45; cursor:default;}
   .ord-pick{display:inline-flex; align-items:center; margin:0 8px 0 0; vertical-align:middle;}
   .ord-pick input{width:20px; height:20px; accent-color:var(--gold); cursor:pointer;}
-  .ord.on{border-color:var(--gold); box-shadow:0 0 0 2px rgba(184,147,90,.25);}
+  div.ord.on{border-color:var(--gold); box-shadow:0 0 0 2px rgba(184,147,90,.25);}
   .lbl-grid{display:grid; grid-template-columns:minmax(280px, 430px) 1fr; gap:22px; align-items:start;}
   @media(max-width:860px){ .lbl-grid{grid-template-columns:1fr;} }
   .lc-sec{border-top:1px solid var(--line); padding-top:8px; margin-top:12px;}
@@ -247,7 +283,7 @@
     <div class="panel" id="p-orders">
       <div class="card">
         <h2>Customer orders</h2>
-        <div class="hint">Order requests from the website bag and checkout. Items sent together in one bag are shown as one order. Change the status as you work on it.</div>
+        <div class="hint" style="margin-bottom:12px">Order requests from the website bag and checkout. Items sent together in one bag are shown as one order. Change the status as you work on it. In <b>Table</b> view every order is one row, like Excel: tap a column name to sort, and slide sideways to see all columns.</div>
         <div class="toolbar">
           <select id="o-filter"><option value="all">All orders</option><option value="new">New</option><option value="confirmed">Confirmed</option><option value="paid">Paid</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select>
           <select id="o-src"><option value="all">All sources</option><option value="website">Website</option><option value="etsy">Etsy</option><option value="offline">Offline</option></select>
@@ -255,6 +291,7 @@
           <button class="btn btn-sm" id="o-add">+ Add Etsy / offline order</button>
           <button class="btn btn-line btn-sm" id="o-refresh">Refresh</button>
           <button class="btn btn-line btn-sm" id="o-lbl">Label design</button>
+          <span class="oview" role="group" aria-label="How orders are shown"><button type="button" data-v="table">Table</button><button type="button" data-v="cards">Cards</button></span>
         </div>
         <div id="oform" class="card" hidden style="margin:10px 0">
           <div class="row">
@@ -293,7 +330,7 @@
             <select id="o-bst" aria-label="New status for the selected orders"><option value="">Change status to...</option><option value="new">New</option><option value="confirmed">Confirmed</option><option value="paid">Paid</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select>
             <button type="button" class="btn btn-sm" id="o-bapply" disabled>Apply</button>
             <button type="button" class="btn btn-dark btn-sm" id="o-bprint" disabled>Print labels</button>
-            <button type="button" class="btn btn-line btn-sm" id="o-bcsv" disabled>Export CSV</button>
+            <button type="button" class="btn btn-line btn-sm" id="o-bcsv" disabled>Export to Excel (CSV)</button>
             <button type="button" class="btn btn-line btn-sm" id="o-bcopy" disabled>Copy addresses</button>
             <button type="button" class="btn btn-line btn-sm" id="o-bclear" disabled>Clear</button>
           </span>
@@ -771,6 +808,10 @@
   var orders = [];
   var SRC = { website:'Website', etsy:'Etsy', offline:'Offline' };
   var ST = { 'new':'New', confirmed:'Confirmed', paid:'Paid', shipped:'Shipped', delivered:'Delivered', cancelled:'Cancelled' };
+  // Excel-style table (owner, 19 Dec 2026): one order per row; a bag with several pieces gets one line per piece.
+  // The choice Table / Cards is kept on this device; tap a column name to sort.
+  var OVIEW_LS = 'sol_order_view', oview = 'table', osort = { k: 'date', d: -1 };
+  try{ if(localStorage.getItem(OVIEW_LS) === 'cards') oview = 'cards'; }catch(e){}
   function loadOrders(){
     return arpc('admin_list_orders').then(function(rows){ orders = rows || []; renderOrders(); }).catch(fail);
   }
@@ -794,11 +835,13 @@
       var hay = g.rows.map(function(o){ return [o.customer_name, o.email, o.whatsapp, o.country, o.product_name, o.sku, o.note].join(' '); }).join(' ').toLowerCase();
       return q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
     });
+    groups = sortGroups(groups);
     shownKeys = groups.map(function(g){ return g.key; });
     Object.keys(picked).forEach(function(k){ if(shownKeys.indexOf(k) === -1) delete picked[k]; });
     var n = orderGroups().filter(function(g){ return (g.first.status || 'new') === 'new'; }).length;
     $('tab-orders').textContent = 'Orders' + (n ? ' (' + n + ' new)' : '');
     if(!groups.length){ $('olist').innerHTML = '<p class="pmeta">No orders to show.</p>'; updBulk(); return; }
+    if(oview === 'table'){ renderTable(groups); updBulk(); return; }
     $('olist').innerHTML = groups.map(function(g){
       var o = g.first, st = o.status || 'new';
       var wa = String(o.whatsapp || '').replace(/[^0-9]/g, '');
@@ -819,12 +862,95 @@
         '<b>Note</b><span>' + esc(note || '-') + '</span></div>' +
         '<div class="ord-act"><label style="margin:0">Status</label><select data-a="status">' +
         Object.keys(ST).map(function(k){ return '<option value="' + k + '"' + (k === st ? ' selected' : '') + '>' + ST[k] + '</option>'; }).join('') + '</select>' +
-        (wa ? '<a class="btn btn-green btn-sm" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(st === 'new' ? 'Hi ' + o.customer_name + ', thank you for your order request at Style Of Life. ' : 'Hi ' + o.customer_name + ', your payment is received and your order is confirmed. We will now make it for you and share the tracking details once it ships. Thank you! - Style Of Life') + '">' + (st === 'new' ? 'Message on WhatsApp' : 'Send confirmation (WhatsApp)') + '</a>' : '') + (/@/.test(o.email || '') && !/@offline$/.test(o.email) && st !== 'new' ? ' <a class="btn btn-line btn-sm" href="mailto:' + esc(o.email) + '?subject=' + encodeURIComponent('Your Style Of Life order is confirmed') + '&body=' + encodeURIComponent('Hi ' + o.customer_name + ',\n\nYour payment is received and your order is confirmed. We will now make it for you and share the tracking details once it ships.\n\nThank you!\nStyle Of Life') + '">Send confirmation (Email)</a>' : '') +
+        ordMsgBtns(o, st, wa, false) +
         ' <button type="button" class="btn btn-line btn-sm" data-a="label">Print label</button>' +
         '</div></div>';
     }).join('');
     updBulk();
   }
+  // WhatsApp and email buttons of one order (cards and table use the same messages)
+  function ordMsgBtns(o, st, wa, short){
+    return (wa ? '<a class="btn btn-green btn-sm" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(st === 'new' ? 'Hi ' + o.customer_name + ', thank you for your order request at Style Of Life. ' : 'Hi ' + o.customer_name + ', your payment is received and your order is confirmed. We will now make it for you and share the tracking details once it ships. Thank you! - Style Of Life') + '">' + (short ? (st === 'new' ? 'WhatsApp' : 'Confirm (WhatsApp)') : (st === 'new' ? 'Message on WhatsApp' : 'Send confirmation (WhatsApp)')) + '</a>' : '') + (/@/.test(o.email || '') && !/@offline$/.test(o.email) && st !== 'new' ? ' <a class="btn btn-line btn-sm" href="mailto:' + esc(o.email) + '?subject=' + encodeURIComponent('Your Style Of Life order is confirmed') + '&body=' + encodeURIComponent('Hi ' + o.customer_name + ',\n\nYour payment is received and your order is confirmed. We will now make it for you and share the tracking details once it ships.\n\nThank you!\nStyle Of Life') + '">' + (short ? 'Confirm (Email)' : 'Send confirmation (Email)') + '</a>' : '');
+  }
+  function gAmount(g){ var s = 0, has = false; g.rows.forEach(function(r){ if(r.amount != null && r.amount !== '' && !isNaN(+r.amount)){ s += +r.amount; has = true; } }); return has ? s : null; }
+  function sortVal(g, k){
+    var o = g.first;
+    if(k === 'date') return String(o.created_at || '');
+    if(k === 'paid') return String(o.paid_at || '');
+    if(k === 'name') return String(o.customer_name || '').toLowerCase();
+    if(k === 'status') return Object.keys(ST).indexOf(o.status || 'new');
+    if(k === 'ref') return orderRef(g).toLowerCase();
+    if(k === 'source') return String(o.source || 'website');
+    if(k === 'country') return String(o.country || '').toLowerCase();
+    if(k === 'qty') return g.rows.reduce(function(m, r){ return m + qtyOf(r); }, 0);
+    if(k === 'amount'){ var a = gAmount(g); return a == null ? -1 : a; }
+    return '';
+  }
+  function sortGroups(gs){
+    var k = osort.k, d = osort.d;
+    return gs.map(function(g, i){ return { g: g, i: i, v: sortVal(g, k) }; }).sort(function(a, b){
+      return (a.v < b.v ? -1 : a.v > b.v ? 1 : 0) * d || a.i - b.i;
+    }).map(function(x){ return x.g; });
+  }
+  var OCOLS = [
+    { k: 'name', t: 'Customer', c: 'c-name' }, { k: 'status', t: 'Status' }, { k: 'date', t: 'Date' }, { k: 'ref', t: 'Order' }, { k: 'source', t: 'Source' },
+    { t: 'Product' }, { t: 'SKU' }, { t: 'Option' }, { t: 'Size' }, { k: 'qty', t: 'Qty', c: 'num' }, { k: 'amount', t: 'Amount', c: 'num' },
+    { k: 'paid', t: 'Paid on' }, { k: 'country', t: 'Country' }, { t: 'WhatsApp' }, { t: 'Email' }, { t: 'Address' }, { t: 'Note' }, { t: 'Actions' }
+  ];
+  function renderTable(groups){
+    var w = $('olist').querySelector('.otwrap'), sl = w ? w.scrollLeft : 0, stp = w ? w.scrollTop : 0;
+    var pieces = 0, total = 0, hasAmt = false;
+    var head = '<th class="c-pick" scope="col"><input type="checkbox" data-a="allpick" aria-label="Select all shown orders"></th>' + OCOLS.map(function(c){
+      var on = c.k && osort.k === c.k;
+      return '<th scope="col"' + (c.c ? ' class="' + c.c + '"' : '') + (c.k ? ' data-sort="' + c.k + '" title="Sort by ' + c.t.toLowerCase() + '"' : '') +
+        (on ? ' aria-sort="' + (osort.d > 0 ? 'ascending' : 'descending') + '"' : '') + '>' + c.t + (on ? '<span class="sa">' + (osort.d > 0 ? '\u25B2' : '\u25BC') + '</span>' : '') + '</th>';
+    }).join('');
+    var body = groups.map(function(g, gi){
+      var o = g.first, st = o.status || 'new', n = g.rows.length, rs = n > 1 ? ' rowspan="' + n + '"' : '', ref = orderRef(g);
+      var wa = String(o.whatsapp || '').replace(/[^0-9]/g, ''), em = /@offline$/i.test(o.email || '') ? '' : (o.email || ''), note = cleanNote(o.note);
+      var amt = gAmount(g); if(amt != null){ total += amt; hasAmt = true; }
+      var left = '<td class="c-pick"' + rs + '><input type="checkbox" data-a="pick" aria-label="Select order ' + esc(ref) + '"' + (picked[g.key] ? ' checked' : '') + '><span class="rn">' + (gi + 1) + '</span></td>' +
+        '<td class="c-name"' + rs + '>' + esc(o.customer_name || '-') + '</td>' +
+        '<td' + rs + '><select class="ost st-' + esc(st) + '" data-a="status" aria-label="Status of order ' + esc(ref) + '">' + Object.keys(ST).map(function(k){ return '<option value="' + k + '"' + (k === st ? ' selected' : '') + '>' + ST[k] + '</option>'; }).join('') + '</select></td>' +
+        '<td' + rs + '>' + esc(fmtDate(o.created_at)) + '</td>' +
+        '<td' + rs + '>' + esc(ref) + (n > 1 ? '<div class="pmeta">' + n + ' items</div>' : '') + '</td>' +
+        '<td' + rs + '>' + esc(SRC[o.source || 'website'] || o.source || '-') + '</td>';
+      var right = '<td' + rs + '>' + (o.paid_at ? esc(fmtDay(o.paid_at)) : '-') + '</td>' +
+        '<td' + rs + '>' + esc(o.country || '-') + '</td>' +
+        '<td' + rs + '>' + (wa ? '<a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">' + esc(o.whatsapp) + '</a>' : '-') + '</td>' +
+        '<td' + rs + '>' + (em ? '<a href="mailto:' + esc(em) + '">' + esc(em) + '</a>' : '-') + '</td>' +
+        '<td class="wr"' + rs + '>' + (o.address ? nl(o.address) : '-') + '</td>' +
+        '<td class="wr"' + rs + '>' + (note ? esc(note) : '-') + '</td>' +
+        '<td' + rs + '><div class="oacts">' + ordMsgBtns(o, st, wa, true) + '<button type="button" class="btn btn-line btn-sm" data-a="label">Print label</button></div></td>';
+      return '<tbody class="ord' + (picked[g.key] ? ' on' : '') + '" data-key="' + esc(g.key) + '">' + g.rows.map(function(r, j){
+        var q = qtyOf(r); pieces += q;
+        var item = '<td class="wr">' + esc(r.product_name || '-') + '</td><td>' + esc(r.sku || '-') + '</td><td>' + esc(r.metal || '-') + '</td><td>' + esc(r.size || '-') + '</td>' +
+          '<td class="num">' + q + '</td><td class="num">' + (r.amount != null && r.amount !== '' && !isNaN(+r.amount) ? '$' + (+r.amount).toFixed(2) : '-') + '</td>';
+        return '<tr>' + (j === 0 ? left : '') + item + (j === 0 ? right : '') + '</tr>';
+      }).join('') + '</tbody>';
+    }).join('');
+    $('olist').innerHTML = '<p class="pmeta otsum">' + plural(groups.length, 'order') + ' \u00b7 ' + plural(pieces, 'piece') + (hasAmt ? ' \u00b7 Total $' + total.toFixed(2) : '') + '</p>' +
+      '<div class="otwrap"><table class="otable"><thead><tr>' + head + '</tr></thead>' + body + '</table></div>';
+    var nw = $('olist').querySelector('.otwrap'); if(nw){ nw.scrollLeft = sl; nw.scrollTop = stp; }
+  }
+  $('olist').addEventListener('click', function(e){
+    var th = e.target.closest('th[data-sort]'); if(!th) return;
+    var k = th.dataset.sort;
+    osort = osort.k === k ? { k: k, d: -osort.d } : { k: k, d: /^(date|paid|qty|amount)$/.test(k) ? -1 : 1 };
+    renderOrders();
+  });
+  $('olist').addEventListener('change', function(e){
+    if(e.target.dataset.a !== 'allpick') return;
+    $('o-all').checked = e.target.checked;
+    $('o-all').dispatchEvent(new Event('change'));
+  });
+  function setOrderView(v){
+    oview = v === 'cards' ? 'cards' : 'table';
+    try{ localStorage.setItem(OVIEW_LS, oview); }catch(e){}
+    document.querySelectorAll('.oview button').forEach(function(b){ b.classList.toggle('on', b.dataset.v === oview); b.setAttribute('aria-pressed', b.dataset.v === oview ? 'true' : 'false'); });
+  }
+  document.querySelectorAll('.oview button').forEach(function(b){ b.addEventListener('click', function(){ setOrderView(b.dataset.v); renderOrders(); }); });
+  setOrderView(oview);
   $('olist').addEventListener('change', function(e){
     if(e.target.dataset.a !== 'status') return;
     var key = e.target.closest('.ord').dataset.key, val = e.target.value;
@@ -843,6 +969,7 @@
   var seenNew = null;
   function notifyCheck(){
     arpc('admin_list_orders').then(function(rows){
+      var same = JSON.stringify(rows || []) === JSON.stringify(orders); // nothing new: keep the list as it is (an open menu or the table's scroll stays)
       orders = rows || [];
       var ids = orders.filter(function(o){ return (o.status || 'new') === 'new' && (o.source || 'website') === 'website'; }).map(function(o){ return o.id; });
       if(seenNew !== null){
@@ -853,7 +980,7 @@
           try{ if(window.Notification && Notification.permission === 'granted') new Notification('Style Of Life: new order', { body: fresh.length + ' new order(s) received' }); }catch(e){}
         }
       }
-      seenNew = ids; renderOrders();
+      seenNew = ids; if(!same) renderOrders();
     }).catch(function(){});
   }
   try{ if(window.Notification && Notification.permission === 'default') Notification.requestPermission(); }catch(e){}
@@ -878,6 +1005,7 @@
     $('o-bcount').textContent = n + ' selected';
     ['o-bapply', 'o-bprint', 'o-bcsv', 'o-bcopy', 'o-bclear'].forEach(function(id){ $(id).disabled = !n; });
     $('o-all').checked = !!shownKeys.length && shownKeys.every(function(k){ return picked[k]; });
+    var hp = document.querySelector('#olist [data-a="allpick"]'); if(hp) hp.checked = $('o-all').checked;
     $('o-bulk').hidden = !shownKeys.length;
     if(lblOpen()) lblPreview();
   }
