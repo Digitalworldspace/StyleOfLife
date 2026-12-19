@@ -105,13 +105,27 @@
     slot.appendChild(c); init(c);
     if(sku){ livePrice(sku).then(function(p){ var v=p&&parse(p.price); if(v) setAmt(c,v); }).catch(function(){}); }
   }
-  // 2) popup on the home page for every visitor, once per visit
+  // 2) popup on the home page (the owner's Christmas offer).
+  //    19 Dec 2026: a visitor from Google closed it at once, twice (it came 1.5 s after landing, and again in a new tab).
+  //    Now it waits until the visitor has looked at the page for 20 seconds, and shows at most once per device in 7 days.
   function fromAd(){ return /[?&](fbclid|gclid|msclkid)=|[?&]utm_medium=(paid|cpc|ppc|social_paid)|[?&]utm_source=(facebook|fb|ig|instagram|meta)/i.test(location.search); }
+  var SEEN='sol_scratch_seen', SEEN_MS=7*864e5, NEED_MS=20000;
+  function seenRecently(){ try{ if(sessionStorage.getItem('sol_scratch')) return true; var t=parseInt(localStorage.getItem(SEEN),10); return t>0 && Date.now()-t < SEEN_MS; }catch(e){ return false; } }
+  function markSeen(){ try{ sessionStorage.setItem('sol_scratch','1'); localStorage.setItem(SEEN,String(Date.now())); }catch(e){} }
   function popup(){
     if(!xmasSeason()) return;
     if(!(location.pathname==='/'||/\/index\.html$/.test(location.pathname))) return;
-    try{ if(sessionStorage.getItem('sol_scratch')) return; sessionStorage.setItem('sol_scratch','1'); }catch(e){}
-    setTimeout(function(){
+    if(seenRecently()) return;
+    // count only the time the page is really on screen (a hidden tab does not count)
+    var acc=0, since=0, timer=null, done=false;
+    function arm(){ clearTimeout(timer); if(done||document.hidden) return; since=Date.now(); timer=setTimeout(show, Math.max(0, NEED_MS-acc)); }
+    function onVis(){ if(document.hidden){ if(since){ acc+=Date.now()-since; since=0; } clearTimeout(timer); } else arm(); }
+    document.addEventListener('visibilitychange', onVis);
+    arm();
+    function show(){
+      if(done) return; done=true; document.removeEventListener('visibilitychange', onVis);
+      if(seenRecently()) return; // already shown in another tab meanwhile
+      markSeen();
       var ov=document.createElement('div'); ov.className='sc-overlay'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Scratch to reveal your Christmas offer');
       ov.innerHTML='<div class="sc-modal"><button type="button" class="sc-x" aria-label="Close">×</button><p class="sc-brand">STYLE OF LIFE</p><h2>Christmas Scratch Card</h2><p class="sc-sub">Scratch to win 3% to 5% off a Christmas piece picked for you</p><div class="sc-host"></div><a class="sc-shop" href="/jewelry.html">Shop all jewelry</a></div>';
       document.body.appendChild(ov);
@@ -132,7 +146,7 @@
       ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
       document.addEventListener('keydown',key);
       ev('scratch_popup_shown');
-    },1500);
+    }
   }
   function go(){ productCard(); popup(); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
