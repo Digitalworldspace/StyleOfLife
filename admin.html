@@ -59,6 +59,9 @@
   .oview button+button{border-left:1px solid var(--charcoal);}
   .oview button.on{background:var(--charcoal); color:#fff;}
   .otsum{margin:0 0 8px;}
+  .orange{display:flex; gap:6px; align-items:center; flex:1; min-width:260px;}
+  .orange[hidden]{display:none !important;}
+  .orange input[type=date]{flex:1; min-width:0; padding:9px 10px; border:1px solid var(--line); border-radius:3px; font:inherit; font-size:0.9rem; background:#fff; color:var(--charcoal);}
   .wrap:has(#p-orders.on .otwrap), body:has(#p-orders.on .otwrap) header.top .in{max-width:1600px;}
   .otwrap{overflow:auto; max-height:calc(100vh - 200px); max-height:calc(100dvh - 200px); border:1px solid #D8D1C1; border-radius:4px; background:#fff; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;}
   table.otable{--pw:52px; border-collapse:separate; border-spacing:0; width:max-content; min-width:100%; font-size:0.82rem; line-height:1.35;}
@@ -287,7 +290,9 @@
         <div class="toolbar">
           <select id="o-filter"><option value="all">All orders</option><option value="new">New</option><option value="confirmed">Confirmed</option><option value="paid">Paid</option><option value="shipped">Shipped</option><option value="delivered">Delivered</option><option value="cancelled">Cancelled</option></select>
           <select id="o-src"><option value="all">All sources</option><option value="website">Website</option><option value="etsy">Etsy</option><option value="offline">Offline</option></select>
-          <input type="text" id="o-search" placeholder="Search name, email, product, SKU">
+          <select id="o-date" aria-label="Order date"><option value="all">All dates</option><option value="today">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="month">This month</option><option value="lastmonth">Last month</option><option value="custom">Choose dates...</option></select>
+          <span class="orange" id="o-range" hidden><input type="date" id="o-from" aria-label="From date"><span class="pmeta">to</span><input type="date" id="o-to" aria-label="To date"></span>
+          <input type="text" id="o-search" placeholder="Search order ID, name, email, product, SKU">
           <button class="btn btn-sm" id="o-add">+ Add Etsy / offline order</button>
           <button class="btn btn-line btn-sm" id="o-refresh">Refresh</button>
           <button class="btn btn-line btn-sm" id="o-lbl">Label design</button>
@@ -826,13 +831,14 @@
   }
   function fmtDate(s){ try{ return new Date(s).toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }); }catch(e){ return s; } }
   function renderOrders(){
-    var f = $('o-filter').value, q = $('o-search').value.trim().toLowerCase();
+    var f = $('o-filter').value, q = $('o-search').value.replace(/#/g, ' ').trim().toLowerCase(), rng = dateRange();
     var groups = orderGroups().filter(function(g){
       var st = g.first.status || 'new';
       if(f !== 'all' && st !== f) return false;
       if($('o-src').value !== 'all' && (g.first.source || 'website') !== $('o-src').value) return false;
+      if(rng[0] || rng[1]){ var c = new Date(g.first.created_at); if(isNaN(c) || (rng[0] && c < rng[0]) || (rng[1] && c >= rng[1])) return false; }
       if(!q) return true;
-      var hay = g.rows.map(function(o){ return [o.customer_name, o.email, o.whatsapp, o.country, o.product_name, o.sku, o.note].join(' '); }).join(' ').toLowerCase();
+      var hay = (orderRef(g) + ' ' + g.rows.map(function(o){ return [o.id, o.external_id, o.customer_name, o.email, o.whatsapp, o.country, o.product_name, o.sku, o.note].join(' '); }).join(' ')).toLowerCase();
       return q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
     });
     groups = sortGroups(groups);
@@ -987,6 +993,25 @@
   setInterval(notifyCheck, 60000); notifyCheck();
   $('o-filter').addEventListener('change', renderOrders);
   $('o-search').addEventListener('input', renderOrders);
+  // date filter (owner, 19 Dec 2026): by the date the order came in, in this device's time zone
+  function dayStart(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function dateRange(){
+    var v = $('o-date').value, now = new Date(), t0 = dayStart(now), DAY = 864e5;
+    if(v === 'today') return [t0, null];
+    if(v === '7') return [new Date(t0.getTime() - 6 * DAY), null];
+    if(v === '30') return [new Date(t0.getTime() - 29 * DAY), null];
+    if(v === 'month') return [new Date(now.getFullYear(), now.getMonth(), 1), null];
+    if(v === 'lastmonth') return [new Date(now.getFullYear(), now.getMonth() - 1, 1), new Date(now.getFullYear(), now.getMonth(), 1)];
+    if(v === 'custom'){
+      var a = $('o-from').value, b = $('o-to').value;
+      a = a ? new Date(a + 'T00:00:00') : null; b = b ? new Date(new Date(b + 'T00:00:00').getTime() + DAY) : null;
+      return [a && !isNaN(a) ? a : null, b && !isNaN(b) ? b : null];
+    }
+    return [null, null];
+  }
+  $('o-date').addEventListener('change', function(){ $('o-range').hidden = this.value !== 'custom'; renderOrders(); });
+  $('o-from').addEventListener('change', renderOrders);
+  $('o-to').addEventListener('change', renderOrders);
   $('o-refresh').addEventListener('click', loadOrders);
 
   // =====================================================
