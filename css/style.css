@@ -796,6 +796,15 @@ header nav{transition:padding .35s ease;} header.is-scrolled nav{padding-top:11p
 .hb-dots button{width:9px; height:9px; padding:0; border-radius:50%; border:1px solid rgba(255,255,255,.9); background:rgba(255,255,255,.25); cursor:pointer;}
 .hb-dots button[aria-current]{background:#fff;}
 @media(max-width:760px){ .hb-dots{top:14px; bottom:auto; left:auto; right:14px; transform:none;} }
+.hb-dots[hidden], .hb-dots button[hidden]{display:none !important;}
+/* banners 2 to 4 carry their own design and text: the home headline, buttons and dark shade fade out while one shows,
+   and the whole banner links to the jewelry page */
+.hero-banner .hb-overlay{transition:opacity .6s ease;}
+.hero-banner.hb-alt-on .hb-overlay{opacity:0; pointer-events:none;}
+.hero-banner .hb-slot.has::after{transition:opacity .6s ease;}
+.hero-banner.hb-alt-on .hb-slot.has::after{opacity:0;}
+.hb-link{position:absolute; inset:0; z-index:7; display:none;}
+.hero-banner.hb-alt-on .hb-link{display:block;}
 @media(prefers-reduced-motion:reduce){ .hero-banner .hb-slot img.hb-alt{transition:none !important;} }
 
 /* Christmas touches (auto-hide after the date in data-xmas-until) */

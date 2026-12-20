@@ -564,38 +564,61 @@
     }
   }
   // ---- home banner slides (20 Dec 2026, owner): banners 2 to 4 from admin turn automatically with banner 1 ----
-  // Each slide fades in over banner 1 every 5 seconds; a phone photo is used on phones when uploaded.
-  // The extra photos load only after banner 1 has loaded; a tap on a dot shows that banner and stops the turning.
+  // Each slide fades in over banner 1 every 5 seconds. Banners 2 to 4 are finished designs with their own text, so while
+  // one of them shows, the home headline and buttons fade out and a tap on the banner opens the jewelry page.
+  // A slide shows only where it has its own photo: phones need its phone photo (a wide banner cut to a phone shape
+  // hides its text), computers need its desktop photo. Extra photos load after banner 1; a tap on a dot shows that
+  // banner and stops the turning.
   function heroRotate(slot, map, mq){
     var slides = [];
     [2, 3, 4].forEach(function(n){
       var d = map['hero-banner-' + n], m = map['hero-banner-' + n + '-mobile'];
-      if(d || m) slides.push({ d: (d || m).url, m: (m || d).url });
+      if(d || m) slides.push({ d: (d || m).url, m: (m || d).url, hasD: !!d, hasM: !!m });
     });
     if(!slides.length || slot.querySelector('.hb-alt')) return;
+    var hb = slot.closest('.hero-banner') || slot;
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var urlFor = function(sl){ return (mq && mq.matches) ? sl.m : sl.d; };
+    var phone = function(){ return !!(mq && mq.matches); };
+    var urlFor = function(sl){ return phone() ? sl.m : sl.d; };
+    var total = slides.length + 1, cur = 0, timer = null, stopped = reduce, loaded = false;
+    var ok = function(i){ if(i === 0) return true; var sl = slides[i - 1]; return phone() ? sl.hasM : sl.hasD; };
+    var avail = function(){ var n = 0; for(var i = 0; i < total; i++) if(ok(i)) n++; return n; };
     var imgs = slides.map(function(){
       var im = document.createElement('img');
       im.className = 'hb-alt'; im.alt = ''; im.decoding = 'async'; im.setAttribute('aria-hidden', 'true');
       slot.appendChild(im); return im;
     });
-    var loaded = false;
-    function load(){ if(loaded) return; loaded = true; imgs.forEach(function(im, i){ im.src = urlFor(slides[i]); }); }
+    var link = document.createElement('a');
+    link.className = 'hb-link'; link.href = '/jewelry.html'; link.setAttribute('aria-label', 'Shop the jewelry collection');
+    hb.appendChild(link);
+    var dots = document.createElement('div'); dots.className = 'hb-dots';
+    for(var i = 0; i < total; i++){ var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show banner ' + (i + 1)); dots.appendChild(b); }
+    hb.appendChild(dots);
+    function load(){ if(loaded) return; loaded = true; imgs.forEach(function(im, k){ if(ok(k + 1)) im.src = urlFor(slides[k]); }); }
+    function syncDots(){
+      for(var k = 0; k < dots.children.length; k++){
+        dots.children[k].hidden = !ok(k);
+        if(k === cur) dots.children[k].setAttribute('aria-current', 'true'); else dots.children[k].removeAttribute('aria-current');
+      }
+      dots.hidden = avail() < 2;
+    }
+    function show(n){
+      n = (n + total) % total;
+      for(var t = 0; t < total && !ok(n); t++) n = (n + 1) % total;
+      cur = n; load();
+      imgs.forEach(function(im, k){ if(k + 1 === cur && !im.getAttribute('src')) im.src = urlFor(slides[k]); im.classList.toggle('on', k + 1 === cur); });
+      hb.classList.toggle('hb-alt-on', cur !== 0);
+      syncDots();
+    }
+    syncDots();
     if(mq){
-      var re = function(){ if(loaded) imgs.forEach(function(im, i){ var u = urlFor(slides[i]); if(im.getAttribute('src') !== u) im.src = u; }); };
+      var re = function(){
+        if(loaded) imgs.forEach(function(im, k){ if(!ok(k + 1)) return; var u = urlFor(slides[k]); if(im.getAttribute('src') !== u) im.src = u; });
+        show(ok(cur) ? cur : 0);
+      };
       if(mq.addEventListener) mq.addEventListener('change', re); else if(mq.addListener) mq.addListener(re);
     }
-    var total = slides.length + 1, cur = 0, timer = null, stopped = reduce;
-    var dots = document.createElement('div'); dots.className = 'hb-dots';
-    for(var i = 0; i < total; i++){ var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show banner ' + (i + 1)); if(!i) b.setAttribute('aria-current', 'true'); dots.appendChild(b); }
-    (slot.closest('.hero-banner') || slot).appendChild(dots);
-    function show(n){
-      cur = (n + total) % total; load();
-      imgs.forEach(function(im, k){ im.classList.toggle('on', k + 1 === cur); });
-      for(var k = 0; k < dots.children.length; k++){ if(k === cur) dots.children[k].setAttribute('aria-current', 'true'); else dots.children[k].removeAttribute('aria-current'); }
-    }
-    function start(){ if(stopped || timer) return; timer = setInterval(function(){ if(!document.hidden) show(cur + 1); }, 5000); }
+    function start(){ if(stopped || timer) return; timer = setInterval(function(){ if(!document.hidden && avail() > 1) show(cur + 1); }, 5000); }
     dots.addEventListener('click', function(e){
       var b = e.target.closest('button'); if(!b) return;
       stopped = true; clearInterval(timer); timer = null;
