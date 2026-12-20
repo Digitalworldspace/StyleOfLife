@@ -1017,7 +1017,7 @@ console.log(`Built ${catPages.length} category pages, ${items.length} product pa
   console.log('Stylesheet version', v, 'set on', n, 'pages');
 }
 
-// ---------- phone bottom bar (Order on WhatsApp, Shop on Etsy) only on Home and Jewelry ----------
+// ---------- phone bottom bar (Order on WhatsApp) only on Home and Jewelry; "Shop on Etsy" removed by the owner on 20 Dec 2026 ----------
 {
   const keep = new Set(['index.html', 'jewelry.html']);
   const walkAll = (d) => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap((e) => {
