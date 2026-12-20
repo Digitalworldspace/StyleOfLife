@@ -16,7 +16,18 @@
       if (typeof gtag === 'function') gtag('event', 'add_to_cart', { currency: 'USD', value: v, items: [{ item_id: id, item_name: String(it.name || ''), item_variant: String(it.variant || ''), price: num(it.price), quantity: it.qty || 1 }] });
     } catch (e) {}
   }
+  // phone bottom bar (20 Dec 2026, owner): "View bag & checkout (n)" when the bag has items,
+  // else "Shop All Jewelry" on the home page; on the jewelry page the bar shows only with items in the bag
+  function mbar() {
+    var b = document.getElementById('mbar'); if (!b) return;
+    var l = b.querySelector('a'); if (!l) return;
+    var n = count();
+    if (n) { l.href = '/cart.html'; l.textContent = 'View bag & checkout (' + n + ')'; b.classList.add('mb-bag'); b.hidden = false; }
+    else if (l.dataset.shop) { l.href = '/jewelry.html'; l.textContent = 'Shop All Jewelry'; b.classList.remove('mb-bag'); b.hidden = false; }
+    else { b.hidden = true; }
+  }
   function badge() {
+    mbar();
     var nav = document.querySelector('.nav-right'); if (!nav) return;
     var a = nav.querySelector('.cart-link');
     if (!count()) { if (a) a.remove(); return; }

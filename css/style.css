@@ -406,7 +406,14 @@
     .mobile-bar a{flex:1; text-align:center; padding:13px 8px; border-radius:2px; font-size:0.9rem; font-weight:500;}
     .mb-wa{background:#3D8A5B; color:#fff;}
     .mb-etsy{background:var(--charcoal); color:var(--ivory);}
-    .float-wa{display:none;}
+    /* 20 Dec 2026 (owner): the phone bar shows "Shop All Jewelry", or "View bag & checkout (n)" once the bag has items;
+       WhatsApp moved to the round floating button at the side, above any bottom bar */
+    .mobile-bar[hidden]{display:none !important;}
+    .mb-shop{background:var(--charcoal); color:var(--ivory); letter-spacing:0.03em;}
+    .mobile-bar.mb-bag .mb-shop{background:var(--forest); color:#F5F1E6;}
+    .float-wa{display:flex; width:52px; height:52px; right:14px; bottom:calc(16px + env(safe-area-inset-bottom,0px));}
+    body:has(.mobile-bar:not([hidden])) .float-wa{bottom:calc(82px + env(safe-area-inset-bottom,0px));}
+    body:has(.swipe-bar) .float-wa{bottom:calc(94px + env(safe-area-inset-bottom,0px));}
     body{padding-bottom:72px;}
     .hero-cap span{font-size:0.95rem;}
     .hero-proof{font-size:0.76rem;}
@@ -740,7 +747,7 @@ header nav{transition:padding .35s ease;} header.is-scrolled nav{padding-top:11p
 .hero-banner:has(.hb-slot.has) .hb-text .btn-primary{background:#fff; color:var(--charcoal,#14110D);}
 @media(max-width:760px){
   .hb-overlay{min-height:440px; padding:44px 20px;}
-  /* the sticky bottom bar already has Order on WhatsApp + Shop on Etsy, so only the main shop button stays in the banner on phones */
+  /* phones have the floating WhatsApp button and the shop bar at the bottom, so only the main shop button stays in the banner */
   .hb-text .hero-ctas .btn-whatsapp{display:none;}
   .hb-text .hero-ctas{margin-top:auto; padding-top:24px;}
   /* phones: headline on top, the bracelet photo stays visible in the middle, shop button at the bottom */
