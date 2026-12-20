@@ -30,7 +30,7 @@
     mbar();
     var nav = document.querySelector('.nav-right'); if (!nav) return;
     var a = nav.querySelector('.cart-link');
-    if (!count()) { if (a) a.remove(); return; }
+    // 20 Dec 2026 (owner): the bag icon always shows in the header (with the number once the bag has items)
     if (!a) { a = document.createElement('a'); a.className = 'cart-link'; a.href = '/cart.html'; a.setAttribute('aria-label', 'Bag'); nav.insertBefore(a, nav.firstChild); }
     var n = count();
     a.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>' + (n ? '<span class="cart-n">' + n + '</span>' : '');

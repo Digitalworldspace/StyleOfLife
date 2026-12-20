@@ -696,6 +696,13 @@ const catTilesHtml = catPages.length ? '<ul class="cat-tiles">' + [...catPages].
   const im = (c.list.find((p) => p.image) || {}).image;
   return `<li><a href="/${c.cfg.slug}.html">${im ? `<img src="${esc(im)}" alt="${esc(c.cfg.label)}" width="300" height="300" loading="lazy" decoding="async">` : ''}<span>${esc(c.cfg.label)}</span></a></li>`;
 }).join('') + '</ul>' + ((giftPages.length || valPage) ? '<p class="gifts-link">Shopping for a gift?</p>' + giftTilesHtml : '') : '';
+// 20 Dec 2026 (owner, "aa ritnu banavo"): rounded category photos right under the home banner, first product photo of each category
+const ROW_ORDER = ['bracelets', 'initial-necklaces', 'necklaces', 'earrings', 'rings', 'nose-pins'];
+const catRowHtml = catPages.length ? '<ul class="cat-row-list">' + [...catPages].sort((a, b) => (ROW_ORDER.indexOf(a.key) + 1 || 99) - (ROW_ORDER.indexOf(b.key) + 1 || 99)).map((c) => {
+  const im = c.list.map((x) => [x.image, ...(Array.isArray(x.images) ? x.images : [])].find((u) => typeof u === 'string' && u)).find(Boolean);
+  const name = CAT_LABEL[c.key] || c.cfg.short || c.cfg.label;
+  return `<li><a href="/${c.cfg.slug}.html">${im ? `<img src="${esc(im)}" alt="${esc(name)}" width="240" height="240" loading="lazy" decoding="async">` : '<span class="cr-ph"></span>'}<span class="cr-name">${esc(name)}</span></a></li>`;
+}).join('') + '</ul>' : '';
 // RND-20261128-3: bracelet starting price card, price read from the product data (never typed by hand)
 const braceletPriceHtml = (() => {
   const lows = items.filter((p) => p.category === 'bracelets').map(fromPrice).filter(Boolean);
@@ -710,6 +717,7 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
   if (prodLinksHtml) s = s.replace(/<!--PRODLINKS-->[\s\S]*?<!--\/PRODLINKS-->/g, () => prodLinksHtml);
   s = s.replace(/<!--CATLINKS-->/g, catLinksHtml);
   if (catTilesHtml) s = s.replace(/<!--CATTILES-->[\s\S]*?<!--\/CATTILES-->/g, () => catTilesHtml);
+  if (catRowHtml) s = s.replace(/<!--CATROW-->[\s\S]*?<!--\/CATROW-->/g, () => '<!--CATROW-->' + catRowHtml + '<!--/CATROW-->');
   s = s.replace(/<!--BRCPRICE-->/g, () => braceletPriceHtml);
   s = s.replace(/<!--GIFTCARD-->/g, giftCardHtml);
   // RND-20261216-1: gift row under the H1 of the jewelry page (links read from the generated gift pages)

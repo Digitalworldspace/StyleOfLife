@@ -183,3 +183,71 @@ window.SOL_startHero = function(items){
     }).catch(function(){});
   }catch(e){}
 })();
+
+/* 20 Dec 2026 (owner): phone menu. The menu button in the header opens a slide-in list of the page links
+   and the categories; Esc, the close button, the shade or a link closes it. */
+(function(){
+  var btn = document.querySelector('.m-menu'); if(!btn) return;
+  var drawer = null;
+  var CATS = [['Bracelets', '/diamond-bracelets.html'], ['Initial Necklaces', '/diamond-initial-necklaces.html'], ['Necklaces', '/diamond-necklaces.html'], ['Earrings', '/diamond-earrings.html'], ['Rings', '/lab-grown-diamond-rings.html'], ['All Jewelry', '/jewelry.html']];
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function build(){
+    var main = [].map.call(document.querySelectorAll('header .navlinks a'), function(a){ return '<a href="' + esc(a.getAttribute('href')) + '">' + esc(a.textContent.trim()) + '</a>'; }).join('');
+    drawer = document.createElement('div');
+    drawer.className = 'm-drawer'; drawer.id = 'm-drawer';
+    drawer.innerHTML = '<div class="m-back" data-close="1"></div>' +
+      '<div class="m-panel" role="dialog" aria-modal="true" aria-label="Menu">' +
+      '<div class="m-head"><b>Style Of Life</b><button type="button" class="m-close" data-close="1" aria-label="Close menu">&times;</button></div>' +
+      '<nav class="m-links" aria-label="Pages">' + main + '</nav>' +
+      '<div class="m-sub">Shop by category</div>' +
+      '<nav class="m-links" aria-label="Categories">' + CATS.map(function(c){ return '<a href="' + c[1] + '">' + c[0] + '</a>'; }).join('') + '</nav>' +
+      '<a class="m-wa" href="https://wa.me/916352925472" target="_blank" rel="noopener">Chat on WhatsApp</a></div>';
+    document.body.appendChild(drawer);
+    drawer.addEventListener('click', function(e){ if(e.target.closest('[data-close]') || e.target.closest('a')) close(); });
+  }
+  function open(){
+    if(!drawer) build();
+    drawer.classList.add('on'); document.body.classList.add('m-open'); btn.setAttribute('aria-expanded', 'true');
+    var c = drawer.querySelector('.m-close'); if(c) c.focus();
+  }
+  function close(){
+    if(!drawer) return;
+    drawer.classList.remove('on'); document.body.classList.remove('m-open'); btn.setAttribute('aria-expanded', 'false');
+  }
+  btn.addEventListener('click', function(){ if(drawer && drawer.classList.contains('on')) close(); else open(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && drawer && drawer.classList.contains('on')){ close(); btn.focus(); } });
+})();
+
+/* 20 Dec 2026 (owner): top bar shows one message at a time, with arrows; it moves on every 4 seconds.
+   The texts stay as they are in the page or as set in admin (Banner & Discount); repeated texts are shown once. */
+(function(){
+  var bar = document.querySelector('.promo-bar'); if(!bar) return;
+  var track = bar.querySelector('.promo-track'); if(!track) return;
+  var cur = 0, timer = null;
+  function list(){
+    var seen = {}, out = [];
+    [].forEach.call(track.querySelectorAll('span'), function(sp){
+      var t = sp.textContent.replace(/\s+/g, ' ').trim();
+      if(!t || seen[t] || sp.style.display === 'none') return;
+      seen[t] = 1; out.push(sp);
+    });
+    return out;
+  }
+  function show(i){
+    var l = list(); if(!l.length) return;
+    cur = (i + l.length) % l.length;
+    [].forEach.call(track.querySelectorAll('span.pb-on'), function(sp){ sp.classList.remove('pb-on'); });
+    l[cur].classList.add('pb-on');
+  }
+  function arrow(cls, label, txt, d){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'pb-arrow ' + cls; b.setAttribute('aria-label', label); b.innerHTML = txt;
+    b.addEventListener('click', function(){ show(cur + d); restart(); });
+    bar.appendChild(b);
+  }
+  function restart(){ clearInterval(timer); timer = setInterval(function(){ if(!document.hidden) show(cur + 1); }, 4000); }
+  arrow('pb-prev', 'Previous message', '&#8249;', -1);
+  arrow('pb-next', 'Next message', '&#8250;', 1);
+  track.setAttribute('aria-live', 'polite');
+  bar.classList.add('pb-ready');
+  show(0); restart();
+})();

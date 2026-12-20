@@ -385,6 +385,9 @@
       '<div class="sh-active" id="sh-active"></div>';
     var inp = document.getElementById('catalog-search'), t = null;
     inp.value = F.q;
+    // 20 Dec 2026 (owner): the search icon in the phone header opens this page with #search and puts the cursor here
+    var goSearch = function(){ if(location.hash === '#search'){ try{ inp.focus({ preventScroll: true }); }catch(e){ inp.focus(); } inp.scrollIntoView({ block: 'center' }); } };
+    goSearch(); window.addEventListener('hashchange', goSearch);
     inp.addEventListener('input', function(){ clearTimeout(t); t = setTimeout(function(){ F.q = inp.value.trim().toLowerCase().slice(0, 80); shopRender(); }, 150); });
     document.getElementById('sh-sort').value = F.sort;
     document.getElementById('sh-sort').addEventListener('change', function(){ F.sort = this.value; shopRender(); track('sort', F.sort); });
