@@ -565,7 +565,7 @@
   }
   // ---- home banner slides (20 Dec 2026, owner): banners 2 to 4 from admin turn automatically with banner 1 ----
   // Each slide fades in over banner 1 every 5 seconds. Banners 2 to 4 are finished designs with their own text, so while
-  // one of them shows, the home headline and buttons fade out and a tap on the banner opens the jewelry page.
+  // one of them shows, the home headline fades out. A tap on any banner opens its own page.
   // A slide shows only where it has its own photo: phones need its phone photo (a wide banner cut to a phone shape
   // hides its text), computers need its desktop photo. Extra photos load after banner 1; a tap on a dot shows that
   // banner and stops the turning.
@@ -573,10 +573,15 @@
     var slides = [];
     [2, 3, 4].forEach(function(n){
       var d = map['hero-banner-' + n], m = map['hero-banner-' + n + '-mobile'];
-      if(d || m) slides.push({ d: (d || m).url, m: (m || d).url, hasD: !!d, hasM: !!m });
+      if(d || m) slides.push({ d: (d || m).url, m: (m || d).url, hasD: !!d, hasM: !!m, href: (d && d.link) || (m && m.link) || '/jewelry.html' });
     });
-    if(!slides.length || slot.querySelector('.hb-alt')) return;
+    // 20 Dec 2026 (owner): a tap anywhere on a banner opens its page (set in admin; banner 1 defaults to the bracelets page)
     var hb = slot.closest('.hero-banner') || slot;
+    var first = map['hero-banner'] || {}, href0 = first.link || '/diamond-bracelets.html';
+    var link = hb.querySelector('.hb-link');
+    if(!link){ link = document.createElement('a'); link.className = 'hb-link'; link.setAttribute('aria-label', 'Shop now'); hb.appendChild(link); }
+    link.href = href0;
+    if(!slides.length || slot.querySelector('.hb-alt')) return;
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var phone = function(){ return !!(mq && mq.matches); };
     var urlFor = function(sl){ return phone() ? sl.m : sl.d; };
@@ -588,9 +593,6 @@
       im.className = 'hb-alt'; im.alt = ''; im.decoding = 'async'; im.setAttribute('aria-hidden', 'true');
       slot.appendChild(im); return im;
     });
-    var link = document.createElement('a');
-    link.className = 'hb-link'; link.href = '/jewelry.html'; link.setAttribute('aria-label', 'Shop the jewelry collection');
-    hb.appendChild(link);
     var dots = document.createElement('div'); dots.className = 'hb-dots';
     for(var i = 0; i < total; i++){ var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show banner ' + (i + 1)); dots.appendChild(b); }
     hb.appendChild(dots);
@@ -608,6 +610,7 @@
       cur = n; load();
       imgs.forEach(function(im, k){ if(k + 1 === cur && !im.getAttribute('src')) im.src = urlFor(slides[k]); im.classList.toggle('on', k + 1 === cur); });
       hb.classList.toggle('hb-alt-on', cur !== 0);
+      link.href = cur === 0 ? href0 : slides[cur - 1].href;
       syncDots();
     }
     syncDots();

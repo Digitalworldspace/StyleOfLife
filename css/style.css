@@ -803,8 +803,9 @@ header nav{transition:padding .35s ease;} header.is-scrolled nav{padding-top:11p
 .hero-banner.hb-alt-on .hb-overlay{opacity:0; pointer-events:none;}
 .hero-banner .hb-slot.has::after{transition:opacity .6s ease;}
 .hero-banner.hb-alt-on .hb-slot.has::after{opacity:0;}
-.hb-link{position:absolute; inset:0; z-index:7; display:none;}
-.hero-banner.hb-alt-on .hb-link{display:block;}
+/* 20 Dec 2026 (owner): no buttons on the banner; a tap anywhere on it opens its page */
+.hb-link{position:absolute; inset:0; z-index:7; display:block;}
+.hero-banner:has(.hb-link) .hb-overlay{pointer-events:none;}
 @media(prefers-reduced-motion:reduce){ .hero-banner .hb-slot img.hb-alt{transition:none !important;} }
 
 /* Christmas touches (auto-hide after the date in data-xmas-until) */

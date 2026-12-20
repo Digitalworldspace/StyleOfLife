@@ -777,6 +777,8 @@
     { key:'about-photo', name:'About page photo',           hint:'Square or portrait photo.', max:1400 }
   ];
   var siteImgs = {};
+  // default page for each home banner when no link is saved (the website uses the same defaults)
+  var BANNER_LINK = { 'hero-banner':'/diamond-bracelets.html', 'hero-banner-2':'/jewelry.html', 'hero-banner-3':'/jewelry.html', 'hero-banner-4':'/jewelry.html' };
   function loadImages(){
     return fetch(BASE + '/rest/v1/site_images?select=*', { headers: hdr() }).then(parse).then(function(rows){
       siteImgs = {}; (rows || []).forEach(function(r){ siteImgs[r.key] = r; }); renderImages();
@@ -787,7 +789,10 @@
       var cur = siteImgs[s.key];
       return '<div class="prow" data-key="'+s.key+'">' +
         (cur ? '<img class="thumb" src="'+esc(cur.url)+'" alt="">' : '<div class="thumb" style="color:#999;background:#f3f3f3;">None</div>') +
-        '<div><div class="pname">'+esc(s.name)+'</div><div class="pmeta">'+esc(s.hint)+'</div></div>' +
+        '<div><div class="pname">'+esc(s.name)+'</div><div class="pmeta">'+esc(s.hint)+'</div>' +
+        // 20 Dec 2026 (owner): the page a tap on this home banner opens
+        (cur && BANNER_LINK[s.key] ? '<div class="link-row" style="display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap;"><span class="pmeta">Opens when tapped:</span><input type="text" class="img-link" style="flex:1;min-width:180px;padding:7px 9px;" placeholder="'+BANNER_LINK[s.key]+'" value="'+esc(cur.link || '')+'"><button type="button" class="btn btn-line btn-sm" data-a="link">Save link</button></div>' : '') +
+        '</div>' +
         '<div class="acts"><label class="btn btn-dark btn-sm" style="margin:0;cursor:pointer;">'+(cur?'Replace':'Upload')+'<input type="file" accept="image/*" class="img-file" style="display:none;"></label>' +
         (cur ? '<button class="btn btn-del btn-sm" data-a="rm">Remove</button>' : '') + '</div></div>';
     }).join('');
@@ -800,6 +805,13 @@
       return arpc('admin_save_image', { p_key: key, p_url: url, p_alt: slot.name });
     }).then(function(){ toast('Photo saved - live on the site now'); loadImages(); }).catch(fail);
     inp.value = '';
+  });
+  $('imglist').addEventListener('click', function(e){
+    var lb = e.target.closest('button[data-a="link"]'); if(!lb) return;
+    var row = lb.closest('.prow'), v = row.querySelector('.img-link').value.trim();
+    if(/^https?:\/\//i.test(v) && !/^https:\/\/styleoflife\.co(\/|$)/i.test(v)){ toast('Use a page of styleoflife.co, for example /jewelry.html'); return; }
+    if(v && v.charAt(0) !== '/' && !/^https:/i.test(v)) v = '/' + v.replace(/^\.?\/*/, '');
+    arpc('admin_set_image_link', { p_key: row.dataset.key, p_link: v }).then(function(){ toast(v ? 'Link saved: ' + v : 'Link cleared - the default page is used'); loadImages(); }).catch(fail);
   });
   $('imglist').addEventListener('click', function(e){
     var btn = e.target.closest('button[data-a="rm"]'); if(!btn) return;
