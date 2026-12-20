@@ -787,14 +787,14 @@ ${XMAS_ON ? `<p class="xmas-until"><b>Christmas 2026.</b> Order by Dec 10, 2026 
     <p>Style Of Life is a jewelry brand based in Surat, India. We make lab grown diamond, moissanite and colorstone jewelry to order. Message us any time and we reply within 24 hours.</p>
     <p><b>Business name.</b> Style Of Life</p>
     <p><b>Owner.</b> Prince Rajvinbhai Akbari</p>
-    <p><b>Address.</b> Shrushti House, Amroli, Surat, Gujarat, India - 394107</p>
+    <p><b>Address.</b> Global Brand Headquarters, Corporate Office<br>Shop No. 2, First Floor, Shivanjali Complex &ndash; A1<br>Patel Nagar, A.K. Road<br>Surat, Gujarat 395008, India</p>
     <p><b>Phone and WhatsApp.</b> <a href="https://wa.me/916352925472" target="_blank" rel="noopener">+91 63529 25472</a></p>
     <p><b>Email.</b> <a href="mailto:styleoflife987@gmail.com">styleoflife987@gmail.com</a></p>
     <p><b>Our Etsy shop.</b> <a href="https://styleoflifein.etsy.com" target="_blank" rel="noopener">styleoflifein.etsy.com</a>, where orders are placed and paid securely through Etsy.</p>
     <p>Before you order, you can read our <a href="/shipping-returns.html">Shipping &amp; Returns</a>, <a href="/terms.html">Terms</a> and <a href="/privacy.html">Privacy</a> pages.</p>
   </div>
 </section>`;
-  const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Style Of Life', url: DOMAIN + '/', email: 'styleoflife987@gmail.com', telephone: '+91 63529 25472', founder: { '@type': 'Person', name: 'Prince Rajvinbhai Akbari' }, address: { '@type': 'PostalAddress', streetAddress: 'Shrushti House, Amroli', addressLocality: 'Surat', addressRegion: 'Gujarat', postalCode: '394107', addressCountry: 'IN' }, contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+91 63529 25472', email: 'styleoflife987@gmail.com', availableLanguage: 'English' } };
+  const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Style Of Life', url: DOMAIN + '/', email: 'styleoflife987@gmail.com', telephone: '+91 63529 25472', founder: { '@type': 'Person', name: 'Prince Rajvinbhai Akbari' }, address: { '@type': 'PostalAddress', streetAddress: 'Shop No. 2, First Floor, Shivanjali Complex – A1, Patel Nagar, A.K. Road', addressLocality: 'Surat', addressRegion: 'Gujarat', postalCode: '395008', addressCountry: 'IN' }, contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+91 63529 25472', email: 'styleoflife987@gmail.com', availableLanguage: 'English' } };
   write('contact.html', page({ title: 'Contact | Style Of Life', desc: 'Contact Style Of Life, Surat, India: address, phone, WhatsApp and email. We reply within 24 hours.', urlPath: '/contact.html', image: siteOg, schema: [orgLd, breadcrumbLd([['Home', '/'], ['Contact', '/contact.html']])], body: contactBody, ch }));
   urls.push(['/contact.html', 0.5, 'yearly']);
 
@@ -803,7 +803,7 @@ ${XMAS_ON ? `<p class="xmas-until"><b>Christmas 2026.</b> Order by Dec 10, 2026 
   <div class="section-head"><h1>Terms of Use</h1></div>
   <div class="cat-intro">
     <p>These terms explain in plain words how ordering from Style Of Life works. Last updated ${TODAY}.</p>
-    <p><b>Who we are.</b> Style Of Life, run by Prince Rajvinbhai Akbari, Shrushti House, Amroli, Surat, Gujarat, India - 394107. Email styleoflife987@gmail.com, phone and WhatsApp +91 63529 25472.</p>
+    <p><b>Who we are.</b> Style Of Life, run by Prince Rajvinbhai Akbari, Corporate Office: Shop No. 2, First Floor, Shivanjali Complex &ndash; A1, Patel Nagar, A.K. Road, Surat, Gujarat 395008, India. Email styleoflife987@gmail.com, phone and WhatsApp +91 63529 25472.</p>
     <p><b>Ordering and payment.</b> You can order on this website and pay by PayPal or a credit or debit card, processed securely by PayPal, or order through our Etsy shop under Etsy's own terms. For custom requests you can message us on WhatsApp first. Your order is confirmed once payment is received and we email you.</p>
     <p><b>Made to order.</b> Every piece is made for you in Surat. Delivery time, tracked worldwide delivery (free on most pieces), cancellation, returns and ring sizes are explained on our <a href="/shipping-returns.html">Shipping &amp; Returns</a> page, which is part of these terms.</p>
     <p><b>Prices.</b> Prices are shown in US dollars. The total you see in your bag, including tracked shipping where shown, is the amount you pay at checkout.</p>

@@ -1113,6 +1113,8 @@
 
   // ---------- label design ----------
   var LBL_KEY = 'label_template', LBL_LS = 'sol_label_tpl';
+  // 20 Dec 2026 (owner): new business address on the label (corporate office, Surat 395008)
+  var LBL_FROM = 'Style Of Life\nShop No. 2, First Floor, Shivanjali Complex \u2013 A1\nPatel Nagar, A.K. Road\nSurat, Gujarat 395008, India\n+91 63529 25472';
   var LBL_SIZES = { '100x150': '4 x 6 in (100 x 150 mm), label printer', '100x100': '4 x 4 in (100 x 100 mm)', '76x51': '3 x 2 in (76 x 51 mm)', '105x148': 'A6 (105 x 148 mm)', '148x210': 'A5 (148 x 210 mm)', '210x297': 'Full A4 page (210 x 297 mm)', 'custom': 'Custom size' };
   var LBL_NAMES = { brand: 'Brand name / logo', to: 'Ship to (customer)', from: 'From (your address)', order: 'Order details', items: 'What is inside', barcode: 'Barcode of the order number', text: 'Your own text' };
   var FONTS = { sans: 'Arial, Helvetica, sans-serif', serif: "Georgia, 'Times New Roman', serif", mono: "'Courier New', Courier, monospace" };
@@ -1121,7 +1123,7 @@
       blocks: [
         { type: 'brand', on: true, size: 16, bold: true, align: 'center', text: 'Style Of Life', sub: 'Fine jewelry, made to order', logo: '', logoH: 12 },
         { type: 'to', on: true, size: 12, bold: false, align: 'left', title: 'Ship to', nameSize: 15, name: true, address: true, country: true, phone: true, email: false },
-        { type: 'from', on: true, size: 8, bold: false, align: 'left', title: 'From', text: 'Style Of Life\nShrushti House, Amroli\nSurat, Gujarat, India - 394107\n+91 63529 25472' },
+        { type: 'from', on: true, size: 8, bold: false, align: 'left', title: 'From', text: LBL_FROM },
         { type: 'order', on: true, size: 8, bold: false, align: 'left', title: 'Order', ref: true, date: true, source: false, amount: false },
         { type: 'items', on: true, size: 8, bold: false, align: 'left', title: 'Contents', qty: true, sku: true, option: true, isize: true },
         { type: 'barcode', on: false, size: 8, bold: false, align: 'center', bh: 12, btext: true },
@@ -1130,6 +1132,7 @@
   }
   function lblMerge(saved){
     var d = lblDefault(); if(!saved || typeof saved !== 'object') return d;
+    if(Array.isArray(saved.blocks)) saved.blocks.forEach(function(b){ if(b && b.type === 'from' && /shrushti|amroli|394107/i.test(b.text || '')) b.text = LBL_FROM; });
     Object.keys(d).forEach(function(k){ if(k !== 'blocks' && saved[k] != null) d[k] = saved[k]; });
     if(Array.isArray(saved.blocks) && saved.blocks.length){
       var defs = {}; lblDefault().blocks.forEach(function(b){ defs[b.type] = b; });
