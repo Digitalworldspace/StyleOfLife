@@ -635,7 +635,7 @@
   // photos go to Supabase Storage using a one-time upload ticket that only a logged-in admin can get
   function skuFolder(){ return ($('e-sku').value || '').trim().replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64); }
   function tidyName(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70); }
-  var SITE_FILE = {'hero-banner':'home-banner-desktop','hero-banner-mobile':'home-banner-mobile','logo':'logo','split-1':'home-where-beauty-meets-brilliance','split-2':'home-made-around-your-idea','about-photo':'about-page-photo','occasion-1':'home-occasion-engagement','occasion-2':'home-occasion-wedding','occasion-3':'home-occasion-anniversary','occasion-4':'home-occasion-birthday','occasion-5':'home-occasion-everyday'};
+  var SITE_FILE = {'hero-banner':'home-banner-desktop','hero-banner-mobile':'home-banner-mobile','hero-banner-2':'home-banner-2-desktop','hero-banner-2-mobile':'home-banner-2-mobile','hero-banner-3':'home-banner-3-desktop','hero-banner-3-mobile':'home-banner-3-mobile','hero-banner-4':'home-banner-4-desktop','hero-banner-4-mobile':'home-banner-4-mobile','logo':'logo','split-1':'home-where-beauty-meets-brilliance','split-2':'home-made-around-your-idea','about-photo':'about-page-photo','occasion-1':'home-occasion-engagement','occasion-2':'home-occasion-wedding','occasion-3':'home-occasion-anniversary','occasion-4':'home-occasion-birthday','occasion-5':'home-occasion-everyday'};
   // photos are saved with a readable name: site photos as site/<where-it-is-used>-<time>.jpg, product photos as <SKU>/<product-name>-<time>.jpg
   function uploadPhoto(blob, folder, label){
     return arpc('admin_new_upload', folder ? { p_folder: folder } : {}).then(function(t){
@@ -760,6 +760,12 @@
   var SLOTS = [
     { key:'hero-banner', name:'HOME PAGE BIG BANNER - DESKTOP (top of the home page on computer)', hint:'Wide photo, about 2400 x 1000 px (landscape). Shows full width at the very top of the home page.', max:2400 },
     { key:'hero-banner-mobile', name:'HOME PAGE BIG BANNER - PHONE (top of the home page on mobile)', hint:'Photo for phones, for example 1080 x 1350 px (portrait) or 1080 x 1080 px (square). Shows in full on phones only. Leave empty to use the big banner above on phones too.', max:1600 },
+    { key:'hero-banner-2', name:'HOME PAGE BANNER 2 - DESKTOP (changes automatically with banner 1)', hint:'Same shape as the big banner, about 2400 x 1000 px. The home page banner changes every 5 seconds between the banners uploaded here. Leave empty to show fewer banners.', max:2400 },
+    { key:'hero-banner-2-mobile', name:'HOME PAGE BANNER 2 - PHONE', hint:'Phone photo for banner 2, about 1080 x 1350 px (portrait). Leave empty to use banner 2 desktop on phones too.', max:1600 },
+    { key:'hero-banner-3', name:'HOME PAGE BANNER 3 - DESKTOP (changes automatically with banner 1)', hint:'Same shape as the big banner, about 2400 x 1000 px. The home page banner changes every 5 seconds between the banners uploaded here. Leave empty to show fewer banners.', max:2400 },
+    { key:'hero-banner-3-mobile', name:'HOME PAGE BANNER 3 - PHONE', hint:'Phone photo for banner 3, about 1080 x 1350 px (portrait). Leave empty to use banner 3 desktop on phones too.', max:1600 },
+    { key:'hero-banner-4', name:'HOME PAGE BANNER 4 - DESKTOP (changes automatically with banner 1)', hint:'Same shape as the big banner, about 2400 x 1000 px. The home page banner changes every 5 seconds between the banners uploaded here. Leave empty to show fewer banners.', max:2400 },
+    { key:'hero-banner-4-mobile', name:'HOME PAGE BANNER 4 - PHONE', hint:'Phone photo for banner 4, about 1080 x 1350 px (portrait). Leave empty to use banner 4 desktop on phones too.', max:1600 },
     { key:'logo',        name:'Logo',                       hint:'Square PNG or JPG. Also used as the browser tab icon.', max:512 },
     { key:'split-1',     name:'Home: "Where Beauty Meets Brilliance" photo', hint:'Tall or square photo, at least 1000 px wide.', max:1600 },
     { key:'split-2',     name:'Home: "Made Around Your Idea" photo',        hint:'Tall or square photo, at least 1000 px wide.', max:1600 },

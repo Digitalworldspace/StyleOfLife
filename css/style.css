@@ -787,6 +787,17 @@ header nav{transition:padding .35s ease;} header.is-scrolled nav{padding-top:11p
   .hero-banner:has(.hb-slot.has) .hb-text .hero-proof{font-size:.72rem; line-height:1.6;}
 }
 
+/* home banner slides 2 to 4 (20 Dec 2026, owner): they fade in over banner 1, which keeps the banner's size */
+.hero-banner:has(.hb-slot.has) .hb-slot img.hb-alt{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+/* stronger than the site-wide "no animation" rule for .slot img further down, so the slides really fade */
+.hero-banner .hb-slot img.hb-alt{opacity:0 !important; transition:opacity 1s ease !important;}
+.hero-banner .hb-slot img.hb-alt.on{opacity:1 !important;}
+.hb-dots{position:absolute; left:50%; bottom:14px; transform:translateX(-50%); z-index:8; display:flex; gap:8px;}
+.hb-dots button{width:9px; height:9px; padding:0; border-radius:50%; border:1px solid rgba(255,255,255,.9); background:rgba(255,255,255,.25); cursor:pointer;}
+.hb-dots button[aria-current]{background:#fff;}
+@media(max-width:760px){ .hb-dots{top:14px; bottom:auto; left:auto; right:14px; transform:none;} }
+@media(prefers-reduced-motion:reduce){ .hero-banner .hb-slot img.hb-alt{transition:none !important;} }
+
 /* Christmas touches (auto-hide after the date in data-xmas-until) */
 .xmas-strip{background:#14281E; color:#F4EBD6; border-top:1px solid rgba(231,210,169,.35); border-bottom:1px solid rgba(231,210,169,.35);}
 .xmas-in{max-width:1120px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:center;}

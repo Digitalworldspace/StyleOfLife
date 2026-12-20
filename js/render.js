@@ -555,12 +555,55 @@
         };
         pick();
         if(mob && mq){ if(mq.addEventListener) mq.addEventListener('change', pick); else if(mq.addListener) mq.addListener(pick); }
+        heroRotate(el, map, mq);
       }
     });
     if(map.logo){
       document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(function(l){ l.remove(); });
       ['icon','apple-touch-icon'].forEach(function(rel){ var l = document.createElement('link'); l.rel = rel; l.href = map.logo.url; document.head.appendChild(l); });
     }
+  }
+  // ---- home banner slides (20 Dec 2026, owner): banners 2 to 4 from admin turn automatically with banner 1 ----
+  // Each slide fades in over banner 1 every 5 seconds; a phone photo is used on phones when uploaded.
+  // The extra photos load only after banner 1 has loaded; a tap on a dot shows that banner and stops the turning.
+  function heroRotate(slot, map, mq){
+    var slides = [];
+    [2, 3, 4].forEach(function(n){
+      var d = map['hero-banner-' + n], m = map['hero-banner-' + n + '-mobile'];
+      if(d || m) slides.push({ d: (d || m).url, m: (m || d).url });
+    });
+    if(!slides.length || slot.querySelector('.hb-alt')) return;
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var urlFor = function(sl){ return (mq && mq.matches) ? sl.m : sl.d; };
+    var imgs = slides.map(function(){
+      var im = document.createElement('img');
+      im.className = 'hb-alt'; im.alt = ''; im.decoding = 'async'; im.setAttribute('aria-hidden', 'true');
+      slot.appendChild(im); return im;
+    });
+    var loaded = false;
+    function load(){ if(loaded) return; loaded = true; imgs.forEach(function(im, i){ im.src = urlFor(slides[i]); }); }
+    if(mq){
+      var re = function(){ if(loaded) imgs.forEach(function(im, i){ var u = urlFor(slides[i]); if(im.getAttribute('src') !== u) im.src = u; }); };
+      if(mq.addEventListener) mq.addEventListener('change', re); else if(mq.addListener) mq.addListener(re);
+    }
+    var total = slides.length + 1, cur = 0, timer = null, stopped = reduce;
+    var dots = document.createElement('div'); dots.className = 'hb-dots';
+    for(var i = 0; i < total; i++){ var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show banner ' + (i + 1)); if(!i) b.setAttribute('aria-current', 'true'); dots.appendChild(b); }
+    (slot.closest('.hero-banner') || slot).appendChild(dots);
+    function show(n){
+      cur = (n + total) % total; load();
+      imgs.forEach(function(im, k){ im.classList.toggle('on', k + 1 === cur); });
+      for(var k = 0; k < dots.children.length; k++){ if(k === cur) dots.children[k].setAttribute('aria-current', 'true'); else dots.children[k].removeAttribute('aria-current'); }
+    }
+    function start(){ if(stopped || timer) return; timer = setInterval(function(){ if(!document.hidden) show(cur + 1); }, 5000); }
+    dots.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      stopped = true; clearInterval(timer); timer = null;
+      show([].indexOf.call(dots.children, b));
+    });
+    var first = slot.querySelector('img:not(.hb-alt)');
+    var go = function(){ setTimeout(function(){ load(); start(); }, 1500); };
+    if(first && !first.complete) first.addEventListener('load', go, { once: true }); else go();
   }
   function loadSlots(){
     if(!document.querySelector('[data-slot]') || !HAS_DB) return;
