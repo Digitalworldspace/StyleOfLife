@@ -116,7 +116,8 @@
     var cb = cartBtn(p, '', vv);
     return '<div class="card-ctas">'+ cb +
       (cb ? '' : '<a class="btn btn-whatsapp btn-sm" href="'+waLink(enquire)+'" target="_blank" rel="noopener">Enquire on WhatsApp</a>')+
-      (hasMore ? '<div class="card-links">'+pageLink(p)+'<a class="card-link" href="'+esc(p.etsy || ETSY_URL)+'" target="_blank" rel="noopener">View on Etsy \u2192</a></div>' : '<a class="card-link" href="'+esc(p.etsy || ETSY_URL)+'" target="_blank" rel="noopener">View on Etsy \u2192</a>')+
+      // 20 Dec 2026 (owner): no "View on Etsy" on the cards; the card links to its own page on this website
+      (pageLink(p) ? '<div class="card-links">'+pageLink(p)+'</div>' : '')+
       '</div>';
   }
   function bodyHtml(p){
