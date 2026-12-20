@@ -1225,7 +1225,7 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .prod-info{display:flex;flex-direction:column}
 .prod-info>*{order:30}
 .prod-info>h1{order:1}.prod-info>.prod-sku{order:2}.prod-info>.prod-price{order:3}
-.prod-info>.v-chips{order:4}.prod-info>.pers-box{order:5}.prod-info>.buy-row{order:6}
+.prod-info>.v-chips{order:4}.prod-info>.prod-del{order:5}.prod-info>.pers-box{order:5}.prod-info>.buy-row{order:6}
 .prod-info>.ship-est{order:7}.prod-info>.ship-line{order:8}.prod-info>.ask-q{order:9}
 .prod-info>.scratch-slot{order:10}.prod-info>.prod-trust{order:11}.prod-info>.ship-steps{order:12}
 .prod-info>.prod-gift{display:none}
@@ -1432,3 +1432,6 @@ html.lb-lock,html.lb-lock body{overflow:hidden !important;}
 
 /* RND-20261216-1/2: gift row under H1, Gifts menu link */
 .gift-row{margin:0 auto 18px; padding:0 16px;} .gift-row .gifts-link{margin-top:0;}
+
+/* RND-20261217-1: delivery time line under the options, follows the selected option */
+.prod-del{margin:0 0 12px;font-size:.9rem;line-height:1.5;color:var(--charcoal-soft)}
