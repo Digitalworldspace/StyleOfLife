@@ -376,7 +376,7 @@ const XMAS_JS = `<script>(function(){if(new Date()>=new Date(2026,11,11)){[].for
 const faqItem = (q) => `<details${/Christmas/i.test(q[0]) ? ' class="xmas-until"' : ''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`;
 const xmasLine = () => !XMAS_ON ? '' : `<p class="xmas-line">Made to order. <span class="xmas-until">Order by Dec 10 for Christmas.</span> Free tracked delivery on most pieces. Gift box included.</p>${XMAS_JS}`;
 // RND-20261124-1: wrist size helper for bracelet pages
-const wristGuide = (name) => `<details class="size-guide wrist-guide"><summary>Find your wrist size</summary><ol><li>Wrap a soft tape or a strip of paper around your wrist, just below the wrist bone.</li><li>Mark the spot where it meets.</li><li>Measure the length in inches.</li></ol><p>Add about half an inch for a comfortable fit. Not sure? Message us your wrist size and we will confirm.</p><a class="btn btn-whatsapp" href="${WA}?text=${encodeURIComponent('Hi, my wrist size is ___ inches. Bracelet: ' + name)}" target="_blank" rel="noopener">Send my wrist size</a></details>`;
+const wristGuide = (name) => `<details class="size-guide wrist-guide"><summary>Find your wrist size</summary><ol><li>Wrap a soft tape or a strip of paper around your wrist, just below the wrist bone.</li><li>Mark the spot where it meets.</li><li>Measure the length in inches.</li></ol><table class="prod-table wrist-table"><caption>Classic fit: wrist plus 3/4 inch, rounded to the nearest 1/2 inch</caption><thead><tr><th>Your wrist</th><th>Bracelet length</th></tr></thead><tbody>${[[5.5, 6.5], [6, 7], [6.5, 7.5], [7, 8], [7.5, 8.5]].map(([w, l]) => `<tr><td>${w} in</td><td>${l} in</td></tr>`).join('')}</tbody></table><p>Tap your wrist size to ask us which length fits:</p><div class="wrist-btns">${[6.5, 7, 7.5, 8].map((x) => `<a class="btn btn-whatsapp" href="${WA}?text=${encodeURIComponent('Hi, I like ' + name + ' and my wrist is about ' + x + ' inch. Which length do you suggest?')}" target="_blank" rel="noopener">${x} in</a>`).join('')}</div><p>Not sure? Message us your wrist size and we will confirm.</p><a class="btn btn-whatsapp" href="${WA}?text=${encodeURIComponent('Hi, my wrist size is ___ inches. Bracelet: ' + name)}" target="_blank" rel="noopener">Send my wrist size</a></details>`;
 
 // category pages
 // RND-20261129-2: link to the tennis bracelet gift guide from bracelet pages
@@ -452,6 +452,9 @@ let valPage = null;
   const n1 = pickFrom('initial-necklaces', []); if (n1) picks.push(['Initial necklace', n1]);
   const e1 = pickFrom('earrings', []); if (e1) picks.push(['Earrings', e1]);
   const r1 = pickFrom('rings', []); if (r1) picks.push(['Ring', r1]);
+  // RND-20261221-1: the Toi et Moi necklace (second ad product) is a 6th pick, same card code, only if it is in the data.
+  const tem = items.find((p) => String(p.sku || '').toUpperCase() === 'TOIMOI-S925' && ok(p) && p.slug);
+  if (tem) picks.push(['Toi et Moi necklace', tem]);
   if (picks.length >= 4) {
     const gl = (max) => giftPages.find((g) => g.max === max);
     const budget = [gl(100), gl(500)].filter(Boolean).map((g) => `<a href="${g.url}">${esc(g.label)}</a>`).join(' · ');
@@ -481,6 +484,7 @@ let valPage = null;
   <div class="section-head"><h1>Valentine&rsquo;s Day Jewelry Gifts</h1></div>
   <p class="val-updated">Updated: ${TODAY}</p>
   <div class="guide-body"><p class="guide-answer"><b>Valentine&rsquo;s Day is Sunday, February 14, 2027. Every piece below is made to order in Surat, India, with 7 to 8 days manufacturing time and 7 to 10 working days delivery time, with tracked delivery worldwide and a gift box included.</b></p>
+  ${brc || tem ? `<p>Popular picks: ${[brc, tem].filter(Boolean).map((p) => `<a href="/products/${p.slug}.html">${esc(p.name)}</a>`).join(' · ')}.</p>` : ''}
   <nav class="val-toc" aria-label="On this page"><ul>${toc.map((t) => `<li><a href="#${t[0]}">${t[1]}</a></li>`).join('')}</ul></nav></div>
   <h2 id="picks" class="val-h2">Gift picks</h2>
   <div class="sgrid">${picks.map(([lab, p]) => `<div class="val-pick"><p class="val-label">${esc(lab)}</p>${card(p, valPrice(p))}${GIFT_WHY[p.category] ? `<p class="val-why"><b>Why it makes a gift:</b> ${esc(GIFT_WHY[p.category])}</p>` : ''}</div>`).join('\n')}</div>

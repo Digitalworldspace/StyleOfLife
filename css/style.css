@@ -948,6 +948,9 @@ nav.crumbs{display:flex; flex-wrap:wrap; justify-content:flex-start; align-items
 .prod-gift{margin:0 0 12px; font-size:.92rem; color:var(--charcoal-soft); line-height:1.5;}
 .wrist-guide ol{margin:10px 0 0; padding-left:20px; line-height:1.6;}
 .wrist-guide .btn{margin-top:10px; display:inline-block;}
+.wrist-btns{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+.wrist-btns .btn{margin-top:0; padding:8px 16px;}
+.wrist-table caption{text-align:left; font-size:.85rem; color:var(--charcoal-soft); padding-bottom:4px;}
 
 /* Scratch-to-reveal card and ad-visitor popup (js/scratch.js) */
 .scratch-slot{margin:14px 0 4px;}
