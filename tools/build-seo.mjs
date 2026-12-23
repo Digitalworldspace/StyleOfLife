@@ -298,7 +298,7 @@ function productFaq(p, lo, hi) {
   else faq.push(['How long does it take to make and deliver?', `${adMix(p) ? 'The American Diamond option has a delivery time of 7 to 10 working days. Every other option is made to order in Surat, India: 7 to 8 days manufacturing time, then 7 to 10 working days delivery time.' : 'It is made to order in Surat, India: 7 to 8 days manufacturing time, then 7 to 10 working days delivery time.'} ${hasShipFee(p) ? 'Delivery is worldwide with tracking. Shipping is shown on the product page and added at checkout.' : 'Delivery is free and tracked worldwide.'}`]);
   if (p.category === 'rings') faq.push(['Can I return, exchange or resize this ring?', 'No. Rings are made to order in your size, so there are no returns, exchanges or resizing. Please message us your ring size before ordering; custom sizes are welcome.']);
   if (['necklaces', 'initial-necklaces', 'earrings', 'bracelets'].includes(p.category)) faq.push([`Can I return or exchange the ${p.name}?`, 'Because each piece is made to order just for you, we do not accept returns or exchanges on necklaces, earrings or bracelets. Every detail is shown on this page, and you are always welcome to message us before ordering with any question or change request.']);
-  if (p.category === 'bracelets') faq.push([`How do I find the right wrist size for the ${p.name}?`, 'Wrap a soft tape or a strip of paper around your wrist just below the wrist bone, mark where it meets and measure in inches. Add about half an inch for comfort, then message us your wrist size on WhatsApp before ordering and we will confirm the fit.']);
+  if (p.category === 'bracelets') faq.push([`How do I find the right wrist size for the ${p.name}?`, 'Wrap a soft tape or a strip of paper around your wrist just below the wrist bone, mark where it meets and measure in inches. Our classic fit is your wrist plus 3/4 inch, rounded to the nearest 1/2 inch (see the size table on this page). Then message us your wrist size on WhatsApp before ordering and we will confirm the fit.']);
   faq.push(['How do I order?', `Add it to your bag and pay securely on this website with PayPal or a credit or debit card, or message Style Of Life on WhatsApp at +91 63529 25472${p.etsy ? '. It is also available in our Etsy shop' : ''}. You can also ask for sizing help or a custom request before ordering.`]);
   return faq;
 }
@@ -375,6 +375,15 @@ const chainGuide = () => `<details class="size-guide"><summary>Chain length guid
 const XMAS_JS = `<script>(function(){if(new Date()>=new Date(2026,11,11)){[].forEach.call(document.querySelectorAll('.xmas-until'),function(e){e.style.display='none';});}})();</script>`;
 const faqItem = (q) => `<details${/Christmas/i.test(q[0]) ? ' class="xmas-until"' : ''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`;
 const xmasLine = () => !XMAS_ON ? '' : `<p class="xmas-line">Made to order. <span class="xmas-until">Order by Dec 10 for Christmas.</span> Free tracked delivery on most pieces. Gift box included.</p>${XMAS_JS}`;
+// RND-20261223-2: real shop rating line, read from the same review data as the home page (data/reviews.json fallback). Only Etsy reviews with a 1 to 5 rating count; no data means no line.
+const shopRating = (() => {
+  try {
+    const rows = JSON.parse(read('data/reviews.json')).filter((r) => r && /etsy/i.test(String(r.source || '')) && Number(r.rating) >= 1 && Number(r.rating) <= 5);
+    if (!rows.length) return '';
+    const avg = rows.reduce((t, r) => t + Number(r.rating), 0) / rows.length;
+    return `<p class="prod-rate">Shop rating: <a href="https://styleoflifein.etsy.com" target="_blank" rel="noopener">${avg.toFixed(1)} on Etsy (${rows.length} review${rows.length === 1 ? '' : 's'} so far)</a></p>`;
+  } catch (e) { return ''; }
+})();
 // RND-20261124-1: wrist size helper for bracelet pages
 const wristGuide = (name) => `<details class="size-guide wrist-guide"><summary>Find your wrist size</summary><ol><li>Wrap a soft tape or a strip of paper around your wrist, just below the wrist bone.</li><li>Mark the spot where it meets.</li><li>Measure the length in inches.</li></ol><table class="prod-table wrist-table"><caption>Classic fit: wrist plus 3/4 inch, rounded to the nearest 1/2 inch</caption><thead><tr><th>Your wrist</th><th>Bracelet length</th></tr></thead><tbody>${[[5.5, 6.5], [6, 7], [6.5, 7.5], [7, 8], [7.5, 8.5]].map(([w, l]) => `<tr><td>${w} in</td><td>${l} in</td></tr>`).join('')}</tbody></table><p>Tap your wrist size to ask us which length fits:</p><div class="wrist-btns">${[6.5, 7, 7.5, 8].map((x) => `<a class="btn btn-whatsapp" href="${WA}?text=${encodeURIComponent('Hi, I like ' + name + ' and my wrist is about ' + x + ' inch. Which length do you suggest?')}" target="_blank" rel="noopener">${x} in</a>`).join('')}</div><p>Not sure? Message us your wrist size and we will confirm.</p><a class="btn btn-whatsapp" href="${WA}?text=${encodeURIComponent('Hi, my wrist size is ___ inches. Bracelet: ' + name)}" target="_blank" rel="noopener">Send my wrist size</a></details>`;
 
@@ -484,6 +493,7 @@ let valPage = null;
   <div class="section-head"><h1>Valentine&rsquo;s Day Jewelry Gifts</h1></div>
   <p class="val-updated">Updated: ${TODAY}</p>
   <div class="guide-body"><p class="guide-answer"><b>Valentine&rsquo;s Day is Sunday, February 14, 2027. Every piece below is made to order in Surat, India, with 7 to 8 days manufacturing time and 7 to 10 working days delivery time, with tracked delivery worldwide and a gift box included.</b></p>
+  <p class="val-plan"><b>Plan ahead for Valentine&rsquo;s Day.</b> Pieces are made to order: 7 to 8 days manufacturing time, then 7 to 10 working days delivery time. <a href="${WA}?text=${encodeURIComponent('Hi Style Of Life, can you tell me the delivery date for a Valentine\'s Day gift?')}" target="_blank" rel="noopener">Message us on WhatsApp for your delivery date</a>.</p>
   ${brc || tem ? `<p>Popular picks: ${[brc, tem].filter(Boolean).map((p) => `<a href="/products/${p.slug}.html">${esc(p.name)}</a>`).join(' · ')}.</p>` : ''}
   <nav class="val-toc" aria-label="On this page"><ul>${toc.map((t) => `<li><a href="#${t[0]}">${t[1]}</a></li>`).join('')}</ul></nav></div>
   <h2 id="picks" class="val-h2">Gift picks</h2>
@@ -611,6 +621,7 @@ for (const p of items) {
       ${p.sku ? `<p class="prod-sku">SKU: ${esc(p.sku)}</p>` : ''}
       ${lo ? `<p class="prod-price">${hi && hi > from ? 'From ' : ''}${money(from)}${hi && hi > from ? ` <span>– up to ${money(hi)} depending on ${optWord(p)}</span>` : ''}</p>${ready ? '<p class="ready-badge">Ready in stock · delivery in 7 to 10 working days</p>' : ''}` : '<p class="prod-price">Enquire on WhatsApp <span>for today\'s price</span></p>'}
       ${lo && (p.variants || []).filter((v) => v.label).length ? `<div class="v-chips" role="radiogroup" aria-label="Choose your option"><p class="v-title">${p.category === 'loose-diamonds' ? 'Choose Your Carat' : adMix(p) ? 'Choose Your Stone and Metal' : chainOpts(p) ? 'Choose Your Metal and Chain Length' : 'Choose Your Metal'}</p><div class="v-list">${(p.variants || []).filter((v) => v.label).map((v, k) => `<button type="button" role="radio" aria-checked="${k ? 'false' : 'true'}" class="v-chip${k ? '' : ' on'}" data-i="${k}" data-label="${esc(v.label)}" data-price="${esc(v.price || '')}" data-ship="${esc(v.ship || '')}"${adMix(p) && isAdVar(v) ? ' data-ad="1"' : ''}${vsp && vsp.st ? ` data-stone="${esc(varStone(v, vsp.st))}"` : ''}${vsp && vsp.mt ? ` data-metal="${esc(varMetal(v, vsp.mt))}"` : ''}><span class="vc-l">${esc(v.label)}</span>${v.price ? `<span class="vc-p">${esc(v.price)}</span>` : ''}${shipFee(v) > 0 ? `<span class="vc-s">+ ${esc(money(shipFee(v)))} shipping</span>` : ''}</button>`).join('')}</div><p class="v-note">Price updates automatically when you select an option.</p></div>` : ''}
+      ${lo ? shopRating : ''}
       ${lo ? `<p class="prod-del">${dl}</p>` : ''}
       ${p.category === 'bracelets' && lo ? '<div class="scratch-slot"></div><script src="/js/scratch.js" defer></script>' : ''}
       ${trustLines.length ? `<ul class="prod-trust">${trustLines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}

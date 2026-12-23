@@ -1549,3 +1549,6 @@ body.m-open{overflow:hidden;}
   .why-item h3{font-size:.98rem; margin:0 0 4px;}
   .why-item p{font-size:.84rem; line-height:1.5;}
 }
+
+/* RND-20261223-2: shop rating line near the buy button */
+.prod-info>.prod-rate{order:5}.prod-rate{margin:0 0 8px;font-size:.9rem;line-height:1.5;color:var(--charcoal-soft)}.prod-rate a{color:inherit;text-decoration:underline}
