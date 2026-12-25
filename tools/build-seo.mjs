@@ -101,7 +101,7 @@ const CATS = {
       'A diamond initial necklace is a personal piece: one letter for you, a partner, a child or someone you love. Choose any letter from A to Z, made to order in 925 sterling silver, 9K, 14K or 18K gold.',
       'Each pendant is available on a 16 inch close-fit chain or an 18 inch classic-fit chain. Prices shown are starting prices; open a letter to see the price for every metal.',
       'Looking for a letter M necklace, a letter S necklace or a K initial pendant? Every letter from A to Z is a lab diamond initial pendant, so you can pick the first letter of a name and open its page for the price in each metal.',
-      'Initial necklaces make a thoughtful gift for birthdays, anniversaries, Christmas and milestones. Every piece ships with tracking, and delivery is free on most pieces.',
+      'Initial necklaces make a thoughtful gift for birthdays, anniversaries, Valentine\'s Day and milestones. Every piece ships with tracking, and delivery is free on most pieces.',
       'Christmas gift: order by December 10 so your made-to-order letter necklace can reach you before Christmas.'
     ],
     faq: [
