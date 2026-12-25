@@ -192,7 +192,11 @@ window.SOL_startHero = function(items){
   var CATS = [['Bracelets', '/diamond-bracelets.html'], ['Initial Necklaces', '/diamond-initial-necklaces.html'], ['Necklaces', '/diamond-necklaces.html'], ['Earrings', '/diamond-earrings.html'], ['Rings', '/lab-grown-diamond-rings.html'], ['All Jewelry', '/jewelry.html']];
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function build(){
-    var main = [].map.call(document.querySelectorAll('header .navlinks a'), function(a){ return '<a href="' + esc(a.getAttribute('href')) + '">' + esc(a.textContent.trim()) + '</a>'; }).join('');
+    // 25 Dec 2026: the header now also lists the main categories (for Google sitelinks); in this menu they stay under
+    // "Shop by category" only, so no link shows twice
+    var catHref = CATS.map(function(c){ return c[1]; });
+    var main = [].filter.call(document.querySelectorAll('header .navlinks a'), function(a){ return catHref.indexOf(a.getAttribute('href')) < 0; })
+      .map(function(a){ return '<a href="' + esc(a.getAttribute('href')) + '">' + esc(a.textContent.trim()) + '</a>'; }).join('');
     drawer = document.createElement('div');
     drawer.className = 'm-drawer'; drawer.id = 'm-drawer';
     drawer.innerHTML = '<div class="m-back" data-close="1"></div>' +
