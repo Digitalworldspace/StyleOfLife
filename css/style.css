@@ -1552,3 +1552,23 @@ body.m-open{overflow:hidden;}
 
 /* RND-20261223-2: shop rating line near the buy button */
 .prod-info>.prod-rate,.prod-info>.prod-quote{order:5}.prod-info>.prod-orderby{order:4}.prod-quote{margin:0 0 8px;font-size:.88rem;line-height:1.5;color:var(--charcoal-soft)}.prod-quote span{font-weight:600}.val-orderby,.prod-orderby{margin:0 0 10px;font-size:.92rem;font-weight:600}.prod-rate{margin:0 0 8px;font-size:.9rem;line-height:1.5;color:var(--charcoal-soft)}.prod-rate a{color:inherit;text-decoration:underline}
+
+/* SEO-20261225-1: the home banner photo comes in the page (picture element); the small line above the headline is now the
+   page's H1 (it names what the shop sells) and the big headline is a paragraph, both keep their old look */
+.hb-slot picture{display:block;}
+h1.hero-eyebrow{font-weight:400; line-height:normal;}
+p.hero-title{font-family:'Bodoni Moda',serif; font-weight:600; color:var(--charcoal); line-height:1.08;}
+/* SEO-20261225-3: footer links to every category, gift page and buyer guide */
+.foot-nav{max-width:1120px; margin:0 auto 26px; padding:0; display:grid; grid-template-columns:1fr 1fr 2fr; align-items:start; justify-content:normal; gap:18px 36px; text-align:left; line-height:1.5;}
+.foot-nav .fn-h{font-weight:500; font-size:.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--charcoal); margin-bottom:8px;}
+.foot-nav ul{list-style:none;}
+.foot-nav li{margin:0 0 5px;}
+.foot-nav a{color:inherit;}
+.foot-nav a:hover{text-decoration:underline;}
+.foot-nav .fn-guides ul{columns:2; column-gap:28px;}
+.foot-nav .fn-guides li{break-inside:avoid;}
+@media(max-width:760px){
+  .foot-nav{grid-template-columns:1fr 1fr; gap:16px 20px; padding:0;}
+  .foot-nav .fn-guides{grid-column:1 / -1;}
+  .foot-nav .fn-guides ul{columns:1;}
+}
