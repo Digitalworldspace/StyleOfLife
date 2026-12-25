@@ -534,15 +534,27 @@
   }
 
   // ---- site photos (logo, side-by-side sections, about photo) come from Supabase; nothing is stored in GitHub ----
+  // SEO-20261225-1: alt text describes the photo. The admin slot labels ("HOME PAGE BIG BANNER - DESKTOP (...)", "Logo") were
+  // used as alt text; the page's own data-alt description is used instead of such a label.
+  function slotAlt(x, el){
+    var a = String((x && x.alt) || '').trim(), own = el.getAttribute('data-alt') || '';
+    if(!a || /BANNER|DESKTOP|PHONE|top of the home page|changes automatically|^logo$/i.test(a)) return own || a;
+    return a;
+  }
   function applySlots(rows){
     var map = {};
     (rows || []).forEach(function(x){ if(x && x.url) map[x.key] = x; });
     document.querySelectorAll('[data-slot]').forEach(function(el){
       var x = map[el.getAttribute('data-slot')];
-      if(!x || el.querySelector('img')) return;
-      var im = document.createElement('img');
-      im.alt = x.alt || el.getAttribute('data-alt') || ''; im.src = x.url; im.decoding = 'async';
-      el.appendChild(im); el.classList.add('has');
+      // SEO-20261225-1: the home banner photo can already be in the page (written by the build, for a fast first view)
+      var pre = el.getAttribute('data-slot')==='hero-banner' ? el.querySelector('img.hb-main') : null;
+      if(!x || (!pre && el.querySelector('img'))) return;
+      var im = pre;
+      if(!im){
+        im = document.createElement('img');
+        im.alt = slotAlt(x, el); im.src = x.url; im.decoding = 'async';
+        el.appendChild(im); el.classList.add('has');
+      }
       if(el.getAttribute('data-slot')==='hero-banner'){
         var hb=el.closest('.hero-banner');
         hb && hb.style.setProperty('--hb-img','url("'+x.url+'")');
@@ -550,9 +562,18 @@
         im.addEventListener('load', setAr);
         // separate phone banner (uploaded in admin as "HOME PAGE BANNER - PHONE"): used on narrow screens
         var mob = map['hero-banner-mobile'], mq = window.matchMedia ? window.matchMedia('(max-width:760px)') : null;
+        if(pre){
+          // the photos in the page come from the last build; a photo changed in admin since then is shown instead
+          var pic = pre.parentNode && pre.parentNode.tagName === 'PICTURE' ? pre.parentNode : null;
+          var so = pic ? pic.querySelector('source') : null;
+          if(pre.getAttribute('src') !== x.url){ pre.removeAttribute('width'); pre.removeAttribute('height'); pre.src = x.url; }
+          if(so && !mob){ so.parentNode.removeChild(so); so = null; }
+          if(so && so.getAttribute('srcset') !== mob.url){ so.removeAttribute('width'); so.removeAttribute('height'); so.setAttribute('srcset', mob.url); }
+          if(!so && mob && pic && mob.url !== x.url){ so = document.createElement('source'); so.media = '(max-width:760px)'; so.setAttribute('srcset', mob.url); pic.insertBefore(so, pre); }
+        }
         var pick = function(){
           var u = (mob && mq && mq.matches) ? mob.url : x.url;
-          if(im.getAttribute('src') !== u){ im.src = u; }
+          if(!pre && im.getAttribute('src') !== u){ im.src = u; }
           hb && hb.style.setProperty('--hb-img','url("'+u+'")');
           if(im.complete) setAr();
         };

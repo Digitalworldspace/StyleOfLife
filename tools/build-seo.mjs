@@ -70,7 +70,9 @@ function norm(p) {
   return { id: p.id, category: p.category, type: p.type || 'photo', name: p.name, sku: p.sku, price: p.price, oldPrice: '',
     description: p.description, details: p.details, metal: p.metal, stone: p.stone, image: p.image_url || p.image, etsy: p.etsy_url || p.etsy,
     variants: Array.isArray(p.variants) ? p.variants : [], alt: noHandmade(p.alt) || p.name,
-    images: Array.isArray(p.images) ? p.images.filter((u) => typeof u === 'string' && /^https?:\/\//.test(u)) : [] };
+    images: Array.isArray(p.images) ? p.images.filter((u) => typeof u === 'string' && /^https?:\/\//.test(u)) : [],
+    // SEO-20261225-4: the real date the product row last changed, for the sitemap lastmod (empty with the local data file)
+    updated: /^\d{4}-\d{2}-\d{2}/.test(String(p.updated_at || '')) ? String(p.updated_at).slice(0, 10) : '' };
 }
 
 // ---------- 2. category copy (only true facts from the listings) ----------
@@ -351,6 +353,8 @@ async function probeImages(list) {
 }
 const { products: all, images: siteImages } = await loadData();
 await probeImages(all);
+// SEO-20261225-1: measure the two home banner photos as well, so the home page can reserve their exact space
+await probeImages([{ image: siteImages['hero-banner'], images: [siteImages['hero-banner-mobile']].filter(Boolean) }].filter((x) => x.image));
 const ch = chrome();
 const LOOSE_SIZES = [['up to 0.80', '0.002'], ['0.80 – 0.90', '0.003'], ['0.90 – 1.00', '0.004'], ['1.00 – 1.10', '0.005'], ['1.10 – 1.15', '0.006'], ['1.15 – 1.20', '0.007'], ['1.20 – 1.25', '0.008'], ['1.25 – 1.30', '0.009'], ['1.30 – 1.35', '0.010'], ['1.35 – 1.40', '0.011'], ['1.40 – 1.45', '0.012'], ['1.45 – 1.50', '0.013'], ['1.50 – 1.55', '0.014'], ['1.55 – 1.60', '0.016'], ['1.60 – 1.70', '0.018'], ['1.70 – 1.80', '0.021'], ['1.80 – 1.90', '0.025'], ['1.90 – 2.00', '0.029'], ['2.00 – 2.10', '0.035'], ['2.10 – 2.20', '0.039'], ['2.20 – 2.30', '0.044'], ['2.30 – 2.40', '0.052'], ['2.40 – 2.50', '0.058'], ['2.50 – 2.60', '0.069'], ['2.60 – 2.70', '0.074'], ['2.70 – 2.80', '0.078'], ['2.80 – 2.90', '0.086'], ['2.90 – 3.00', '0.095'], ['3.00 – 3.10', '0.108'], ['3.10 – 3.20', '0.116'], ['3.20 – 3.30', '0.125'], ['3.30 – 3.40', '0.135'], ['3.40 – 3.50', '0.146'], ['3.50 – 3.60', '0.159'], ['3.60 – 3.70', '0.175'], ['3.80', '0.200'], ['4.10', '0.250'], ['4.50', '0.330'], ['4.80', '0.400'], ['5.20', '0.500'], ['5.80', '0.750'], ['6.50', '1.000']];  // [size mm, approx carat per stone] from the owner's sieve chart (2026-11-22)
 const isEnquiry = (p) => !lowPrice(p) && p.category === 'loose-diamonds';  // loose stones: no fixed price, enquire on WhatsApp
@@ -400,6 +404,8 @@ const wristGuide = (name) => `<details class="size-guide wrist-guide"><summary>F
 const sizeHelpLine = `<p class="size-help">Not sure of her size? <a href="${WA}?text=${encodeURIComponent('Hi Style Of Life, I need help with sizing.')}" target="_blank" rel="noopener">Message us on WhatsApp</a> and we confirm the fit.</p>`;
 const wristHelpLine = `<p class="size-help">Not sure of her wrist size? <a href="${WA}?text=${encodeURIComponent('Hi Style Of Life, I need help with her wrist size.')}" target="_blank" rel="noopener">Message us on WhatsApp</a> and we will help. <a href="/guides/tennis-bracelet-gift-for-her.html">How to measure a wrist</a></p>`;
 const giftGuideLine = '<p class="gift-guide-link">Shopping for a gift? <a href="/guides/tennis-bracelet-gift-for-her.html">Read how to choose size, stone and metal</a></p>';
+// SEO-20261225-4: newest real change date among a page's pieces (sitemap lastmod); empty when the dates are unknown
+const lastOf = (list) => list.map((p) => p.updated).filter(Boolean).sort().pop() || '';
 const catPages = [];
 for (const [key, cfg] of Object.entries(CATS)) {
   const list = items.filter((p) => p.category === key);
@@ -422,7 +428,7 @@ for (const [key, cfg] of Object.entries(CATS)) {
     { '@context': 'https://schema.org', '@type': 'ItemList', name: cfg.label, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: DOMAIN + '/products/' + p.slug + '.html', name: p.name })) },
     faqLd(faq)];
   write(cfg.slug + '.html', page({ title: cfg.title, desc: cfg.desc, urlPath: '/' + cfg.slug + '.html', image: ogImg, schema, body, ch }));
-  urls.push(['/' + cfg.slug + '.html', 0.8, 'weekly']);
+  urls.push(['/' + cfg.slug + '.html', 0.8, 'weekly', lastOf(list)]);
 }
 // RND-20261129-1 / RND-20261204-1: generated gift pages by budget; starting prices are read from the product data (never typed by hand)
 const GIFT_TIERS = [50, 100, 500];
@@ -452,7 +458,7 @@ for (const GIFT_MAX of GIFT_TIERS) {
     { '@context': 'https://schema.org', '@type': 'ItemList', name: gname, itemListElement: gItems.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: DOMAIN + '/products/' + p.slug + '.html', name: p.name })) },
     faqLd(gfaq)];
   write(gUrl.slice(1), page({ title: `Jewelry Gifts With Starting Prices Under $${GIFT_MAX} | Style Of Life`, desc: gdesc, urlPath: gUrl, image: (gItems.find((p) => p.image) || {}).image || siteOg, schema: gschema, body, ch }));
-  urls.push([gUrl, 0.8, 'weekly']);
+  urls.push([gUrl, 0.8, 'weekly', lastOf(gItems)]);
 }
 const giftsOk = giftPages.some((g) => g.max === 500);
 // RND-20261213-1: Valentine's gift guide page. Picks, photos, names, From prices and links all come from the product data (never typed by hand). No discount, no arrival date promise, no certificate wording.
@@ -689,17 +695,37 @@ for (const p of items) {
   ${related.length ? `<div class="prod-related"><h2>More ${esc(catLabel.toLowerCase())}</h2><div class="sgrid">${related.map(card).join('\n')}</div></div>` : ''}
   <script>/* Scroll reveal for the lower part only. The photo, title, price and buy buttons are never hidden: in the Facebook and Instagram in-app browser, or a tab that is hidden right after it opens, the observer may not fire and the page looked empty. */(function(){if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||document.visibilityState==='hidden')return;var vh=window.innerHeight||700,q=[['.prod-faq','u'],['.prod-related h2','u'],['.prod-related .card, .prod-related .sgrid > *','z']],n=[];q.forEach(function(a){[].forEach.call(document.querySelectorAll(a[0]),function(el,i){if(el.className&&String(el.className).indexOf('rv')>-1)return;if(el.getBoundingClientRect().top<vh)return;el.classList.add('rv','rv-'+a[1]);el.style.transitionDelay=Math.min(i,6)*90+'ms';n.push(el);});});if(!n.length)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});n.forEach(function(el){io.observe(el);});setTimeout(function(){n.forEach(function(el){el.classList.add('rv-in');});},4000);})();</script>
 </section>`;
-  const offer = !lo ? null : { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: lo.toFixed(2), highPrice: hi.toFixed(2), offerCount: Math.max(1, (p.variants || []).length), availability: 'https://schema.org/InStock', ...(p.etsy ? { url: p.etsy } : {}), seller: { '@id': DOMAIN + '/#store' }, ...(hasShipFee(p) ? {} : { shippingDetails: SHIPPING_LD }) };
+  const offer = !lo ? null : { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: lo.toFixed(2), highPrice: hi.toFixed(2), offerCount: Math.max(1, (p.variants || []).length), availability: 'https://schema.org/InStock', url: DOMAIN + '/products/' + p.slug + '.html', seller: { '@id': DOMAIN + '/#store' }, ...(hasShipFee(p) ? {} : { shippingDetails: SHIPPING_LD }) };
   const schema = [breadcrumbLd([['Home', '/'], ['Jewelry', '/jewelry.html'], [catLabel, catUrl], [p.name, '/products/' + p.slug + '.html']]),
-    { '@context': 'https://schema.org', '@type': 'Product', '@id': DOMAIN + '/products/' + p.slug + '.html#product', name: p.name, ...(p.sku ? { sku: p.sku } : {}), description: p.description || desc, brand: { '@type': 'Brand', name: 'Style Of Life' }, category: catLabel,
+    // SEO-20261225-5: a piece with no price (loose stones, enquire on WhatsApp) gets no Product block: Google needs an offer for it
+    ...(!offer ? [] : [{ '@context': 'https://schema.org', '@type': 'Product', '@id': DOMAIN + '/products/' + p.slug + '.html#product', name: p.name, ...(p.sku ? { sku: p.sku } : {}), description: p.description || desc, brand: { '@type': 'Brand', name: 'Style Of Life' }, category: catLabel,
       ...(p.metal ? { material: p.metal } : {}), ...(gal.length ? { image: gal } : {}), url: DOMAIN + '/products/' + p.slug + '.html', countryOfOrigin: { '@type': 'Country', name: 'India' },
-      ...(p.stone ? { additionalProperty: [{ '@type': 'PropertyValue', name: 'Stone', value: p.stone }] } : {}), ...(offer ? { offers: offer } : {}) },
+      ...(p.stone ? { additionalProperty: [{ '@type': 'PropertyValue', name: 'Stone', value: p.stone }] } : {}), offers: offer }]),
     faqLd(pfaq)];
   write('products/' + p.slug + '.html', page({ title, desc, urlPath: '/products/' + p.slug + '.html', image: p.image || siteOg, ogType: 'product', schema, body, ch, extraMeta: pinMeta }));
-  urls.push(['/products/' + p.slug + '.html', 0.7, 'weekly']);
+  urls.push(['/products/' + p.slug + '.html', 0.7, 'weekly', p.updated]);
   if (gal.length) imgMap['/products/' + p.slug + '.html'] = { imgs: gal, title: p.name };
 }
 write('products/slugs.json', JSON.stringify(items.map((p) => p.slug)));
+// SEO-20261225-3: /products/ was a 404 in Search Console (Google tried the folder address). It is now a plain A to Z page with a
+// link to every piece, grouped by category, so every product page has one more plain link Google can follow (names only, no prices).
+{
+  const AZ_ORDER = ['bracelets', 'initial-necklaces', 'necklaces', 'earrings', 'rings', 'nose-pins', 'loose-diamonds', 'custom-design', 'signature-pieces'];
+  const groups = {};
+  items.forEach((p) => { (groups[p.category] = groups[p.category] || []).push(p); });
+  const keys = [...AZ_ORDER.filter((k) => groups[k]), ...Object.keys(groups).filter((k) => !AZ_ORDER.includes(k)).sort()];
+  const head = (k) => { const label = CAT_LABEL[k] || ucFirst(String(k || 'Jewelry').replace(/-/g, ' ')); return CATS[k] && catPages.some((c) => c.key === k) ? `<a href="/${CATS[k].slug}.html">${esc(label)}</a>` : esc(label); };
+  const body = `<section class="section cat-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>All pieces A to Z</span></nav>
+  <div class="section-head"><h1>All Style Of Life Jewelry, A to Z</h1></div>
+  <div class="cat-intro"><p>Every piece on this website in one list, grouped by category. Each link opens the piece's own page with its photos, metal and stone options and delivery time.</p></div>
+  <div class="guide-body az-list">${keys.map((k) => `<h2>${head(k)}</h2><ul>${[...groups[k]].sort((a, b) => a.name.localeCompare(b.name)).map((p) => `<li><a href="/products/${p.slug}.html">${esc(p.name)}</a></li>`).join('')}</ul>`).join('\n')}</div>
+  <div class="cat-more">${catNav('')}</div>
+</section>`;
+  const azDesc = 'Every Style Of Life piece in one list: lab grown diamond and moissanite bracelets, initial necklaces, necklaces, earrings, rings and nose pins, made to order in Surat, India.';
+  write('products/index.html', page({ title: 'All Jewelry Pieces A to Z | Style Of Life', desc: azDesc, urlPath: '/products/', image: siteOg, schema: [breadcrumbLd([['Home', '/'], ['Jewelry', '/jewelry.html'], ['All pieces A to Z', '/products/']])], body, ch }));
+  urls.push(['/products/', 0.5, 'weekly', lastOf(items)]);
+}
 
 // ---------- 6. patch the hand-written pages: category links + og:image ----------
 // RND-20261123-3: BRC18 gift card (price, photo, name and link all come from the product data; hides itself from Dec 11 2026)
@@ -733,12 +759,24 @@ const braceletPriceHtml = (() => {
   const lo = Math.min(...lows);
   return `<div class="price-card"><h3>Bracelets</h3><span class="from">From</span><span class="amt">${money(lo)}</span><p>Diamond tennis and colorstone bracelets, made to order in 925 silver or gold.</p><a class="btn btn-primary btn-sm" href="/diamond-bracelets.html">View bracelets</a></div>`;
 })();
+// SEO-20261225-1 (owner 25 Dec: "SEO strong kro"): the home banner photo is written into the page itself. Before, it came only
+// after a database call, so PageSpeed (25 Dec, phone) found the biggest image late (LCP 7.4 s) and the banner jumped to its photo
+// size when it arrived (CLS 0.30). The photo now has its width and height, the phone photo is chosen by the browser, and the
+// page script still swaps in a newer photo chosen in admin. The alt text describes the photo (the admin label is not alt text).
+const HERO_ALT = 'Style Of Life lab grown diamond and moissanite fine jewelry';
+const heroSlotHtml = (() => {
+  const d = siteImages['hero-banner'], m = siteImages['hero-banner-mobile'];
+  if (!d) return `<div class="slot hb-slot" data-slot="hero-banner" data-alt="${HERO_ALT}"></div>`;
+  const wh = (u) => (IMGDIM.has(u) ? ` width="${IMGDIM.get(u).w}" height="${IMGDIM.get(u).h}"` : '');
+  return `<div class="slot hb-slot has" data-slot="hero-banner" data-alt="${HERO_ALT}"><picture>${m && m !== d ? `<source media="(max-width:760px)" srcset="${esc(m)}"${wh(m)}>` : ''}<img class="hb-main" src="${esc(d)}" alt="${HERO_ALT}"${wh(d)} fetchpriority="high" decoding="async"></picture></div>`;
+})();
 const prodLinksHtml = '<!--PRODLINKS--><noscript><ul class="plain-links">' + items.map((p) => `<li><a href="/products/${p.slug}.html">${esc(p.name)}</a></li>`).join('') + '</ul></noscript><!--/PRODLINKS-->';
 for (const f of ['index.html', 'jewelry.html', 'about.html']) {
   let s = read(f);
   // RND-20261209-3: plain product links (names only, no prices) for crawlers and visitors without scripts; the script grid replaces the container content
   if (prodLinksHtml) s = s.replace(/<!--PRODLINKS-->[\s\S]*?<!--\/PRODLINKS-->/g, () => prodLinksHtml);
   s = s.replace(/<!--CATLINKS-->/g, catLinksHtml);
+  if (f === 'index.html') s = s.replace(/<!--HEROSLOT-->[\s\S]*?<!--\/HEROSLOT-->/g, () => '<!--HEROSLOT-->' + heroSlotHtml + '<!--/HEROSLOT-->');
   if (catTilesHtml) s = s.replace(/<!--CATTILES-->[\s\S]*?<!--\/CATTILES-->/g, () => catTilesHtml);
   if (catRowHtml) s = s.replace(/<!--CATROW-->[\s\S]*?<!--\/CATROW-->/g, () => '<!--CATROW-->' + catRowHtml + '<!--/CATROW-->');
   s = s.replace(/<!--BRCPRICE-->/g, () => braceletPriceHtml);
@@ -855,9 +893,9 @@ ${XMAS_ON ? `<p class="xmas-until"><b>Christmas 2026.</b> Order by Dec 10, 2026 
   <div class="cat-faq"><h2>Quick answers</h2>${g.faq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div>
   <div class="cat-more">${catNav('')}</div>
 </section>`;
-    const article = { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, datePublished: g.published, dateModified: TODAY, mainEntityOfPage: DOMAIN + '/guides/' + g.slug + '.html', author: { '@type': 'Organization', name: 'Style Of Life', url: DOMAIN + '/' }, publisher: { '@type': 'Organization', name: 'Style Of Life', url: DOMAIN + '/' } };
+    const article = { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, datePublished: g.published, dateModified: g.updated || g.published, mainEntityOfPage: DOMAIN + '/guides/' + g.slug + '.html', author: { '@type': 'Organization', name: 'Style Of Life', url: DOMAIN + '/' }, publisher: { '@type': 'Organization', name: 'Style Of Life', url: DOMAIN + '/' } };
     write('guides/' + g.slug + '.html', page({ title: g.title, desc: g.desc, urlPath: '/guides/' + g.slug + '.html', image: siteOg, ogType: 'article', schema: [breadcrumbLd([['Home', '/'], ['Guides', '/guides/'], [g.short, '/guides/' + g.slug + '.html']]), article, faqLd(g.faq)], body, ch }));
-    urls.push(['/guides/' + g.slug + '.html', 0.6, 'monthly']);
+    urls.push(['/guides/' + g.slug + '.html', 0.6, 'monthly', g.updated || g.published]);
     guidePages.push(g);
   }
   const idx = `<section class="section cat-page guide-page">
@@ -874,7 +912,7 @@ ${XMAS_ON ? `<p class="xmas-until"><b>Christmas 2026.</b> Order by Dec 10, 2026 
 
 // ---------- 7. sitemap ----------
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
-  urls.map(([u, pr, f]) => `  <url><loc>${DOMAIN}${u}</loc><lastmod>${TODAY}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority>${imgMap[u] ? (imgMap[u].imgs || [imgMap[u].img]).map((im) => `<image:image><image:loc>${esc(im)}</image:loc><image:title>${esc(imgMap[u].title)}</image:title></image:image>`).join('') : ''}</url>`).join('\n') + '\n</urlset>\n');
+  urls.map(([u, pr, f, lm]) => `  <url><loc>${DOMAIN}${u}</loc>${/^\d{4}-\d{2}-\d{2}$/.test(lm || '') ? `<lastmod>${lm}</lastmod>` : ''}<changefreq>${f}</changefreq><priority>${pr}</priority>${imgMap[u] ? (imgMap[u].imgs || [imgMap[u].img]).map((im) => `<image:image><image:loc>${esc(im)}</image:loc><image:title>${esc(imgMap[u].title)}</image:title></image:image>`).join('') : ''}</url>`).join('\n') + '\n</urlset>\n');
 
 // ---------- 7b. Google Merchant Center product feed (google-feed.xml) ----------
 //  Prices come straight from the product data (lowest price across metals, same as the "From $" on each page); nothing is changed here.
@@ -954,6 +992,32 @@ ${Object.entries(groups).map(([k, list]) => `### ${k}\n${list.map(prodLine).join
 `);
 console.log('Wrote llms.txt');
 console.log(`Built ${catPages.length} category pages, ${items.length} product pages, ${urls.length} sitemap URLs`);
+
+// ---------- 8b. SEO-20261225-3: footer links on every page to each category, gift page, buyer guide and the A to Z page ----------
+// Search Console (25 Dec): 14 pages "discovered, currently not indexed" (the gift pages, the newer guides, some pieces). Plain links
+// from every page show Google these pages matter. Only pages built in this run are linked, so a link never points to a missing page.
+{
+  const ROW = ['bracelets', 'initial-necklaces', 'necklaces', 'earrings', 'rings', 'nose-pins'];
+  const shop = [...catPages].sort((a, b) => (ROW.indexOf(a.key) + 1 || 99) - (ROW.indexOf(b.key) + 1 || 99)).map((c) => ['/' + c.cfg.slug + '.html', CAT_LABEL[c.key] || c.cfg.short]);
+  shop.push(['/products/', 'All pieces A to Z']);
+  const gifts = [...(valPage ? [[valPage.url, valPage.label]] : []), ...giftPages.map((g) => [g.url, g.label])];
+  const guides = GUIDES.map((g) => ['/guides/' + g.slug + '.html', g.short]);
+  const col = (cls, h, list) => (list.length ? `<div class="${cls}"><p class="fn-h">${h}</p><ul>${list.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></div>` : '');
+  const nav = `<!--FOOTNAV--><nav class="foot-nav" aria-label="Shop, gifts and buyer guides">${col('fn-shop', 'Shop', shop)}${col('fn-gifts', 'Gifts', gifts)}${col('fn-guides', 'Buyer guides', guides)}</nav><!--/FOOTNAV-->`;
+  const walkF = (d) => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap((e) => {
+    const rel = d ? d + '/' + e.name : e.name;
+    if (e.isDirectory()) return ['.git', '.github', 'tools', 'node_modules', 'data', '_site'].includes(e.name) ? [] : walkF(rel);
+    return rel.endsWith('.html') && rel !== 'admin.html' ? [rel] : [];
+  });
+  let n = 0;
+  for (const f of walkF('')) {
+    const s = read(f);
+    if (!s.includes('<!--FOOTNAV-->')) continue;
+    const r = s.replace(/<!--FOOTNAV-->[\s\S]*?<!--\/FOOTNAV-->/g, () => nav);
+    if (r !== s) { write(f, r); n++; }
+  }
+  console.log('Footer shop, gift and guide links on', n, 'pages');
+}
 
 // ---------- 9. Google Analytics (GA4) tag on every public page (not admin) ----------
 {
