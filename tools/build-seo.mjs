@@ -376,14 +376,21 @@ const XMAS_JS = `<script>(function(){if(new Date()>=new Date(2026,11,11)){[].for
 const faqItem = (q) => `<details${/Christmas/i.test(q[0]) ? ' class="xmas-until"' : ''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`;
 const xmasLine = () => !XMAS_ON ? '' : `<p class="xmas-line">Made to order. <span class="xmas-until">Order by Dec 10 for Christmas.</span> Free tracked delivery on most pieces. Gift box included.</p>${XMAS_JS}`;
 // RND-20261223-2: real shop rating line, read from the same review data as the home page (data/reviews.json fallback). Only Etsy reviews with a 1 to 5 rating count; no data means no line.
+const REVIEW_QUOTE = 'The pendant came out beautifully and precisely as I had envisioned.';
 const shopRating = (() => {
   try {
     const rows = JSON.parse(read('data/reviews.json')).filter((r) => r && /etsy/i.test(String(r.source || '')) && Number(r.rating) >= 1 && Number(r.rating) <= 5);
     if (!rows.length) return '';
     const avg = rows.reduce((t, r) => t + Number(r.rating), 0) / rows.length;
-    return `<p class="prod-rate">Shop rating: <a href="https://styleoflifein.etsy.com" target="_blank" rel="noopener">${avg.toFixed(1)} on Etsy (${rows.length} review${rows.length === 1 ? '' : 's'} so far)</a></p>`;
+    // RND-20261225-3: ONE real quote, the same sentence the home page shows (index.html Reviews). Shown only when that exact sentence is in the real review text; labelled as a shop review, not a review of this piece.
+    const q = rows.find((r) => r.body && String(r.body).includes(REVIEW_QUOTE));
+    const quote = q ? `<p class="prod-quote"><span>From our Etsy shop reviews:</span> &ldquo;${esc(REVIEW_QUOTE.replace(/\.$/, ''))}.&rdquo; <i>${esc(q.name || 'Etsy buyer')}</i></p>` : '';
+    return `<p class="prod-rate">Shop rating: <a href="https://styleoflifein.etsy.com" target="_blank" rel="noopener">${avg.toFixed(1)} on Etsy (${rows.length} review${rows.length === 1 ? '' : 's'} so far)</a></p>${quote}`;
   } catch (e) { return ''; }
 })();
+// RND-20261225-2: last order date for Valentine's Day. Empty = nothing is shown. The owner fills it (for example 'Jan 20') after he gives real US transit days; never invent a date. Hidden by itself after Feb 14, 2027.
+const VALENTINES_ORDER_BY = '';
+const valOrderBy = (cls) => (VALENTINES_ORDER_BY && TODAY_IST <= '2027-02-14') ? `<p class="${cls}">Order by ${esc(VALENTINES_ORDER_BY)} for Valentine&rsquo;s Day.</p>` : '';
 // RND-20261124-1: wrist size helper for bracelet pages
 const wristGuide = (name) => `<details class="size-guide wrist-guide"><summary>Find your wrist size</summary><ol><li>Wrap a soft tape or a strip of paper around your wrist, just below the wrist bone.</li><li>Mark the spot where it meets.</li><li>Measure the length in inches.</li></ol><table class="prod-table wrist-table"><caption>Classic fit: wrist plus 3/4 inch, rounded to the nearest 1/2 inch</caption><thead><tr><th>Your wrist</th><th>Bracelet length</th></tr></thead><tbody>${[[5.5, 6.5], [6, 7], [6.5, 7.5], [7, 8], [7.5, 8.5]].map(([w, l]) => `<tr><td>${w} in</td><td>${l} in</td></tr>`).join('')}</tbody></table><p>Tap your wrist size to ask us which length fits:</p><div class="wrist-btns">${[6.5, 7, 7.5, 8].map((x) => `<a class="btn btn-whatsapp" href="${WA}?text=${encodeURIComponent('Hi, I like ' + name + ' and my wrist is about ' + x + ' inch. Which length do you suggest?')}" target="_blank" rel="noopener">${x} in</a>`).join('')}</div><p>Not sure? Message us your wrist size and we will confirm.</p><a class="btn btn-whatsapp" href="${WA}?text=${encodeURIComponent('Hi, my wrist size is ___ inches. Bracelet: ' + name)}" target="_blank" rel="noopener">Send my wrist size</a></details>`;
 
@@ -434,7 +441,7 @@ for (const GIFT_MAX of GIFT_TIERS) {
   const body = `<section class="section cat-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>Gifts under $${GIFT_MAX}</span></nav>
   <div class="section-head"><h1>Jewelry Gifts With Starting Prices Under $${GIFT_MAX}</h1></div>
-  ${xmasLine()}<p class="xmas-line valentine-line">Valentine&rsquo;s Day is Sunday, February 14, 2027. Order a gift now: we send a printable gift card with a photo of your piece the same day. Made to order (7 to 8 days manufacturing time, then 7 to 10 working days delivery time), tracked delivery.</p>${sizeHelpLine}
+  ${valOrderBy('val-orderby')}${xmasLine()}<p class="xmas-line valentine-line">Valentine&rsquo;s Day is Sunday, February 14, 2027. Order a gift now: we send a printable gift card with a photo of your piece the same day. Made to order (7 to 8 days manufacturing time, then 7 to 10 working days delivery time), tracked delivery.</p>${sizeHelpLine}
   <div class="cat-intro"><p>Every piece here has a starting price of $${GIFT_MAX} or less, with bracelets first. The final price depends on the metal you choose. Pieces with an AD (American Diamond) option use a diamond simulant, sold without a certificate.</p><p>Each piece is made to order in Surat, India, with tracked delivery worldwide (free on most pieces; any shipping fee is shown before you order) and a gift box included. <a href="/guides/tennis-bracelet-gift-for-her.html">How to choose a tennis bracelet gift</a></p></div>
   <div class="sgrid">${gItems.map(card).join('\n')}</div>
   <div class="cat-more">${catNav('')}</div>
@@ -491,7 +498,7 @@ let valPage = null;
     const body = `<section class="section cat-page guide-page val-guide">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>Valentine&rsquo;s Day gifts</span></nav>
   <div class="section-head"><h1>Valentine&rsquo;s Day Jewelry Gifts</h1></div>
-  <p class="val-updated">Updated: ${TODAY}</p>
+  ${valOrderBy('val-orderby')}<p class="val-updated">Updated: ${TODAY}</p>
   <div class="guide-body"><p class="guide-answer"><b>Valentine&rsquo;s Day is Sunday, February 14, 2027. Every piece below is made to order in Surat, India, with 7 to 8 days manufacturing time and 7 to 10 working days delivery time, with tracked delivery worldwide and a gift box included.</b></p>
   <p class="val-plan"><b>Plan ahead for Valentine&rsquo;s Day.</b> Pieces are made to order: 7 to 8 days manufacturing time, then 7 to 10 working days delivery time. <a href="${WA}?text=${encodeURIComponent('Hi Style Of Life, can you tell me the delivery date for a Valentine\'s Day gift?')}" target="_blank" rel="noopener">Message us on WhatsApp for your delivery date</a>.</p>
   ${brc || tem ? `<p>Popular picks: ${[brc, tem].filter(Boolean).map((p) => `<a href="/products/${p.slug}.html">${esc(p.name)}</a>`).join(' · ')}.</p>` : ''}
@@ -620,6 +627,7 @@ for (const p of items) {
       <h1>${esc(p.name)}</h1>
       ${p.sku ? `<p class="prod-sku">SKU: ${esc(p.sku)}</p>` : ''}
       ${lo ? `<p class="prod-price">${hi && hi > from ? 'From ' : ''}${money(from)}${hi && hi > from ? ` <span>– up to ${money(hi)} depending on ${optWord(p)}</span>` : ''}</p>${ready ? '<p class="ready-badge">Ready in stock · delivery in 7 to 10 working days</p>' : ''}` : '<p class="prod-price">Enquire on WhatsApp <span>for today\'s price</span></p>'}
+      ${p.category === 'bracelets' && lo ? valOrderBy('prod-orderby') : ''}
       ${lo && (p.variants || []).filter((v) => v.label).length ? `<div class="v-chips" role="radiogroup" aria-label="Choose your option"><p class="v-title">${p.category === 'loose-diamonds' ? 'Choose Your Carat' : adMix(p) ? 'Choose Your Stone and Metal' : chainOpts(p) ? 'Choose Your Metal and Chain Length' : 'Choose Your Metal'}</p><div class="v-list">${(p.variants || []).filter((v) => v.label).map((v, k) => `<button type="button" role="radio" aria-checked="${k ? 'false' : 'true'}" class="v-chip${k ? '' : ' on'}" data-i="${k}" data-label="${esc(v.label)}" data-price="${esc(v.price || '')}" data-ship="${esc(v.ship || '')}"${adMix(p) && isAdVar(v) ? ' data-ad="1"' : ''}${vsp && vsp.st ? ` data-stone="${esc(varStone(v, vsp.st))}"` : ''}${vsp && vsp.mt ? ` data-metal="${esc(varMetal(v, vsp.mt))}"` : ''}><span class="vc-l">${esc(v.label)}</span>${v.price ? `<span class="vc-p">${esc(v.price)}</span>` : ''}${shipFee(v) > 0 ? `<span class="vc-s">+ ${esc(money(shipFee(v)))} shipping</span>` : ''}</button>`).join('')}</div><p class="v-note">Price updates automatically when you select an option.</p></div>` : ''}
       ${lo ? shopRating : ''}
       ${lo ? `<p class="prod-del">${dl}</p>` : ''}

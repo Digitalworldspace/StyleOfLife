@@ -1551,4 +1551,4 @@ body.m-open{overflow:hidden;}
 }
 
 /* RND-20261223-2: shop rating line near the buy button */
-.prod-info>.prod-rate{order:5}.prod-rate{margin:0 0 8px;font-size:.9rem;line-height:1.5;color:var(--charcoal-soft)}.prod-rate a{color:inherit;text-decoration:underline}
+.prod-info>.prod-rate,.prod-info>.prod-quote{order:5}.prod-info>.prod-orderby{order:4}.prod-quote{margin:0 0 8px;font-size:.88rem;line-height:1.5;color:var(--charcoal-soft)}.prod-quote span{font-weight:600}.val-orderby,.prod-orderby{margin:0 0 10px;font-size:.92rem;font-weight:600}.prod-rate{margin:0 0 8px;font-size:.9rem;line-height:1.5;color:var(--charcoal-soft)}.prod-rate a{color:inherit;text-decoration:underline}
