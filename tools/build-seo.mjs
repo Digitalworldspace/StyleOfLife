@@ -395,6 +395,8 @@ const shopRating = (() => {
 // RND-20261225-2: last order date for Valentine's Day. Empty = nothing is shown. The owner fills it (for example 'Jan 20') after he gives real US transit days; never invent a date. Hidden by itself after Feb 14, 2027.
 const VALENTINES_ORDER_BY = '';
 const valOrderBy = (cls) => (VALENTINES_ORDER_BY && TODAY_IST <= '2027-02-14') ? `<p class="${cls}">Order by ${esc(VALENTINES_ORDER_BY)} for Valentine&rsquo;s Day.</p>` : '';
+// RND-20261226-2: plain "order early" line for Valentine's Day. Shown only while the owner has not set VALENTINES_ORDER_BY (then the date line above replaces it) and until Feb 14, 2027. No date, no day count.
+const valEarly = (cls, waText) => (!VALENTINES_ORDER_BY && TODAY_IST <= '2027-02-14') ? `<p class="${cls}">Every piece is made to order, so we suggest ordering early for Valentine&rsquo;s Day. <a href="${WA}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">Message us on WhatsApp</a> and we will confirm timing for your date.</p>` : '';
 // RND-20261124-1: wrist size helper for bracelet pages
 const wristGuide = (name) => `<details class="size-guide wrist-guide"><summary>Find your wrist size</summary><ol><li>Wrap a soft tape or a strip of paper around your wrist, just below the wrist bone.</li><li>Mark the spot where it meets.</li><li>Measure the length in inches.</li></ol><table class="prod-table wrist-table"><caption>Classic fit: wrist plus 3/4 inch, rounded to the nearest 1/2 inch</caption><thead><tr><th>Your wrist</th><th>Bracelet length</th></tr></thead><tbody>${[[5.5, 6.5], [6, 7], [6.5, 7.5], [7, 8], [7.5, 8.5]].map(([w, l]) => `<tr><td>${w} in</td><td>${l} in</td></tr>`).join('')}</tbody></table><p>Tap your wrist size to ask us which length fits:</p><div class="wrist-btns">${[6.5, 7, 7.5, 8].map((x) => `<a class="btn btn-whatsapp" href="${WA}?text=${encodeURIComponent('Hi, I like ' + name + ' and my wrist is about ' + x + ' inch. Which length do you suggest?')}" target="_blank" rel="noopener">${x} in</a>`).join('')}</div><p>Not sure? Message us your wrist size and we will confirm.</p><a class="btn btn-whatsapp" href="${WA}?text=${encodeURIComponent('Hi, my wrist size is ___ inches. Bracelet: ' + name)}" target="_blank" rel="noopener">Send my wrist size</a></details>`;
 
@@ -406,6 +408,16 @@ const wristHelpLine = `<p class="size-help">Not sure of her wrist size? <a href=
 const giftGuideLine = '<p class="gift-guide-link">Shopping for a gift? <a href="/guides/tennis-bracelet-gift-for-her.html">Read how to choose size, stone and metal</a></p>';
 // SEO-20261225-4: newest real change date among a page's pieces (sitemap lastmod); empty when the dates are unknown
 const lastOf = (list) => list.map((p) => p.updated).filter(Boolean).sort().pop() || '';
+// RND-20261226-1: "Layering ideas" block for the necklaces page. The three linked pieces are found in the product data (NCK09, one initial necklace, one lariat); if any is missing the block is not written. No price, chain length, stone count or delivery claim.
+const layeringBlock = (() => {
+  const ok = (p) => p && p.slug && p.name && lowPrice(p);
+  const flower = items.find((p) => String(p.sku || '').toUpperCase() === 'NCK09' && ok(p));
+  const ini = items.filter((p) => p.category === 'initial-necklaces' && ok(p)).sort((a, b) => String(a.sku).localeCompare(String(b.sku)))[0];
+  const lar = items.find((p) => /lariat/i.test(p.name) && ok(p));
+  if (!flower || !ini || !lar) return '';
+  const lk = (p) => `<a href="/products/${p.slug}.html">${esc(p.name)}</a>`;
+  return `<div class="layer-ideas"><h2>Layering ideas</h2><p>Wear a short initial pendant with a longer dainty pendant, and keep each piece a different length so they sit apart. A branch pendant and a lariat are easy partners for an initial.</p><p>Start with: ${lk(flower)} &middot; ${lk(ini)} &middot; ${lk(lar)}</p></div>`;
+})();
 const catPages = [];
 for (const [key, cfg] of Object.entries(CATS)) {
   const list = items.filter((p) => p.category === key);
@@ -418,6 +430,7 @@ for (const [key, cfg] of Object.entries(CATS)) {
   <div class="section-head"><h1>${esc(cfg.label)}</h1></div>
   ${xmasLine()}${key === 'bracelets' ? wristHelpLine : key === 'rings' ? sizeHelpLine : ''}
   <div class="cat-intro">${cfg.intro.filter((t) => XMAS_ON || !/^Christmas gift:/.test(t)).map((t) => `<p${/^Christmas gift:/.test(t) ? ' class="xmas-until"' : ''}>${esc(t)}</p>`).join('')}${key === 'bracelets' ? giftGuideLine : ''}</div>
+  ${key === 'necklaces' ? layeringBlock : ''}
   <div class="sgrid">${list.map(card).join('\n')}</div>
   ${key === 'rings' ? ringGuide('ring-size-guide') : ''}
   <div class="cat-more">${catNav(key)}</div>
@@ -504,7 +517,7 @@ let valPage = null;
     const body = `<section class="section cat-page guide-page val-guide">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>Valentine&rsquo;s Day gifts</span></nav>
   <div class="section-head"><h1>Valentine&rsquo;s Day Jewelry Gifts</h1></div>
-  ${valOrderBy('val-orderby')}<p class="val-updated">Updated: ${TODAY}</p>
+  ${valOrderBy('val-orderby')}${valEarly('val-early', 'Hi Style Of Life, I would like to order a Valentine\'s Day gift. Can you confirm timing for my date?')}<p class="val-updated">Updated: ${TODAY}</p>
   <div class="guide-body"><p class="guide-answer"><b>Valentine&rsquo;s Day is Sunday, February 14, 2027. Every piece below is made to order in Surat, India, with 7 to 8 days manufacturing time and 7 to 10 working days delivery time, with tracked delivery worldwide and a gift box included.</b></p>
   <p class="val-plan"><b>Plan ahead for Valentine&rsquo;s Day.</b> Pieces are made to order: 7 to 8 days manufacturing time, then 7 to 10 working days delivery time. <a href="${WA}?text=${encodeURIComponent('Hi Style Of Life, can you tell me the delivery date for a Valentine\'s Day gift?')}" target="_blank" rel="noopener">Message us on WhatsApp for your delivery date</a>.</p>
   ${brc || tem ? `<p>Popular picks: ${[brc, tem].filter(Boolean).map((p) => `<a href="/products/${p.slug}.html">${esc(p.name)}</a>`).join(' · ')}.</p>` : ''}
@@ -634,6 +647,7 @@ for (const p of items) {
       ${p.sku ? `<p class="prod-sku">SKU: ${esc(p.sku)}</p>` : ''}
       ${lo ? `<p class="prod-price">${hi && hi > from ? 'From ' : ''}${money(from)}${hi && hi > from ? ` <span>– up to ${money(hi)} depending on ${optWord(p)}</span>` : ''}</p>${ready ? '<p class="ready-badge">Ready in stock · delivery in 7 to 10 working days</p>' : ''}` : '<p class="prod-price">Enquire on WhatsApp <span>for today\'s price</span></p>'}
       ${p.category === 'bracelets' && lo ? valOrderBy('prod-orderby') : ''}
+      ${p.category === 'bracelets' && lo ? valEarly('prod-orderby prod-early', 'Hi Style Of Life, I like ' + p.name + ' (' + DOMAIN + '/products/' + p.slug + '.html). Can you confirm timing for Valentine\'s Day?') : ''}
       ${lo && (p.variants || []).filter((v) => v.label).length ? `<div class="v-chips" role="radiogroup" aria-label="Choose your option"><p class="v-title">${p.category === 'loose-diamonds' ? 'Choose Your Carat' : adMix(p) ? 'Choose Your Stone and Metal' : chainOpts(p) ? 'Choose Your Metal and Chain Length' : 'Choose Your Metal'}</p><div class="v-list">${(p.variants || []).filter((v) => v.label).map((v, k) => `<button type="button" role="radio" aria-checked="${k ? 'false' : 'true'}" class="v-chip${k ? '' : ' on'}" data-i="${k}" data-label="${esc(v.label)}" data-price="${esc(v.price || '')}" data-ship="${esc(v.ship || '')}"${adMix(p) && isAdVar(v) ? ' data-ad="1"' : ''}${vsp && vsp.st ? ` data-stone="${esc(varStone(v, vsp.st))}"` : ''}${vsp && vsp.mt ? ` data-metal="${esc(varMetal(v, vsp.mt))}"` : ''}><span class="vc-l">${esc(v.label)}</span>${v.price ? `<span class="vc-p">${esc(v.price)}</span>` : ''}${shipFee(v) > 0 ? `<span class="vc-s">+ ${esc(money(shipFee(v)))} shipping</span>` : ''}</button>`).join('')}</div><p class="v-note">Price updates automatically when you select an option.</p></div>` : ''}
       ${lo ? shopRating : ''}
       ${lo ? `<p class="prod-del">${dl}</p>` : ''}
