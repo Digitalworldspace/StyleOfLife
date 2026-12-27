@@ -377,7 +377,7 @@ const ringGuide = (id) => `<details class="size-guide"${id ? ` id="${id}"` : ''}
 const chainGuide = () => `<details class="size-guide"><summary>Chain length guide</summary><p>16 in sits close at the collarbone, 18 in sits just below it. Message us if you would like a different length.</p></details>`;
 // RND-20261123-1 / RND-20261124-3: Christmas order-by text. The .xmas-until span hides itself from Dec 11 2026 (local time) by a date check; also delete it when it is stale.
 const XMAS_JS = `<script>(function(){if(new Date()>=new Date(2026,11,11)){[].forEach.call(document.querySelectorAll('.xmas-until'),function(e){e.style.display='none';});}})();</script>`;
-const faqItem = (q) => `<details${/Christmas/i.test(q[0]) ? ' class="xmas-until"' : ''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`;
+const faqItem = (q) => `<details${/Christmas/i.test(q[0]) ? ' class="xmas-until"' : ''}><summary>${esc(q[0])}</summary><p>${q[2] || esc(q[1])}</p></details>`;
 const xmasLine = () => !XMAS_ON ? '' : `<p class="xmas-line">Made to order. <span class="xmas-until">Order by Dec 10 for Christmas.</span> Free tracked delivery on most pieces. Gift box included.</p>${XMAS_JS}`;
 // RND-20261223-2: real shop rating line, read from the same review data as the home page (data/reviews.json fallback). Only Etsy reviews with a 1 to 5 rating count; no data means no line.
 const REVIEW_QUOTE = 'The pendant came out beautifully and precisely as I had envisioned.';
@@ -497,7 +497,9 @@ let valPage = null;
       ['How do I choose the right size?', 'For a bracelet, wrap a soft tape around her wrist just below the wrist bone and message us the number in inches. For a ring, send us her ring size. If you are not sure, message us on WhatsApp and we help you work it out before you order.'],
       ['Which metals can I choose?', 'Most pieces are made in 925 silver, 9K gold, 14K gold or 18K gold, and each product page lists the price for every metal it comes in.'],
       ['Is every piece made to order?', 'Yes. Every piece is made to order in Surat, India: 7 to 8 days manufacturing time, then 7 to 10 working days delivery time. We send a printable gift card with a photo of your piece the same day you order.'],
-      ['How is it delivered?', 'Every parcel ships worldwide with tracking and a gift box is included. Delivery is free on most pieces; any shipping fee is shown before you order.']
+      ['How is it delivered?', 'Every parcel ships worldwide with tracking and a gift box is included. Delivery is free on most pieces; any shipping fee is shown before you order.'],
+      // RND-20261227-2: Galentine's Day question. Plain text goes to FAQPage JSON-LD, the 3rd item is the same answer with links. No date promise.
+      ['Do you have a gift for a friend for Galentine\'s Day?', 'Yes, our necklaces and earrings are easy gifts for a friend. Every piece is made to order, so message us on WhatsApp early and we will confirm timing for Galentine\'s Day (Saturday, February 13, 2027).', `Yes, our <a href="/diamond-necklaces.html">necklaces</a> and <a href="/diamond-earrings.html">earrings</a> are easy gifts for a friend. Every piece is made to order, so <a href="${WA}?text=${encodeURIComponent('Hi Style Of Life, I would like a gift for a friend for Galentine\'s Day. Can you confirm timing?')}" target="_blank" rel="noopener">message us on WhatsApp</a> early and we will confirm timing for Galentine&rsquo;s Day (Saturday, February 13, 2027).`]
     ];
     // RND-20261215-1: one true gift sentence per style and a clear price label per stone family. Every number is read from the product data; nothing is typed by hand.
     const GIFT_WHY = { bracelets: 'A bracelet she can wear every day. Made to order, gift box included.', 'initial-necklaces': 'Carries her letter, so it feels personal. Made to order, gift box included.', earrings: 'A pair she can wear with anything. Made to order, gift box included.', rings: 'Made in her size: message us her ring size before you order. Gift box included.' };
@@ -513,6 +515,15 @@ let valPage = null;
       }
       return '';
     };
+    // RND-20261227-1: the same picks, grouped by who the gift is for. Groups without a pick are dropped; no price, stone count or delivery promise in the group text.
+    const pickHtml = ([lab, p]) => `<div class="val-pick"><p class="val-label">${esc(lab)}</p>${card(p, valPrice(p))}${GIFT_WHY[p.category] ? `<p class="val-why"><b>Why it makes a gift:</b> ${esc(GIFT_WHY[p.category])}</p>` : ''}</div>`;
+    const byLab = (...labs) => picks.filter((x) => labs.includes(x[0]));
+    const vGroups = [
+      ['for-partner', 'For your partner', 'Pieces to give the person you love.', byLab('Tennis bracelet', 'Ring', 'Toi et Moi necklace')],
+      ['for-mom', 'For mom', 'A personal piece she can wear every day.', byLab('Initial necklace')],
+      ['for-daughter', 'For your daughter', 'A bracelet she can keep and wear.', byLab('Another bracelet')],
+      ['for-friend', 'For a friend (Galentine&rsquo;s Day, Sat 13 Feb 2027)', 'A small gift to share with a friend.', byLab('Earrings')]
+    ].filter((g) => g[3].length);
     const toc = [['picks', 'Gift picks'], ['choose', 'How to choose'], ['faq', 'Quick answers']];
     const body = `<section class="section cat-page guide-page val-guide">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jewelry.html">Jewelry</a> › <span>Valentine&rsquo;s Day gifts</span></nav>
@@ -523,7 +534,8 @@ let valPage = null;
   ${brc || tem ? `<p>Popular picks: ${[brc, tem].filter(Boolean).map((p) => `<a href="/products/${p.slug}.html">${esc(p.name)}</a>`).join(' · ')}.</p>` : ''}
   <nav class="val-toc" aria-label="On this page"><ul>${toc.map((t) => `<li><a href="#${t[0]}">${t[1]}</a></li>`).join('')}</ul></nav></div>
   <h2 id="picks" class="val-h2">Gift picks</h2>
-  <div class="sgrid">${picks.map(([lab, p]) => `<div class="val-pick"><p class="val-label">${esc(lab)}</p>${card(p, valPrice(p))}${GIFT_WHY[p.category] ? `<p class="val-why"><b>Why it makes a gift:</b> ${esc(GIFT_WHY[p.category])}</p>` : ''}</div>`).join('\n')}</div>
+  ${vGroups.length ? `<nav class="val-jump" aria-label="Gifts by recipient"><ul>${vGroups.map((g) => `<li><a href="#${g[0]}">${g[1]}</a></li>`).join('')}</ul></nav>` : ''}
+  ${vGroups.map((g) => `<div class="val-group" id="${g[0]}"><h3>${g[1]}</h3><p class="val-group-note">${g[2]}</p><div class="sgrid">${g[3].map(pickHtml).join('\n')}</div></div>`).join('\n')}
   <div class="guide-body">
     <h2 id="choose">How to choose</h2>
     <p><b>By budget:</b> ${budget || '<a href="/jewelry.html">see all jewelry</a>'}. Each piece lists its starting price and the price for every metal.</p>
