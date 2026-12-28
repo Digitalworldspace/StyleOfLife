@@ -306,6 +306,7 @@ function productFaq(p, lo, hi) {
 }
 const SHIPPING_LD = { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'USD' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
   deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 7, maxValue: 8, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 7, maxValue: 10, unitCode: 'DAY' } } };
+const SHIPPING_LD_READY = { ...SHIPPING_LD, deliveryTime: { '@type': 'ShippingDeliveryTime', transitTime: SHIPPING_LD.deliveryTime.transitTime } };
 
 // ---------- 5. main ----------
 
@@ -641,7 +642,7 @@ for (const p of items) {
   const dl = delSpan(p, defVar);
   const vsp = adMix(p) ? { st: optParts(p.stone), mt: optParts(p.metal) } : null;
   const defPrice = defVar && num(defVar.price).length ? num(defVar.price)[0] : from;
-  const pinMeta = lo ? `<meta property="product:price:amount" content="${Number(defPrice).toFixed(2)}">\n<meta property="product:price:currency" content="USD">` : '';
+  const pinMeta = lo ? `<meta property="product:price:amount" content="${Number(defPrice).toFixed(2)}">\n<meta property="product:price:currency" content="USD">\n<meta property="product:availability" content="in stock">` : '';  // RND-20261228-1: same value as the JSON-LD offer (InStock)
   // RND-20261122-1: only lines that are true for this piece (certificate line only for SGL certified lab grown diamond pieces)
   const trustLines = [];
   if (/SGL/i.test(p.stone || '') && /diamond/i.test(p.stone || '') && !/moissanite|colorstone/i.test(p.stone || '')) trustLines.push((p.variants || []).some((v) => v && /(american diamond|^AD\b|alloy)/i.test(v.label || '')) ? 'SGL certificate with the lab grown diamond options' : 'SGL certified lab grown diamond');
@@ -721,7 +722,7 @@ for (const p of items) {
   ${related.length ? `<div class="prod-related"><h2>More ${esc(catLabel.toLowerCase())}</h2><div class="sgrid">${related.map(card).join('\n')}</div></div>` : ''}
   <script>/* Scroll reveal for the lower part only. The photo, title, price and buy buttons are never hidden: in the Facebook and Instagram in-app browser, or a tab that is hidden right after it opens, the observer may not fire and the page looked empty. */(function(){if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||document.visibilityState==='hidden')return;var vh=window.innerHeight||700,q=[['.prod-faq','u'],['.prod-related h2','u'],['.prod-related .card, .prod-related .sgrid > *','z']],n=[];q.forEach(function(a){[].forEach.call(document.querySelectorAll(a[0]),function(el,i){if(el.className&&String(el.className).indexOf('rv')>-1)return;if(el.getBoundingClientRect().top<vh)return;el.classList.add('rv','rv-'+a[1]);el.style.transitionDelay=Math.min(i,6)*90+'ms';n.push(el);});});if(!n.length)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});n.forEach(function(el){io.observe(el);});setTimeout(function(){n.forEach(function(el){el.classList.add('rv-in');});},4000);})();</script>
 </section>`;
-  const offer = !lo ? null : { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: lo.toFixed(2), highPrice: hi.toFixed(2), offerCount: Math.max(1, (p.variants || []).length), availability: 'https://schema.org/InStock', url: DOMAIN + '/products/' + p.slug + '.html', seller: { '@id': DOMAIN + '/#store' }, ...(hasShipFee(p) ? {} : { shippingDetails: SHIPPING_LD }) };
+  const offer = !lo ? null : { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: lo.toFixed(2), highPrice: hi.toFixed(2), offerCount: Math.max(1, (p.variants || []).length), availability: 'https://schema.org/InStock', url: DOMAIN + '/products/' + p.slug + '.html', seller: { '@id': DOMAIN + '/#store' }, ...(hasShipFee(p) ? {} : { shippingDetails: ready ? SHIPPING_LD_READY : SHIPPING_LD }) };  // RND-20261228-2: ready-in-stock pieces carry only the 7 to 10 working days delivery time, no made-to-order handling time
   const schema = [breadcrumbLd([['Home', '/'], ['Jewelry', '/jewelry.html'], [catLabel, catUrl], [p.name, '/products/' + p.slug + '.html']]),
     // SEO-20261225-5: a piece with no price (loose stones, enquire on WhatsApp) gets no Product block: Google needs an offer for it
     ...(!offer ? [] : [{ '@context': 'https://schema.org', '@type': 'Product', '@id': DOMAIN + '/products/' + p.slug + '.html#product', name: p.name, ...(p.sku ? { sku: p.sku } : {}), description: p.description || desc, brand: { '@type': 'Brand', name: 'Style Of Life' }, category: catLabel,
