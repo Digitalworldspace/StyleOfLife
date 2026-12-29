@@ -419,6 +419,22 @@ const layeringBlock = (() => {
   const lk = (p) => `<a href="/products/${p.slug}.html">${esc(p.name)}</a>`;
   return `<div class="layer-ideas"><h2>Layering ideas</h2><p>Wear a short initial pendant with a longer dainty pendant, and keep each piece a different length so they sit apart. A branch pendant and a lariat are easy partners for an initial.</p><p>Start with: ${lk(flower)} &middot; ${lk(ini)} &middot; ${lk(lar)}</p></div>`;
 })();
+// RND-20261229-1: "Silver and cuff picks" block on the bracelets page. The three cuffs (BRC07, BRC10, BRC15) are read from the product data; if any is missing the block is not written. All three have a 925 Silver option. No price, stone count, carat or delivery claim.
+const cuffPicks = (() => {
+  const ok = (p) => p && p.slug && p.name && lowPrice(p);
+  const pick = ['BRC07', 'BRC10', 'BRC15'].map((k) => items.find((p) => String(p.sku || '').toUpperCase() === k && ok(p)));
+  return pick.every(Boolean) ? pick : null;
+})();
+const cuffBlock = cuffPicks ? `<div class="layer-ideas silver-cuffs" id="silver-cuffs"><h2>Silver and cuff picks</h2><p>A cuff is the quickest bracelet to put on. Pair it with a simple chain bracelet. Each of these can be made in 925 Silver.</p><p>${cuffPicks.map((p) => `<a href="/products/${p.slug}.html">${esc(p.name)}</a>`).join(' &middot; ')}</p></div>` : '';
+// RND-20261229-2: "Wear it with" line on the three cuff pages only: one necklace (NCK05), one earring (first earring by SKU) and the Valentine's page. Text only, no price. Written only when all targets exist.
+const wearWithLine = (p) => {
+  if (!cuffPicks || !cuffPicks.some((c) => c.sku === p.sku)) return '';
+  const ok = (x) => x && x.slug && x.name && lowPrice(x);
+  const nck = items.find((x) => String(x.sku || '').toUpperCase() === 'NCK05' && ok(x));
+  const ear = items.filter((x) => x.category === 'earrings' && ok(x)).sort((a, b) => String(a.sku).localeCompare(String(b.sku)))[0];
+  if (!nck || !ear || !valPage) return '';
+  return `<p class="prod-explore wear-with"><b>Wear it with:</b> <a href="/products/${nck.slug}.html">${esc(nck.name)}</a> &middot; <a href="/products/${ear.slug}.html">${esc(ear.name)}</a> &middot; <a href="${valPage.url}">Valentine&rsquo;s Day gift ideas</a></p>`;
+};
 const catPages = [];
 for (const [key, cfg] of Object.entries(CATS)) {
   const list = items.filter((p) => p.category === key);
@@ -431,7 +447,7 @@ for (const [key, cfg] of Object.entries(CATS)) {
   <div class="section-head"><h1>${esc(cfg.label)}</h1></div>
   ${xmasLine()}${key === 'bracelets' ? wristHelpLine : key === 'rings' ? sizeHelpLine : ''}
   <div class="cat-intro">${cfg.intro.filter((t) => XMAS_ON || !/^Christmas gift:/.test(t)).map((t) => `<p${/^Christmas gift:/.test(t) ? ' class="xmas-until"' : ''}>${esc(t)}</p>`).join('')}${key === 'bracelets' ? giftGuideLine : ''}</div>
-  ${key === 'necklaces' ? layeringBlock : ''}
+  ${key === 'necklaces' ? layeringBlock : ''}${key === 'bracelets' ? cuffBlock : ''}
   <div class="sgrid">${list.map(card).join('\n')}</div>
   ${key === 'rings' ? ringGuide('ring-size-guide') : ''}
   <div class="cat-more">${catNav(key)}</div>
@@ -559,6 +575,12 @@ let valPage = null;
   }
 }
 const giftTilesHtml = (giftPages.length || valPage) ? '<ul class="gift-tiles">' + [...(valPage ? [valPage] : []), ...giftPages].map((g) => `<li><a href="${g.url}">${esc(g.label)}</a></li>`).join('') + '</ul>' : '';
+// RND-20261229-3: two extra link tiles on /jewelry.html only (friend gifts on the Valentine's page, silver and cuffs on the bracelets page). Each is written only when its target exists. No date in the text, so nothing goes stale.
+const jewelryTilesHtml = (() => {
+  if (!giftTilesHtml) return giftTilesHtml;
+  const extra = (valPage ? `<li><a href="${valPage.url}#for-friend">Gifts for a friend</a></li>` : '') + (cuffBlock ? '<li><a href="/diamond-bracelets.html#silver-cuffs">Silver and cuffs</a></li>' : '');
+  return giftTilesHtml.replace(/<\/ul>$/, () => extra + '</ul>');
+})();
 function catNav(current) {
   return '<h2>Shop other categories</h2><ul>' + Object.entries(CATS).filter(([k]) => k !== current && items.some((p) => p.category === k)).map(([k, c]) => `<li><a href="/${c.slug}.html">${esc(c.label)}</a></li>`).join('') + '<li><a href="/jewelry.html">All jewelry</a></li></ul>';
 }
@@ -717,6 +739,7 @@ for (const p of items) {
   <div class="cat-faq prod-faq"><h2>Questions about this piece, answered</h2>${pfaq.map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('')}</div>
   ${['bracelets', 'necklaces', 'initial-necklaces', 'earrings'].includes(p.category) ? '<p class="prod-care"><b>Care:</b> keep it in the gift box when not worn, wipe with a soft dry cloth, and take it off before swimming or bathing.</p>' : ''}
   ${p.category === 'bracelets' ? giftGuideLine : ''}
+  ${wearWithLine(p)}
   ${(() => { if (String(p.sku || '').toUpperCase() !== 'TOIMOI-S925') return ''; const b = items.find((x) => String(x.sku || '').toUpperCase() === 'BRC18' && x.slug && x !== p); return b ? `<p class="prod-explore">Looking for a different gift? See the <a href="/products/${b.slug}.html">${esc(b.name)}</a>, browse all <a href="/diamond-bracelets.html">diamond and moissanite bracelets</a>, or compare <a href="/diamond-necklaces.html">more necklaces</a>.</p>` : ''; })()}
   <p class="prod-explore">Explore more: <a href="/lab-grown-diamond-rings.html">lab grown diamond rings</a> · <a href="/diamond-initial-necklaces.html">diamond initial necklaces</a> · <a href="/diamond-necklaces.html">diamond necklaces</a> · <a href="/diamond-earrings.html">diamond earrings</a> · <a href="/guides/">gift guides</a></p>
   ${related.length ? `<div class="prod-related"><h2>More ${esc(catLabel.toLowerCase())}</h2><div class="sgrid">${related.map(card).join('\n')}</div></div>` : ''}
@@ -809,7 +832,7 @@ for (const f of ['index.html', 'jewelry.html', 'about.html']) {
   s = s.replace(/<!--BRCPRICE-->/g, () => braceletPriceHtml);
   s = s.replace(/<!--GIFTCARD-->/g, giftCardHtml);
   // RND-20261216-1: gift row under the H1 of the jewelry page (links read from the generated gift pages)
-  if (f === 'jewelry.html') s = s.replace(/<!--GIFTROW-->[\s\S]*?<!--\/GIFTROW-->/g, () => '<!--GIFTROW-->' + ((giftPages.length || valPage) ? '<div class="gift-row"><p class="gifts-link">Shopping for a gift?</p>' + giftTilesHtml + '</div>' : '') + '<!--/GIFTROW-->');
+  if (f === 'jewelry.html') s = s.replace(/<!--GIFTROW-->[\s\S]*?<!--\/GIFTROW-->/g, () => '<!--GIFTROW-->' + ((giftPages.length || valPage) ? '<div class="gift-row"><p class="gifts-link">Shopping for a gift?</p>' + jewelryTilesHtml + '</div>' : '') + '<!--/GIFTROW-->');
   if (siteOg && !/property="og:image"/.test(s)) s = s.replace('</head>', `<meta property="og:image" content="${esc(siteOg)}">\n<meta name="twitter:image" content="${esc(siteOg)}">\n</head>`);
   write(f, s);
 }
